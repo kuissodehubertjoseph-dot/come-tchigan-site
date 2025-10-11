@@ -1209,7 +1209,7 @@
                             <a href="tel:+2290196317685" class="call-button">
                                 <i class="fas fa-phone-alt"></i> Appeler (+229)0196317685
                             </a>
-                            <a href="https://wa.me/2290196317685" target="_blank" class="whatsapp-button">
+                            <a href="https://wa.me/229196317685" target="_blank" class="whatsapp-button">
                                 <i class="fab fa-whatsapp"></i> WhatsApp (+229)0196317685
                             </a>
                         </div>
@@ -1237,7 +1237,7 @@
         <p>© 2025 Côme Tchigan. Conception Apple Cozy. Tous droits réservés.</p>
     </footer>
 
-    <a href="https://wa.me/2290196317685" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/229196317685" target="_blank" class="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
     </a>
     
@@ -1397,7 +1397,8 @@
         function prepareWhatsAppOrder() {
             updateTotal(); 
             
-            const phone = "2290196317685"; // Utilisation du deuxième numéro pour la commande WA
+            // FIX APPLIQUÉ ICI : Utilisation du numéro international SANS le 0 initial
+            const phone = "229196317685"; 
             let finalMessage = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
             let needsConfirmation = false;
             let orderDetails = [];
