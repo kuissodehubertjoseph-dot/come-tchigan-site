@@ -223,8 +223,8 @@
             font-size: 0.9em;
             color: var(--color-text);
         }
-
-        /* Galerie de Saveurs */
+        
+        /* Nouvelle Section Galerie Cadre (Infrastructure) */
         .gallery-section h2 {
             margin-bottom: 40px;
         }
@@ -441,6 +441,13 @@
             background-color: var(--color-primary);
         }
 
+        /* Styles Avis (Restauration) */
+        .review-card label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
         .review-card input, .review-card textarea {
             width: 100%;
             padding: 10px;
@@ -548,7 +555,7 @@
             <ul class="nav-links">
                 <li><a href="#signature">Menu</a></li>
                 <li><a href="#commander">Commander</a></li>
-                <li><a href="#galerie-nouvelle">Galerie</a></li>
+                <li><a href="#galerie-cadre">Cadre</a></li> 
                 <li><a href="#contact">Contact</a></li>
                 <li>
                     <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
@@ -599,27 +606,27 @@
             </div>
         </section>
 
-        <section id="galerie-nouvelle" class="gallery-section">
-            <h2><span class="icon-text">📸</span> Galerie de Saveurs</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="plat_signature_gari_complet.jpg" alt="Gari Gnignan Complet avec aileron et œuf">
-                    <p>Gari Gnignan Complet</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="plat_signature_gari_simple.jpg" alt="Gari Gnignan Simple avec poisson sec">
-                    <p>Gari Gnignan Simple</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="plat_signature_come_monyo.jpg" alt="Côme & Monyo avec Pâté">
-                    <p>Côme & Monyo</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="plat_hero.jpg" alt="Grand plat béninois complet">
-                    <p>Plat Maison (Pâte et Sauce)</p>
-                </div>
-            </div>
-        </section>
+        <section id="galerie-cadre" class="gallery-section">
+    <h2><span class="icon-text">🏛️</span> Le Cadre de Notre Restaurant</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="cadre_restaurant_1.jpg" alt="Vue de l'extérieur du restaurant">
+            <p>Façade et Entrée</p>
+        </div>
+        <div class="gallery-item">
+            <img src="cadre_restaurant_2.jpg" alt="Intérieur du restaurant">
+            <p>Espace de Repas</p>
+        </div>
+        <div class="gallery-item">
+            <img src="cadre_restaurant_3.jpg" alt="Le coin cuisine ou bar">
+            <p>Le Bar et la Cuisine</p>
+        </div>
+        <div class="gallery-item">
+            <img src="cadre_restaurant_4.jpg" alt="Ambiance nocturne ou décoration">
+            <p>Ambiance & Décoration</p>
+        </div>
+    </div>
+</section>
 
 
         <section id="commander" class="order-section">
@@ -781,8 +788,8 @@
                 <p><strong>Nom :</strong> Côme Tchigan</p>
                 <p><strong>Adresse :</strong> 9925+HJ6, Cotonou, Bénin</p>
                 
-                <p><strong>Téléphone :</strong> +229 01 97 95 68 82</p>
-                <p><strong>WhatsApp Commande :</strong> +229 96 31 76 85</p>
+                <p><strong>Téléphone :</strong> +2290197956882</p>
+                <p><strong>WhatsApp Commande :</strong> +2290196317685</p>
 
                 <strong>Horaires :</strong>
                 <ul>
@@ -796,35 +803,53 @@
 
             <div class="review-card">
                 <h3><span class="icon-text">⭐</span> Laisser un Avis</h3>
-                <input type="text" placeholder="Votre nom" value="Excellent">
-                <div class="rating-stars">⭐⭐⭐⭐⭐ (Excellent)</div>
-                <textarea placeholder="Votre commentaire..."></textarea>
-                <button>Soumettre l'Avis</button>
+                <label for="reviewName">Votre nom :</label>
+                <input type="text" id="reviewName" placeholder="Votre nom">
+                <label for="reviewStars">Note :</label>
+                <div class="rating-stars">
+                    ⭐⭐⭐⭐⭐ (Excellent)
+                </div>
+                <label for="reviewComment">Commentaire :</label>
+                <textarea id="reviewComment" placeholder="Votre commentaire..."></textarea>
+                <button onclick="alert('Fonctionnalité d\'envoi d\'avis désactivée pour cette version HTML simple. (L\'avis est affiché ici pour le design).')">Soumettre l'Avis</button>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 Côme Tchigan. Propulsé par la cuisine béninoise. Tous droits réservés.</p>
+        <p>© 2025 Côme Tchigan. Propulsé par la cuisine béninoise. Tous droits réservés.</p>
     </footer>
 
-    <a href="https://wa.me/22996317685" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/+2290196317685" target="_blank" class="whatsapp-float">
         <i class="fab fa-whatsapp" style="font-size: 30px;"></i>
     </a>
     
     <script>
-        // --- 1. Gestion du Dark Mode ---
+        // --- 1. Gestion du Dark Mode (RÉTABLI) ---
         const toggleButton = document.getElementById('darkModeToggle');
         const sunIcon = toggleButton.querySelector('.fa-sun');
         const moonIcon = document.createElement('i');
         moonIcon.classList.add('fas', 'fa-moon');
 
+        // Correction pour l'initialisation de l'icône si elle est manquante
+        if (!sunIcon) {
+            const tempIcon = document.createElement('i');
+            tempIcon.classList.add('fas', 'fa-sun');
+            toggleButton.appendChild(tempIcon);
+        }
+
         const isDarkMode = localStorage.getItem('darkMode') === 'true';
         if (isDarkMode) {
             document.body.classList.add('dark-mode');
-            toggleButton.replaceChild(moonIcon, sunIcon);
+            const currentIcon = toggleButton.querySelector('i');
+            if (currentIcon) {
+                toggleButton.replaceChild(moonIcon.cloneNode(true), currentIcon);
+            }
         } else {
-            toggleButton.replaceChild(sunIcon, sunIcon); // S'assure que le soleil est là par défaut
+             const currentIcon = toggleButton.querySelector('i');
+             if (currentIcon) {
+                 toggleButton.replaceChild(sunIcon.cloneNode(true), currentIcon);
+             }
         }
 
         function toggleDarkMode() {
@@ -832,23 +857,19 @@
             const isDark = document.body.classList.contains('dark-mode');
             localStorage.setItem('darkMode', isDark);
 
-            const iconToReplace = isDark ? sunIcon : moonIcon;
-            const iconToAdd = isDark ? moonIcon : sunIcon;
-
-            if (toggleButton.contains(iconToReplace)) {
+            const iconToReplace = toggleButton.querySelector('i');
+            const iconToAdd = isDark ? moonIcon.cloneNode(true) : sunIcon.cloneNode(true);
+            
+            if (iconToReplace) {
                 toggleButton.replaceChild(iconToAdd, iconToReplace);
             } else {
-                // Gestion si l'icône est déjà remplacée (cas de l'initialisation)
-                const currentIcon = toggleButton.querySelector('i');
-                if (currentIcon) {
-                    toggleButton.replaceChild(iconToAdd, currentIcon);
-                }
+                toggleButton.appendChild(iconToAdd);
             }
         }
 
         toggleButton.addEventListener('click', toggleDarkMode);
 
-        // --- 2. Gestion de l'Accordéon ---
+        // --- 2. Gestion de l'Accordéon (RÉTABLI) ---
         const headers = document.querySelectorAll('.accordion-header');
         headers.forEach(header => {
             header.addEventListener('click', () => {
@@ -876,7 +897,8 @@
             poulet_frit: { name: "Poulet Frit", price: 2500 },
             aileron_frit: { name: "Aileron de Poulet", price: 1000 },
             viande_boeuf: { name: "Viande de Bœuf", price: 1500 },
-            poisson_capitaine: { name: "Poisson Capitaine", price: 0 },
+            // Prix à 0 pour le capitaine, car il est flexible (prix sera à confirmer dans le message WhatsApp)
+            poisson_capitaine: { name: "Poisson Capitaine", price: 0 }, 
             poisson_sec: { name: "Poisson Sec Frit", price: 1000 },
             pate_mais: { name: "Pâte de Maïs", price: 500 },
             pate_manioc: { name: "Pâte de Manioc", price: 500 },
@@ -889,7 +911,7 @@
         // État de la commande
         let order = {};
 
-        // --- 4. Fonction de Mise à Jour de la Quantité et du Total ---
+        // --- 4. Fonction de Mise à Jour de la Quantité et du Total (RÉTABLIE) ---
         function updateQuantity(button, change, itemKey) {
             const input = button.parentNode.querySelector('input');
             let currentValue = parseInt(input.value);
@@ -916,9 +938,8 @@
             for (const key in order) {
                 const item = order[key];
                 if (item.quantity > 0) {
-                    // Les poissons sont des prix flexibles (0 FCFA dans la liste de base)
+                    // Les poissons (capitaine) sont gérés comme des prix à confirmer, sans ajouter au total
                     if (key === 'poisson_capitaine') {
-                        // On n'ajoute rien au total, on se contente de l'ajouter aux détails
                         orderDetails.push(`${item.quantity}x ${item.name} (Prix à confirmer)`);
                     } else {
                         total += item.quantity * item.price;
@@ -931,15 +952,15 @@
             return orderDetails;
         }
 
-        // --- 5. Fonction d'envoi de la commande WhatsApp ---
+        // --- 5. Fonction d'envoi de la commande WhatsApp (RÉTABLIE et CORRIGÉE) ---
         function prepareWhatsAppOrder() {
             const details = updateTotal();
             let total = 0;
 
+            // Recalcul du total exact (on ignore les éléments à prix 0 pour le calcul final)
             for (const key in order) {
                 const item = order[key];
-                // Calcule le total réel pour le message, en ignorant le prix du Capitaine
-                if (item.quantity > 0 && key !== 'poisson_capitaine') {
+                if (item.quantity > 0 && item.price > 0) {
                     total += item.quantity * item.price;
                 }
             }
@@ -949,7 +970,7 @@
 
         function sendWhatsAppOrder(details, total) {
             // NOUVEAU NUMÉRO WHATSAPP COLLÉ SANS ESPACE
-            const phone = "22996317685";
+            const phone = "2290196317685";
             
             let message = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
 
@@ -962,14 +983,14 @@
                 message += `- ${item}\n`;
             });
             
-            message += `\nTotal Estimé (hors poisson Capitaine) : ${total.toLocaleString('fr-FR')} FCFA`;
+            message += `\nTotal Estimé : ${total.toLocaleString('fr-FR')} FCFA`;
             message += `\n\nMerci de confirmer la disponibilité et le prix total.`;
 
             const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
             window.open(whatsappUrl, '_blank');
         }
 
-        // Initialisation des listeners pour l'entrée manuelle (pour s'assurer que le total se met à jour)
+        // Initialisation des listeners pour l'entrée manuelle
         document.querySelectorAll('.item-quantity input').forEach(input => {
             const itemKey = input.closest('.menu-item').dataset.item;
             input.addEventListener('change', (e) => {
