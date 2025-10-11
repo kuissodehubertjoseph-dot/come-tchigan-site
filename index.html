@@ -7,7 +7,7 @@
     <title>Côme Tchigan - Cuisine Béninoise Authentique</title>
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAfW21jAAAACXBIWXMAAAsTAAALEwEAmpwYAAABHUlEQ4nGNgGAWDAzYQjM8I1xYkPnv2bH8TGBiI3d3d+w0MDPTy8nIHMzMz/05OTgK8QzFQDdEwX3t7+x+Qn5//A0g3f/z48eO/gGj23r17/3+m5n8GBgY6sJqBgYFhB0gK/GdgYOB4g4E3iYGBoQ+Ynp7+NTAwMPgEIPoYGBjYtBwXF3duYGDgXwwMzKqBgYGhB4iJifk/wAApPzAwwAYwzMrKysJqBgYGgg0gJk1QUFDfwsjI6M9gaGFhYRsQGBh4DMD4+PiPgYGBgQ+YnJy8QTAwMHxAo/j379//Y2BgsBHgKAYK0TCfE0sQy2FhYd9fXV3tZ2BgoBHgr8TEjRsvwzAYHh7+GxgYGOgEGACg/x4qS8s0DAAAAAElFTkSuQmCC">
     
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
@@ -104,18 +104,18 @@
 
         /* Logo Côme Tchigan (Police Extravagante style Canva) */
         .logo a {
-            font-family: 'Dancing Script', cursive; /* Nouvelle police */
-            font-size: 2.5em; /* Agrandie */
+            font-family: 'Dancing Script', cursive; /* Police Extravagante/Script */
+            font-size: 2.8em; /* Agrandie */
             font-weight: 700;
             color: var(--color-primary);
             text-decoration: none;
-            text-shadow: 1px 1px 3px var(--color-shadow-light); /* Ombre douce */
+            text-shadow: 1px 1px 3px var(--color-shadow-light); 
         }
         
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 30px; 
+            gap: 35px; /* Augmenter l'espacement pour l'épuration */
             margin: 0; 
             padding: 0; 
         }
@@ -125,7 +125,7 @@
             color: var(--color-text);
             font-weight: 400; 
             padding: 5px 0; 
-            font-size: 1.05em; /* Légèrement augmentée */
+            font-size: 1.1em; /* Légèrement augmentée comme demandé */
         }
 
         .nav-links a:hover {
@@ -172,19 +172,19 @@
             border: none;
             cursor: pointer;
             font-size: 1.2em;
-            color: var(--color-text); /* La couleur du texte par défaut */
+            color: var(--color-text);
             padding: 8px;
             margin-left: 15px;
-            display: flex; /* Pour centrer l'icône si besoin */
+            display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .dark-mode-toggle .switcher-icon {
-            width: 30px; /* Largeur de l'interrupteur */
-            height: 18px; /* Hauteur de l'interrupteur */
-            background-color: #ccc; /* Couleur de fond par défaut (off) */
-            border-radius: 9px; /* Forme de gélule */
+            width: 30px; 
+            height: 18px; 
+            background-color: #aaa; 
+            border-radius: 9px; 
             position: relative;
             transition: background-color 0.3s;
         }
@@ -194,25 +194,31 @@
             position: absolute;
             top: 2px;
             left: 2px;
-            width: 14px; /* Taille du "bouton" */
+            width: 14px; 
             height: 14px;
             background-color: white;
-            border-radius: 50%; /* Cercle */
+            border-radius: 50%; 
             transition: transform 0.3s;
             box-shadow: 0 1px 3px rgba(0,0,0,0.4);
         }
 
         html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon {
-            background-color: var(--color-primary); /* Couleur quand on est en mode sombre */
+            background-color: var(--color-primary); 
         }
 
         html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon::before {
-            transform: translateX(12px); /* Déplacement vers la droite en mode sombre */
+            transform: translateX(12px); 
         }
         
-        /* Menu Mobile (Supprimé car non fonctionnel dans v18) */
-        .menu-toggle { display: none !important; } 
-        .mobile-menu { display: none !important; }
+        /* Menu Mobile (Supprimé car non fonctionnel) */
+        .nav-links { 
+            display: flex; 
+        } 
+        @media (max-width: 992px) {
+            .nav-links { 
+                display: none; 
+            }
+        }
         
         /* Hero Section */
         .hero {
@@ -232,7 +238,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.25); /* Overlay léger */
+            background: rgba(0, 0, 0, 0.25); 
             z-index: 1;
         }
 
@@ -260,8 +266,9 @@
 
         /* Bouton "Passer Commande" du Hero (un peu plus grand) */
         .hero .btn-primary {
-            padding: 14px 40px; /* Agrandir */
-            font-size: 1.1em; /* Agrandir */
+            padding: 15px 45px; /* Agrandir */
+            font-size: 1.15em; /* Agrandir */
+            font-weight: 600;
         }
 
 
@@ -332,39 +339,39 @@
         /* Cartes Menu Expansibles (Plus Épurées) */
         .menu-category-card {
             margin-bottom: 20px; 
-            border: none; /* Supprimer la bordure */
-            background-color: var(--color-card-bg); /* S'assurer du fond */
+            border: none; 
+            background-color: var(--color-card-bg); 
             border-radius: 18px;
-            box-shadow: 0 5px 15px var(--color-shadow-light); /* Ombre légère */
+            box-shadow: 0 5px 15px var(--color-shadow-light); 
             overflow: hidden;
         }
 
         .category-header {
             padding: 20px 25px; 
             font-size: 1.2em; 
-            font-weight: 500; /* Moins gras */
+            font-weight: 500; 
             color: var(--color-primary);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: var(--color-card-bg); /* Même fond que la carte */
-            border-bottom: var(--color-accent-border); /* Bordure discrète */
+            background-color: var(--color-card-bg);
+            border-bottom: var(--color-accent-border); 
         }
         
         .category-header.closed {
-            border-bottom: none; /* Pas de bordure si fermé */
+            border-bottom: none; 
         }
         
         .category-content {
             padding: 0 25px;
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s ease-out, padding 0.4s ease-out; /* Transition douce */
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out; 
         }
         
         .category-content.active {
-            padding: 15px 25px 20px; /* Réduire un peu le padding */
+            padding: 15px 25px 20px; 
         }
         
         .category-header i {
@@ -377,23 +384,19 @@
             grid-template-columns: 1fr auto auto; 
             align-items: center;
             padding: 15px 0; 
-            border-bottom: 1px solid rgba(0,0,0,0.05); /* Ligne de séparation plus fine */
-            font-weight: 300; /* Plus léger */
+            border-bottom: 1px solid rgba(0,0,0,0.05); 
+            font-weight: 300; /* Plus léger pour épuration */
             font-size: 1em; 
         }
         html[data-bs-theme="dark"] .menu-item-flex {
             border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
-        .item-info-flex {
-            gap: 5px;
-        }
-
         .item-description-v2 {
             font-size: 0.85em; 
             color: var(--color-text);
             font-weight: 300;
-            opacity: 0.8; /* Légèrement estompé */
+            opacity: 0.8; 
         }
 
         .item-price-flex {
@@ -461,7 +464,7 @@
             position: sticky; 
             top: 80px; 
             border: var(--color-accent-border);
-            text-align: center; /* Centrer le contenu */
+            text-align: center; 
         }
         
         .order-total {
@@ -480,7 +483,7 @@
         .order-summary p {
             font-size: 0.9em; 
             margin-bottom: 25px;
-            opacity: 0.9; /* Légèrement estompé */
+            opacity: 0.9; 
         }
         
         .order-summary .whatsapp-button {
@@ -488,44 +491,79 @@
         }
 
 
-        /* Section Contact (Épurée) */
+        /* Section Contact (Épurée - Single Card) */
         .contact-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px; 
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
         }
-
+        
         .contact-card-modern {
-            padding: 30px; 
-            text-align: center; /* Centrer le texte */
+            max-width: 480px; /* Largeur de carte augmentée pour plus d'espace */
+            width: 100%;
+            padding: 35px 40px; 
+            text-align: left; /* Aligner le texte à gauche */
         }
         
-        .contact-card-modern h3 {
-            font-size: 1.8em; 
-            margin-bottom: 20px;
-        }
-        
-        .contact-card-modern .contact-info-group, .contact-card-modern li {
-            font-size: 1em; 
-            margin-bottom: 12px; 
-            line-height: 1.5;
+        .contact-card-modern .contact-info-group {
+            font-size: 1.2em; 
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 25px;
             display: flex;
             align-items: center;
-            justify-content: center; /* Centrer les icônes et le texte */
+            justify-content: flex-start;
             gap: 10px;
-            font-weight: 300;
         }
-        
+
+        .contact-card-modern p {
+            font-size: 1em; 
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-weight: 300;
+            padding-left: 5px; /* Décalage pour l'info */
+        }
+
+        .contact-card-modern strong {
+            font-weight: 500;
+        }
+
+        .contact-card-modern h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em; 
+            color: var(--color-primary);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+
         .contact-card-modern ul {
             list-style: none;
-            padding-left: 0;
-            margin-top: 15px;
+            padding-left: 5px; 
+            margin-top: 10px;
+        }
+        .contact-card-modern ul li {
+            display: block; 
+            margin-bottom: 5px;
+            font-size: 0.95em;
+            font-weight: 300;
+            /* Pas d'icône pour les heures pour épuration */
         }
         
+        /* Bouton Voir sur Maps (Full width) */
         .contact-card-modern .btn-primary {
+            width: 100%;
             margin-top: 30px;
-            width: auto; /* Laisser le bouton s'adapter à son contenu */
+            background-color: var(--color-secondary); /* Beige doux */
+            color: white; 
+            font-weight: 500;
+            padding: 14px 0; /* Un peu plus grand */
         }
+        .contact-card-modern .btn-primary:hover {
+            background-color: color-mix(in srgb, var(--color-secondary), black 10%);
+        }
+
 
         /* Footer */
         footer {
@@ -538,7 +576,7 @@
         }
         html[data-bs-theme="dark"] footer { color: #ccc; }
 
-        /* WhatsApp Flottant (Reste en bas à droite) */
+        /* WhatsApp Flottant */
         .whatsapp-float {
             position: fixed;
             bottom: 20px; 
@@ -563,10 +601,6 @@
 
         /* Media Queries (Responsive) */
         @media (max-width: 992px) {
-            /* Pas de menu mobile burger actif, donc on ne fait rien ici */
-            .nav-links { display: none; } /* Cache les liens de nav principaux */
-            .menu-toggle { display: none !important; } /* S'assure qu'il est bien masqué */
-            
             .hero {
                 height: 400px;
                 margin-bottom: 60px;
@@ -583,7 +617,7 @@
             }
             
             /* Mise en page en pile */
-            .order-layout, .contact-section {
+            .order-layout {
                 flex-direction: column;
             }
             
@@ -599,27 +633,14 @@
         
         @media (max-width: 600px) {
             .logo a {
-                font-size: 2em; /* Réduire un peu pour les petits écrans */
-            }
-            .nav-links { display: none; } /* S'assurer que la navigation est masquée */
-            .dark-mode-toggle { 
-                margin-left: 0; 
-                font-size: 1.1em; /* Ajuster la taille de l'icône du switcher */
-            }
-            .dark-mode-toggle .switcher-icon {
-                width: 28px;
-                height: 16px;
-            }
-            .dark-mode-toggle .switcher-icon::before {
-                width: 12px;
-                height: 12px;
-                top: 2px;
-                left: 2px;
-            }
-            html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon::before {
-                transform: translateX(12px); /* Ajuster le décalage */
+                font-size: 2.4em; 
             }
 
+            .dark-mode-toggle { 
+                margin-left: 0; 
+                font-size: 1.1em; 
+            }
+            
             .hero {
                 height: 300px;
                 margin-bottom: 30px;
@@ -627,10 +648,6 @@
             .hero-content h1 {
                 font-size: 1.8em;
                 margin-bottom: 10px;
-            }
-            .hero-content p {
-                font-size: 0.9em;
-                margin-bottom: 20px;
             }
             
             .signature-grid, .gallery-grid {
@@ -646,7 +663,7 @@
             }
             
             .item-price-flex {
-                display: none; /* Masquer le prix unitaire pour plus de place */
+                display: none; 
             }
             
             .item-quantity-flex {
@@ -682,13 +699,6 @@
                 bottom: 15px;
                 right: 15px;
             }
-            
-            .contact-card-modern h3 {
-                font-size: 1.5em;
-            }
-            .contact-card-modern .contact-info-group, .contact-card-modern li {
-                font-size: 0.9em;
-            }
         }
     </style>
 </head>
@@ -711,7 +721,9 @@
                 </button>
             </div>
         </nav>
-        </header>
+        
+
+</header>
 
     <main>
         <section class="hero">
@@ -1124,37 +1136,30 @@
         </section>
 
         <section id="contact">
-            <h2><span class="icon-text">📞</span> Nous Contacter</h2>
+            <h2><i class="fas fa-phone-alt"></i> Contact & Informations</h2>
             <div class="contact-section">
                 
                 <div class="contact-card-modern">
-                    <h3>Informations Pratiques</h3>
                     <p class="contact-info-group">
-                        <i class="fas fa-map-marker-alt" style="color: var(--color-primary);"></i> 
-                        <strong>Adresse :</strong> 9925+HJ6, Cotonou, Bénin
+                        <i class="fas fa-map-marker-alt"></i> Où nous trouver ?
                     </p>
-                    <p class="contact-info-group">
-                        <i class="fas fa-phone-alt" style="color: var(--color-primary);"></i> 
-                        <strong>Téléphone :</strong> +229 01 97 95 68 82
-                    </p>
-                    <p class="contact-info-group">
-                        <i class="fab fa-whatsapp" style="color: var(--color-whatsapp-bg);"></i> 
-                        <strong>WhatsApp Commande :</strong> +229 96 31 76 85
-                    </p>
+                    <div style="padding-left: 5px;">
+                        <p><strong>Nom :</strong> Côme Tchigan</p>
+                        <p><strong>Adresse :</strong> 9925+HJ6, Cotonou, Bénin</p>
+                        <p style="margin-bottom: 25px;"><strong>Téléphone :</strong> +229 01 97 95 68 82</p>
 
+                        <h4>Horaires :</h4>
+                        <ul>
+                            <li><strong>Lundi :</strong> Fermé</li>
+                            <li><strong>Mardi – Vendredi :</strong> 11:00 – 00:00</li> 
+                            <li><strong>Samedi :</strong> 10:00 – 02:00</li>
+                            <li><strong>Dimanche :</strong> 10:00 – 00:00</li>
+                        </ul>
+                    </div>
+                    
                     <a href="https://maps.google.com/?q=9925%2BHJ6,+Cotonou,+Bénin" target="_blank" class="btn-primary">
-                        <i class="fas fa-map-marked-alt"></i> Voir la carte
+                        <i class="fas fa-map-marked-alt"></i> Voir sur Maps
                     </a>
-                </div>
-                
-                <div class="contact-card-modern">
-                    <h3>Horaires d'Ouverture</h3>
-                    <ul>
-                        <li><i class="fas fa-calendar-times" style="color: var(--color-primary);"></i> Lundi : <span style="font-weight: 500;">Fermé</span></li>
-                        <li><i class="fas fa-calendar-day" style="color: var(--color-primary);"></i> Mardi – Vendredi : 11:00 – 00:00</li> 
-                        <li><i class="fas fa-calendar-day" style="color: var(--color-primary);"></i> Samedi : 10:00 – 02:00</li>
-                        <li><i class="fas fa-calendar-day" style="color: var(--color-primary);"></i> Dimanche : 10:00 – 00:00</li>
-                    </ul>
                 </div>
             </div>
         </section>
@@ -1178,7 +1183,6 @@
         function setDarkMode(isDark) {
             htmlElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
             localStorage.setItem('darkMode', isDark);
-            // La transition de l'icône est gérée via CSS avec le data-bs-theme
         }
         
         const storedMode = localStorage.getItem('darkMode');
@@ -1205,12 +1209,11 @@
         const categoryHeaders = document.querySelectorAll('.category-header');
         categoryHeaders.forEach(header => {
             header.addEventListener('click', () => {
-                const content = header.nextElementSibling; // Le contenu est juste après l'en-tête
+                const content = header.nextElementSibling;
                 const icon = header.querySelector('.fa-chevron-down');
 
-                // Toggle la classe 'active' sur le contenu
                 content.classList.toggle('active');
-                header.classList.toggle('closed'); // Pour la bordure
+                header.classList.toggle('closed');
                 
                 if (content.classList.contains('active')) {
                     content.style.maxHeight = content.scrollHeight + 'px';
@@ -1222,7 +1225,6 @@
             });
         });
         
-        // Ajuster la hauteur de l'accordéon lors du redimensionnement 
         window.addEventListener('resize', () => {
             document.querySelectorAll('.category-content.active').forEach(content => {
                 content.style.maxHeight = content.scrollHeight + 'px';
@@ -1282,7 +1284,7 @@
             document.querySelectorAll('.menu-item-flex').forEach(itemElement => {
                 const itemKey = itemElement.dataset.item;
                 const qtyInput = itemElement.querySelector('.qty-input');
-                const priceInput = itemElement.querySelector('.price-input'); // Peut être null pour les prix fixes
+                const priceInput = itemElement.querySelector('.price-input');
                 const quantity = parseInt(qtyInput.value) || 0;
                 
                 if (quantity > 0) {
@@ -1367,6 +1369,8 @@
             window.open(whatsappUrl, '_blank');
         }
 
+        // --- 5. Initialisation du contenu de l'accordéon (pour qu'il ne soit pas ouvert par défaut)
+        // On peut ajouter ici une logique pour ouvrir le premier ou rien
     </script>
 
 </body>
