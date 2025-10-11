@@ -575,6 +575,26 @@
         .contact-card-modern .phone-options .call-button:hover {
             background-color: color-mix(in srgb, var(--color-secondary), black 10%);
         }
+        
+        /* Style pour la nouvelle alerte de préfixe */
+        .call-prefix-alert {
+            font-size: 0.85em;
+            color: var(--color-primary); /* Rendre le texte visible mais secondaire */
+            background-color: var(--color-total-bg);
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .call-prefix-alert i {
+            color: var(--color-primary);
+            font-size: 1.1em;
+        }
 
 
         .contact-card-modern strong {
@@ -804,6 +824,11 @@
             
             .contact-card-modern .phone-options {
                 flex-direction: column; 
+            }
+            
+            .call-prefix-alert {
+                font-size: 0.8em;
+                padding: 8px 12px;
             }
         }
     </style>
@@ -1243,6 +1268,12 @@
                         <p><strong>Téléphone 2 :</strong> (+229)96317685</p>
 
                         <h4>Nous Contacter Directement :</h4>
+                        
+                        <div class="call-prefix-alert">
+                            <i class="fas fa-exclamation-triangle"></i> 
+                            Alerte : Pour les appels directs, pensez à ajouter le préfixe local '01' si votre téléphone ne le fait pas automatiquement.
+                        </div>
+
                         <div class="phone-options">
                             <a href="tel:+22997956882" class="call-button">
                                 <i class="fas fa-phone-alt"></i> Appeler (+229)97956882
