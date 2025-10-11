@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 <head>
@@ -6,7 +7,7 @@
     <title>Côme Tchigan - Cuisine Béninoise Authentique</title>
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAfW21jAAAACXBIWXMAAAsTAAALEwEAmpwYAAABHUlEQ4nGNgGAWDAzYQjM8I1xYkPnv2bH8TGBiI3d3d+w0MDPTy8nIHMzMz/05OTgK8QzFQDdEwX3t7+x+Qn5//A0g3f/z48eO/gGj23r17/3+m5n8GBgY6sJqBgYFhB0gK/GdgYOB4g4E3iYGBoQ+Ynp7+NTAwMPgEIPoYGBjYtBwXF3duYGDgXwwMzKqBgYGhB4iJifk/wAApPzAwwAYwzMrKysJqBgYGgg0gJk1QUFDfwsjI6M9gaGFhYRsQGBh4DMD4+PiPgYGBgQ+YnJy8QTAwMHxAo/j379//Y2BgsBHgKAYK0TCfE0sQy2FhYd9fXV3tZ2BgoBHgr8TEjRsvwzAYHh7+GxgYGOgEGACg/x4qS8s0DAAAAAElFTkSuQmCC">
     
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
@@ -25,7 +26,9 @@
             --color-button-text: white;
             --color-total-bg: #f5f0e9; 
             --color-input-bg: #ffffff;
-            --color-accent-border: 1px solid rgba(160, 82, 45, 0.15); /* Bordure douce */
+            --color-accent-border: 1px solid rgba(160, 82, 45, 0.1); /* Bordure très douce */
+            --color-whatsapp-bg: #25D366;
+            --color-whatsapp-hover: #128C7E;
         }
         
         /* Dark Mode Variables (Minimaliste/Sombre) */
@@ -42,7 +45,7 @@
             --color-button-text: #1C1C1E; /* Texte foncé sur bouton clair */
             --color-total-bg: #292929;
             --color-input-bg: #3A3A3C;
-            --color-accent-border: 1px solid rgba(197, 152, 109, 0.15);
+            --color-accent-border: 1px solid rgba(197, 152, 109, 0.1);
         }
 
         /* Styles de base (Apple-like, Slim) */
@@ -50,7 +53,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+            transition: background-color 0.4s ease-out, color 0.4s ease-out, border-color 0.4s ease-out, box-shadow 0.4s ease-out, transform 0.2s ease;
         }
 
         body {
@@ -58,11 +61,11 @@
             line-height: 1.6;
             color: var(--color-text);
             background-color: var(--color-bg);
-            padding-top: 60px; 
-            font-weight: 300; /* SLIM: La clé du look moderne */
+            padding-top: 60px; /* Espace pour le header */
+            font-weight: 300; 
             min-height: 100vh; 
         }
-        
+
         /* Typographie */
         h1, h2, h3 {
             font-family: 'Playfair Display', serif; 
@@ -72,16 +75,16 @@
 
         h2 {
             text-align: center;
-            font-size: 2.2em; 
-            margin-bottom: 50px; /* Plus d'espace blanc */
+            font-size: 2.2em;
+            margin-bottom: 50px;
         }
-
+        
         /* Header (Apple : Fin et Flottant) */
         header {
             background-color: var(--color-card-bg);
-            backdrop-filter: blur(10px); 
+            backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 2px 5px var(--color-shadow);
+            box-shadow: 0 2px 6px var(--color-shadow);
             position: fixed;
             top: 0;
             left: 0;
@@ -99,18 +102,22 @@
             height: 60px;
         }
 
+        /* Logo Côme Tchigan (Police Extravagante style Canva) */
         .logo a {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8em; 
+            font-family: 'Dancing Script', cursive; /* Nouvelle police */
+            font-size: 2.5em; /* Agrandie */
             font-weight: 700;
             color: var(--color-primary);
             text-decoration: none;
+            text-shadow: 1px 1px 3px var(--color-shadow-light); /* Ombre douce */
         }
         
         .nav-links {
             list-style: none;
             display: flex;
             gap: 30px; 
+            margin: 0; 
+            padding: 0; 
         }
 
         .nav-links a {
@@ -118,6 +125,7 @@
             color: var(--color-text);
             font-weight: 400; 
             padding: 5px 0; 
+            font-size: 1.05em; /* Légèrement augmentée */
         }
 
         .nav-links a:hover {
@@ -130,46 +138,83 @@
             color: var(--color-button-text);
             padding: 12px 30px; 
             border: none;
-            border-radius: 30px; /* Gélule */
-            font-size: 1em;
+            border-radius: 30px; 
+            font-size: 1em; 
             font-weight: 500;
             cursor: pointer;
-            box-shadow: 0 4px 10px var(--color-shadow); 
+            box-shadow: 0 4px 10px var(--color-shadow-light);
             text-decoration: none; 
-            display: inline-block;
-            transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
+            display: inline-flex; 
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
         
         .btn-primary:hover, .whatsapp-button:hover {
-            background-color: color-mix(in srgb, var(--color-primary), black 10%); /* Légèrement plus foncé */
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px var(--color-shadow);
+            background-color: color-mix(in srgb, var(--color-primary), black 10%); 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 15px var(--color-shadow); 
         }
 
         .whatsapp-button {
-            background-color: #25D366; 
+            background-color: var(--color-whatsapp-bg); 
             color: white;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
         }
         .whatsapp-button:hover {
-            background-color: #128C7E;
+            background-color: var(--color-whatsapp-hover);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.45);
         }
 
-        /* Dark Mode Toggle */
+        /* Dark Mode Toggle (Icône de switcher iPhone) */
         .dark-mode-toggle {
             background: none;
             border: none;
             cursor: pointer;
             font-size: 1.2em;
-            color: var(--color-primary);
-            padding: 5px; 
+            color: var(--color-text); /* La couleur du texte par défaut */
+            padding: 8px;
+            margin-left: 15px;
+            display: flex; /* Pour centrer l'icône si besoin */
+            align-items: center;
+            justify-content: center;
         }
 
-        /* Menu Mobile */
-        .menu-toggle { display: none; } 
-        .mobile-menu { display: none; }
+        .dark-mode-toggle .switcher-icon {
+            width: 30px; /* Largeur de l'interrupteur */
+            height: 18px; /* Hauteur de l'interrupteur */
+            background-color: #ccc; /* Couleur de fond par défaut (off) */
+            border-radius: 9px; /* Forme de gélule */
+            position: relative;
+            transition: background-color 0.3s;
+        }
+
+        .dark-mode-toggle .switcher-icon::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px; /* Taille du "bouton" */
+            height: 14px;
+            background-color: white;
+            border-radius: 50%; /* Cercle */
+            transition: transform 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+
+        html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon {
+            background-color: var(--color-primary); /* Couleur quand on est en mode sombre */
+        }
+
+        html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon::before {
+            transform: translateX(12px); /* Déplacement vers la droite en mode sombre */
+        }
         
-        /* Hero Section (Plus Grand, Plus Minimaliste) */
+        /* Menu Mobile (Supprimé car non fonctionnel dans v18) */
+        .menu-toggle { display: none !important; } 
+        .mobile-menu { display: none !important; }
+        
+        /* Hero Section */
         .hero {
             height: 550px;
             background: url('plat_hero.jpg') no-repeat center center/cover;
@@ -187,48 +232,55 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.2); 
+            background: rgba(0, 0, 0, 0.25); /* Overlay léger */
             z-index: 1;
         }
 
         .hero-content {
             z-index: 2;
             text-align: center;
-            color: white; /* Contraste sur l'image */
+            color: white; 
             padding: 30px;
             max-width: 800px;
         }
         
         .hero-content h1 {
             color: white; 
-            font-size: 3.5em;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            font-size: 3.5em; 
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); 
             margin-bottom: 15px;
         }
         
         .hero-content p {
-            font-size: 1.2em;
+            font-size: 1.2em; 
             font-weight: 400;
             margin-bottom: 30px;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
         }
+
+        /* Bouton "Passer Commande" du Hero (un peu plus grand) */
+        .hero .btn-primary {
+            padding: 14px 40px; /* Agrandir */
+            font-size: 1.1em; /* Agrandir */
+        }
+
 
         /* Main Content */
         main {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px 40px; 
+            padding: 0 20px 50px;
         }
 
         section {
-            margin-bottom: 80px;
+            margin-bottom: 90px; 
         }
         
         /* Grille des Plats Signature & Galerie */
         .signature-grid, .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            gap: 30px; 
         }
         
         /* Cartes Flottantes (Apple Cozy) */
@@ -236,21 +288,20 @@
             background-color: var(--color-card-bg);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border-radius: 15px; 
+            border-radius: 18px; 
             box-shadow: 0 8px 20px var(--color-shadow-light); 
             overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
             border: var(--color-accent-border);
         }
         
         .signature-card:hover, .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px var(--color-shadow);
+            transform: translateY(-5px); 
+            box-shadow: 0 12px 30px var(--color-shadow); 
         }
 
         .signature-card img, .gallery-item img {
             width: 100%;
-            height: 250px; 
+            height: 250px;
             object-fit: cover;
             display: block;
         }
@@ -260,56 +311,60 @@
         }
 
         .signature-info h3 {
-            font-size: 1.4em;
+            font-size: 1.5em; 
             margin-bottom: 8px;
         }
         
-        /* Section Commande (Optimisation PC/Mobile) */
+        /* Section Commande (Plus Fondu - Épuré) */
         .order-layout {
             display: flex;
-            gap: 30px;
+            gap: 30px; 
         }
         
         .menu-list-container {
-            flex: 2; /* Prend 2/3 de l'espace sur PC */
+            flex: 2; 
         }
         
         .summary-container {
-            flex: 1; /* Prend 1/3 de l'espace sur PC */
+            flex: 1; 
         }
         
-        /* Cartes Menu Expansibles (Remplacement de l'Accordéon) */
+        /* Cartes Menu Expansibles (Plus Épurées) */
         .menu-category-card {
-            margin-bottom: 20px;
-            border: var(--color-accent-border);
+            margin-bottom: 20px; 
+            border: none; /* Supprimer la bordure */
+            background-color: var(--color-card-bg); /* S'assurer du fond */
+            border-radius: 18px;
+            box-shadow: 0 5px 15px var(--color-shadow-light); /* Ombre légère */
+            overflow: hidden;
         }
 
         .category-header {
-            padding: 20px;
-            font-size: 1.2em;
-            font-weight: 600;
+            padding: 20px 25px; 
+            font-size: 1.2em; 
+            font-weight: 500; /* Moins gras */
             color: var(--color-primary);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: var(--color-total-bg); /* Fond légèrement différent */
-            border-radius: 15px 15px 0 0;
+            background-color: var(--color-card-bg); /* Même fond que la carte */
+            border-bottom: var(--color-accent-border); /* Bordure discrète */
         }
         
         .category-header.closed {
-            border-radius: 15px;
+            border-bottom: none; /* Pas de bordure si fermé */
         }
-
+        
         .category-content {
+            padding: 0 25px;
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
-            padding: 0 20px;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out; /* Transition douce */
         }
         
         .category-content.active {
-            padding: 15px 20px 20px;
+            padding: 15px 25px 20px; /* Réduire un peu le padding */
         }
         
         .category-header i {
@@ -319,56 +374,55 @@
         /* Item de Menu (Plus Clean) */
         .menu-item-flex {
             display: grid;
-            grid-template-columns: 1fr auto auto; /* Nom | Prix | Qte/Input */
+            grid-template-columns: 1fr auto auto; 
             align-items: center;
-            padding: 15px 0;
-            border-bottom: 1px dashed var(--color-shadow-light);
-            font-weight: 400;
+            padding: 15px 0; 
+            border-bottom: 1px solid rgba(0,0,0,0.05); /* Ligne de séparation plus fine */
+            font-weight: 300; /* Plus léger */
+            font-size: 1em; 
         }
-        
-        .menu-item-flex:last-child {
-            border-bottom: none;
+        html[data-bs-theme="dark"] .menu-item-flex {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
-        
+
         .item-info-flex {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
+            gap: 5px;
         }
 
         .item-description-v2 {
-            font-size: 0.85em;
+            font-size: 0.85em; 
             color: var(--color-text);
             font-weight: 300;
+            opacity: 0.8; /* Légèrement estompé */
         }
 
         .item-price-flex {
             font-weight: 500;
             color: var(--color-primary);
             text-align: right;
-            margin-right: 15px;
+            margin-right: 15px; 
         }
         
         /* Quantité/Input (Cozy & Slim) */
         .item-quantity-flex {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px; 
         }
         
         .item-quantity-flex button {
             background-color: var(--color-secondary);
             color: var(--color-text); 
             border: none;
-            width: 25px;
-            height: 25px;
+            width: 28px; 
+            height: 28px; 
             border-radius: 50%;
             cursor: pointer;
-            font-size: 1.1em;
+            font-size: 1.1em; 
             line-height: 1;
             padding: 0;
-            font-weight: 500;
-            transition: background-color 0.2s;
+            font-weight: 400;
+            box-shadow: 0 1px 3px var(--color-shadow-light);
         }
         .item-quantity-flex button:hover {
             background-color: var(--color-primary);
@@ -376,34 +430,38 @@
         }
         
         .qty-input {
-            width: 40px;
+            width: 40px; 
             text-align: center;
             border: var(--color-accent-border);
             background-color: var(--color-input-bg);
             border-radius: 8px; 
             padding: 5px;
-            font-weight: 400;
+            font-weight: 300;
+            font-size: 0.95em;
         }
 
         .price-input {
-            width: 100px; /* Plus large pour le prix unitaire */
+            width: 100px; 
             border: var(--color-accent-border);
             background-color: var(--color-input-bg);
             border-radius: 8px;
             padding: 5px 8px;
             text-align: center;
             margin-left: 10px;
-            font-weight: 400;
+            font-weight: 300;
+            font-size: 0.95em;
         }
 
         /* Summary (Total) */
         .order-summary {
             background-color: var(--color-card-bg);
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 10px var(--color-shadow-light);
-            position: sticky; /* Reste en place au scroll sur PC */
-            top: 80px;
+            padding: 25px; 
+            border-radius: 18px; 
+            box-shadow: 0 5px 15px var(--color-shadow-light);
+            position: sticky; 
+            top: 80px; 
+            border: var(--color-accent-border);
+            text-align: center; /* Centrer le contenu */
         }
         
         .order-total {
@@ -411,42 +469,51 @@
             color: var(--color-primary);
             font-size: 1.3em; 
             font-weight: 600;
-            padding: 15px;
-            border-radius: 10px;
+            padding: 15px; 
+            border-radius: 10px; 
             margin-bottom: 20px; 
             display: flex;
             justify-content: space-between;
             box-shadow: 0 2px 5px var(--color-shadow-light);
         }
 
-        .whatsapp-button {
+        .order-summary p {
+            font-size: 0.9em; 
+            margin-bottom: 25px;
+            opacity: 0.9; /* Légèrement estompé */
+        }
+        
+        .order-summary .whatsapp-button {
             width: 100%;
         }
 
-        /* Section Contact (Apple Clean) */
+
+        /* Section Contact (Épurée) */
         .contact-section {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            gap: 30px; 
         }
 
         .contact-card-modern {
-            padding: 30px;
+            padding: 30px; 
+            text-align: center; /* Centrer le texte */
         }
         
         .contact-card-modern h3 {
-            font-size: 1.8em;
+            font-size: 1.8em; 
             margin-bottom: 20px;
-            text-align: center;
         }
         
-        .contact-card-modern p, .contact-card-modern li {
-            font-size: 1.05em;
-            margin-bottom: 10px;
+        .contact-card-modern .contact-info-group, .contact-card-modern li {
+            font-size: 1em; 
+            margin-bottom: 12px; 
             line-height: 1.5;
             display: flex;
             align-items: center;
+            justify-content: center; /* Centrer les icônes et le texte */
             gap: 10px;
+            font-weight: 300;
         }
         
         .contact-card-modern ul {
@@ -454,32 +521,19 @@
             padding-left: 0;
             margin-top: 15px;
         }
-
-        .map-button {
-            background-color: var(--color-secondary);
-            color: var(--color-text);
-            border: none;
-            padding: 10px 25px;
-            border-radius: 25px;
-            font-weight: 500;
-            margin-top: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
         
-        .map-button:hover {
-            background-color: var(--color-primary);
-            color: white;
+        .contact-card-modern .btn-primary {
+            margin-top: 30px;
+            width: auto; /* Laisser le bouton s'adapter à son contenu */
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 25px;
+            padding: 25px; 
             background-color: var(--color-footer-bg);
             color: #555;
-            font-size: 0.9em;
+            font-size: 0.95em; 
             border-top: var(--color-accent-border);
         }
         html[data-bs-theme="dark"] footer { color: #ccc; }
@@ -487,132 +541,153 @@
         /* WhatsApp Flottant (Reste en bas à droite) */
         .whatsapp-float {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
+            bottom: 20px; 
+            right: 20px; 
+            width: 50px; 
+            height: 50px; 
             line-height: 50px;
             border-radius: 50%;
-            background-color: #25D366;
+            background-color: var(--color-whatsapp-bg);
             color: white;
             text-align: center;
-            font-size: 30px;
+            font-size: 28px; 
             z-index: 1000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
             transition: transform 0.2s, box-shadow 0.2s;
         }
         
         .whatsapp-float:hover {
-            transform: scale(1.05);
+            transform: scale(1.08); 
             box-shadow: 0 6px 15px rgba(0,0,0,0.35);
         }
 
         /* Media Queries (Responsive) */
         @media (max-width: 992px) {
-            /* Mobile Navigation */
-            .nav-links { display: none; }
-            .menu-toggle { display: block; }
-            .dark-mode-toggle { margin-left: 0; }
+            /* Pas de menu mobile burger actif, donc on ne fait rien ici */
+            .nav-links { display: none; } /* Cache les liens de nav principaux */
+            .menu-toggle { display: none !important; } /* S'assure qu'il est bien masqué */
             
-            .mobile-menu {
-                position: fixed;
-                top: 60px;
-                left: 0;
-                width: 100%;
-                background-color: var(--color-card-bg);
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-                box-shadow: 0 4px 8px var(--color-shadow);
-                flex-direction: column;
-                padding: 10px 0;
-                z-index: 999;
-                border-bottom: var(--color-accent-border);
+            .hero {
+                height: 400px;
+                margin-bottom: 60px;
             }
-            .mobile-menu a {
-                padding: 12px 20px;
-                text-decoration: none;
-                color: var(--color-text);
-                font-weight: 500;
-                border-bottom: 1px dashed var(--color-shadow-light);
+            .hero-content h1 {
+                font-size: 2.8em;
             }
-            .mobile-menu a:hover {
-                background-color: var(--color-total-bg);
+            .hero-content p {
+                font-size: 1em;
             }
-
+            h2 {
+                font-size: 2em;
+                margin-bottom: 40px;
+            }
+            
             /* Mise en page en pile */
             .order-layout, .contact-section {
                 flex-direction: column;
             }
             
             .order-summary {
-                position: static; /* Retire le sticky sur mobile */
+                position: static; 
                 margin-top: 30px;
             }
             
             .price-input {
-                width: 80px;
-            }
-
-            .hero {
-                height: 400px;
-                margin-bottom: 50px;
-            }
-            .hero-content h1 {
-                font-size: 2.5em;
-            }
-            .contact-card-modern h3 {
-                font-size: 1.5em;
+                width: 90px;
             }
         }
         
         @media (max-width: 600px) {
-            .hero-content {
-                padding: 15px;
+            .logo a {
+                font-size: 2em; /* Réduire un peu pour les petits écrans */
+            }
+            .nav-links { display: none; } /* S'assurer que la navigation est masquée */
+            .dark-mode-toggle { 
+                margin-left: 0; 
+                font-size: 1.1em; /* Ajuster la taille de l'icône du switcher */
+            }
+            .dark-mode-toggle .switcher-icon {
+                width: 28px;
+                height: 16px;
+            }
+            .dark-mode-toggle .switcher-icon::before {
+                width: 12px;
+                height: 12px;
+                top: 2px;
+                left: 2px;
+            }
+            html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon::before {
+                transform: translateX(12px); /* Ajuster le décalage */
+            }
+
+            .hero {
+                height: 300px;
+                margin-bottom: 30px;
             }
             .hero-content h1 {
-                font-size: 2em;
+                font-size: 1.8em;
+                margin-bottom: 10px;
             }
             .hero-content p {
-                font-size: 1em;
+                font-size: 0.9em;
+                margin-bottom: 20px;
             }
             
             .signature-grid, .gallery-grid {
                 grid-template-columns: 1fr;
+                gap: 20px;
             }
             
             .menu-item-flex {
-                grid-template-columns: 1fr auto; /* Nom/Prix | Qte/Input (Simplification) */
-                gap: 10px;
+                grid-template-columns: 1fr auto; 
+                gap: 8px;
+                padding: 12px 0;
+                font-size: 0.95em;
             }
             
             .item-price-flex {
-                display: none; /* Cache le prix unitaire pour plus de place */
+                display: none; /* Masquer le prix unitaire pour plus de place */
             }
             
             .item-quantity-flex {
-                flex-direction: row-reverse; /* Boutons à droite de l'input */
+                flex-direction: row-reverse; 
                 justify-content: flex-end;
+                gap: 5px;
             }
             
+            .qty-input {
+                width: 35px;
+                padding: 3px;
+            }
+            
+            .item-quantity-flex button {
+                width: 26px;
+                height: 26px;
+                font-size: 0.9em;
+            }
+
             .price-input {
                 margin-left: 0;
-                order: 3; /* Le prix unitaire passe après les quantités sur mobile */
-            }
-            
-            .item-info-flex {
-                order: 1; 
-            }
-            .item-quantity-flex > div {
-                order: 2;
-                display: flex;
-                gap: 5px;
+                order: 3; 
+                width: 70px;
+                padding: 3px 5px;
+                font-size: 0.85em;
             }
             
             .whatsapp-float {
                 width: 45px;
                 height: 45px;
                 line-height: 45px;
-                font-size: 25px;
+                font-size: 24px;
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .contact-card-modern h3 {
+                font-size: 1.5em;
+            }
+            .contact-card-modern .contact-info-group, .contact-card-modern li {
+                font-size: 0.9em;
             }
         }
     </style>
@@ -632,21 +707,11 @@
             
             <div style="display: flex; align-items: center; gap: 10px;">
                  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
-                    <i class="fas fa-sun"></i> 
-                </button>
-                <button class="menu-toggle" aria-label="Toggle menu">
-                    <i class="fas fa-bars"></i>
+                    <span class="switcher-icon"></span> 
                 </button>
             </div>
         </nav>
-        
-        <div id="mobileMenu" class="mobile-menu">
-            <a href="#signature" onclick="closeMobileMenu()">Plats Signature</a>
-            <a href="#commander" onclick="closeMobileMenu()">Menu & Commande</a>
-            <a href="#galerie-cadre" onclick="closeMobileMenu()">Cadre</a>
-            <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-        </div>
-    </header>
+        </header>
 
     <main>
         <section class="hero">
@@ -719,7 +784,7 @@
                 <div class="menu-list-container">
                     
                     <div class="menu-category-card">
-                        <div class="category-header closed" data-target="content1-v2">
+                        <div class="category-header" data-target="content1-v2">
                             1. Protéines (Viandes & Volailles)
                             <i class="fas fa-chevron-down"></i>
                         </div>
@@ -799,7 +864,7 @@
                     </div>
 
                     <div class="menu-category-card">
-                        <div class="category-header closed" data-target="content2-v2">
+                        <div class="category-header" data-target="content2-v2">
                             2. Poissons (Prix Multiples & Flexibles)
                             <i class="fas fa-chevron-down"></i>
                         </div>
@@ -872,7 +937,7 @@
                     </div>
 
                     <div class="menu-category-card">
-                        <div class="category-header closed" data-target="content3-v2">
+                        <div class="category-header" data-target="content3-v2">
                             3. Accompagnements et Suppléments
                             <i class="fas fa-chevron-down"></i>
                         </div>
@@ -965,7 +1030,7 @@
                     </div>
 
                     <div class="menu-category-card">
-                        <div class="category-header closed" data-target="content4-v2">
+                        <div class="category-header" data-target="content4-v2">
                             4. Sauces Spéciales
                             <i class="fas fa-chevron-down"></i>
                         </div>
@@ -1044,7 +1109,7 @@
                             <span id="totalPrice">0 FCFA</span>
                         </div>
                         
-                        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; color: var(--color-primary); font-weight: 400; margin-bottom: 25px;">
+                        <p>
                             * Le prix final des poissons sera confirmé sur WhatsApp.
                         </p>
 
@@ -1064,16 +1129,22 @@
                 
                 <div class="contact-card-modern">
                     <h3>Informations Pratiques</h3>
-                    <p><i class="fas fa-map-marker-alt" style="color: var(--color-primary);"></i> 
-                        <strong>Adresse :</strong> 9925+HJ6, Cotonou, Bénin</p>
-                    
-                    <p><i class="fas fa-phone-alt" style="color: var(--color-primary);"></i> 
-                        <strong>Téléphone :</strong> +229 01 97 95 68 82</p>
-                    
-                    <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> 
-                        <strong>WhatsApp Commande :</strong> +229 96 31 76 85</p>
+                    <p class="contact-info-group">
+                        <i class="fas fa-map-marker-alt" style="color: var(--color-primary);"></i> 
+                        <strong>Adresse :</strong> 9925+HJ6, Cotonou, Bénin
+                    </p>
+                    <p class="contact-info-group">
+                        <i class="fas fa-phone-alt" style="color: var(--color-primary);"></i> 
+                        <strong>Téléphone :</strong> +229 01 97 95 68 82
+                    </p>
+                    <p class="contact-info-group">
+                        <i class="fab fa-whatsapp" style="color: var(--color-whatsapp-bg);"></i> 
+                        <strong>WhatsApp Commande :</strong> +229 96 31 76 85
+                    </p>
 
-                    <button class="map-button" onclick="window.open('https://maps.google.com/?q=9925%2BHJ6,+Cotonou,+Bénin', '_blank')"><i class="fas fa-map-marked-alt"></i> Voir la carte</button>
+                    <a href="https://maps.google.com/?q=9925%2BHJ6,+Cotonou,+Bénin" target="_blank" class="btn-primary">
+                        <i class="fas fa-map-marked-alt"></i> Voir la carte
+                    </a>
                 </div>
                 
                 <div class="contact-card-modern">
@@ -1102,25 +1173,12 @@
         // --- 1. Gestion du Dark Mode ---
         const htmlElement = document.documentElement;
         const toggleButton = document.getElementById('darkModeToggle');
-        const menuToggle = document.querySelector('.menu-toggle');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const sunIcon = document.createElement('i');
-        sunIcon.classList.add('fas', 'fa-sun');
-        const moonIcon = document.createElement('i');
-        moonIcon.classList.add('fas', 'fa-moon');
+        const switcherIcon = toggleButton.querySelector('.switcher-icon');
 
         function setDarkMode(isDark) {
             htmlElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
             localStorage.setItem('darkMode', isDark);
-            
-            const iconToAdd = isDark ? moonIcon.cloneNode(true) : sunIcon.cloneNode(true);
-            const currentIcon = toggleButton.querySelector('i');
-            
-            if (currentIcon) {
-                toggleButton.replaceChild(iconToAdd, currentIcon);
-            } else {
-                toggleButton.appendChild(iconToAdd);
-            }
+            // La transition de l'icône est gérée via CSS avec le data-bs-theme
         }
         
         const storedMode = localStorage.getItem('darkMode');
@@ -1143,49 +1201,23 @@
 
         toggleButton.addEventListener('click', toggleDarkMode);
         
-        // --- 2. Gestion du Menu Mobile (Burger) ---
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            const isMenuOpen = mobileMenu.classList.contains('active');
-            menuToggle.querySelector('i').classList.toggle('fa-bars', !isMenuOpen);
-            menuToggle.querySelector('i').classList.toggle('fa-times', isMenuOpen);
-        });
-
-        function closeMobileMenu() {
-            mobileMenu.classList.remove('active');
-            menuToggle.querySelector('i').classList.remove('fa-times');
-            menuToggle.querySelector('i').classList.add('fa-bars');
-        }
-        
-        // --- 3. Gestion de l'Expansion des Cartes Menu ---
+        // --- 2. Gestion de l'Expansion des Cartes Menu ---
         const categoryHeaders = document.querySelectorAll('.category-header');
         categoryHeaders.forEach(header => {
             header.addEventListener('click', () => {
-                const targetId = header.dataset.target;
-                const content = document.getElementById(targetId);
-                const isActive = content.classList.contains('active');
+                const content = header.nextElementSibling; // Le contenu est juste après l'en-tête
+                const icon = header.querySelector('.fa-chevron-down');
 
-                // Toggle l'état de la carte cliquée
-                if (isActive) {
-                    content.classList.remove('active');
-                    content.style.maxHeight = '0';
-                    header.classList.add('closed');
-                    header.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
-                } else {
-                    // Fermer les autres (pour un design plus propre sur mobile)
-                    document.querySelectorAll('.category-content.active').forEach(c => {
-                        c.classList.remove('active');
-                        c.style.maxHeight = '0';
-                        const correspondingHeader = c.previousElementSibling;
-                        correspondingHeader.classList.add('closed');
-                        correspondingHeader.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
-                    });
-
-                    // Ouvrir l'actuel
-                    content.classList.add('active');
+                // Toggle la classe 'active' sur le contenu
+                content.classList.toggle('active');
+                header.classList.toggle('closed'); // Pour la bordure
+                
+                if (content.classList.contains('active')) {
                     content.style.maxHeight = content.scrollHeight + 'px';
-                    header.classList.remove('closed');
-                    header.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.style.maxHeight = '0';
+                    icon.style.transform = 'rotate(0deg)';
                 }
             });
         });
@@ -1197,7 +1229,7 @@
             });
         });
 
-        // --- 4. Logique de Commande et de Total (Optimisation pour Prix Flexibles) ---
+        // --- 3. Logique de Commande et de Total ---
         const menuItems = {
             // Prix Fixes
             mouton: { name: "Viande de Mouton", price: 2000, type: 'fixed' },
@@ -1226,7 +1258,7 @@
             carpe: { name: "Carpe", price: 0, type: 'flexible' },
         };
 
-        let currentOrder = {}; // Pour stocker les détails de la commande
+        let currentOrder = {}; 
 
         function updateQuantity(button, change, itemKey) {
             const container = button.closest('.menu-item-flex');
@@ -1235,7 +1267,7 @@
             let currentValue = parseInt(qtyInput.value);
             let newValue = currentValue + change;
 
-            if (newValue < 0) {
+            if (newValue < 0 || isNaN(newValue)) { 
                 newValue = 0;
             }
 
@@ -1246,12 +1278,11 @@
         function updateTotal() {
             let total = 0;
             currentOrder = {}; 
-            let orderDetails = [];
 
             document.querySelectorAll('.menu-item-flex').forEach(itemElement => {
                 const itemKey = itemElement.dataset.item;
                 const qtyInput = itemElement.querySelector('.qty-input');
-                const priceInput = itemElement.querySelector('.price-input');
+                const priceInput = itemElement.querySelector('.price-input'); // Peut être null pour les prix fixes
                 const quantity = parseInt(qtyInput.value) || 0;
                 
                 if (quantity > 0) {
@@ -1279,20 +1310,24 @@
             document.getElementById('totalPrice').innerText = total.toLocaleString('fr-FR') + ' FCFA';
         }
 
-        // Ajout des listeners pour les champs d'entrée manuelle
         document.querySelectorAll('.qty-input, .price-input').forEach(input => {
             input.addEventListener('change', (e) => {
-                // Validation pour ne pas avoir de valeurs négatives
                 if (parseInt(e.target.value) < 0 || isNaN(parseInt(e.target.value))) {
                     e.target.value = 0;
                 }
                 updateTotal();
             });
+             input.addEventListener('input', (e) => { 
+                if (parseInt(e.target.value) < 0 && e.target.value !== "") {
+                    e.target.value = 0;
+                }
+                updateTotal(); 
+            });
         });
         
-        // --- 5. Fonction d'envoi de la commande WhatsApp ---
+        // --- 4. Fonction d'envoi de la commande WhatsApp ---
         function prepareWhatsAppOrder() {
-            updateTotal(); // S'assurer que currentOrder est à jour
+            updateTotal(); 
             
             const phone = "22996317685";
             let finalMessage = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
