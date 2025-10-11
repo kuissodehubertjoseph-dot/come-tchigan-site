@@ -19,6 +19,7 @@
             --color-footer-bg: #E4D8C4; /* Fond légèrement plus foncé pour le bas */
             --color-link-hover: var(--color-accent);
             --color-total-bg: #e1f7e1; /* Vert très clair pour le total */
+            --color-star: gold; /* Couleur Or pour les étoiles */
         }
         
         /* Dark Mode Variables */
@@ -32,6 +33,7 @@
             --color-secondary: #FFDAB9; /* Pêche plus clair */
             --color-accent: #A2D148; /* Vert plus vif */
             --color-total-bg: #3d5e3d;
+            --color-star: #FFD700; /* Or en Dark Mode */
         }
 
         /* Styles de base et typographie */
@@ -510,11 +512,35 @@
             background-color: var(--color-primary);
         }
 
-        /* Notation Étoiles (Simple) */
+        /* NOUVEAU: Système de Notation Étoiles (CSS Pur) */
         .rating-stars {
-            color: gold;
-            font-size: 1.2em;
-            margin-bottom: 10px;
+            display: flex;
+            flex-direction: row-reverse; /* Inverse l'ordre pour que 5 soit à gauche */
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .rating-stars input {
+            display: none; /* Cache les radios standards */
+        }
+
+        .rating-stars label {
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            font-size: 25px;
+            color: #ccc; /* Étoile grise par défaut */
+            text-align: center;
+            line-height: 1;
+            margin: 0 2px;
+            transition: color 0.2s;
+        }
+
+        /* Style lorsque l'utilisateur survole ou a sélectionné */
+        .rating-stars input:checked ~ label,
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+            color: var(--color-star); /* Couleur or au survol/sélection */
         }
 
         /* Footer */
@@ -593,6 +619,13 @@
             
             .item-quantity-flex input.price-input {
                 margin-top: 5px;
+            }
+            
+            /* Ajustement étoiles sur petit écran */
+            .rating-stars label {
+                width: 25px;
+                height: 25px;
+                font-size: 20px;
             }
         }
     </style>
@@ -1033,20 +1066,27 @@
                     <li>Samedi : 10:00 – 02:00</li>
                     <li>Dimanche : 10:00 – 00:00</li>
                 </ul>
-                <button class="map-button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=9925+HJ6,+Cotonou,+Bénin', '_blank')"><i class="fas fa-map-marked-alt"></i> Voir sur Maps</button>
+                <button class="map-button" onclick="window.open('https://maps.google.com/?q=9925%2BHJ6,+Cotonou,+Bénin', '_blank')"><i class="fas fa-map-marked-alt"></i> Voir sur Maps</button>
             </div>
 
             <div class="review-card">
                 <h3><span class="icon-text">⭐</span> Laisser un Avis</h3>
                 <label for="reviewName">Votre nom :</label>
                 <input type="text" id="reviewName" placeholder="Votre nom">
-                <label for="reviewStars">Note :</label>
+                
+                <label>Note :</label>
                 <div class="rating-stars">
-                    ⭐⭐⭐⭐⭐ (Excellent)
+                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="Excellent - 5 étoiles">★</label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Très bien - 4 étoiles">★</label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Moyen - 3 étoiles">★</label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Passable - 2 étoiles">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Mauvais - 1 étoile">★</label>
                 </div>
+                
                 <label for="reviewComment">Commentaire :</label>
                 <textarea id="reviewComment" placeholder="Votre commentaire..."></textarea>
-                <button onclick="alert('Fonctionnalité d\'envoi d\'avis désactivée pour cette version HTML simple. Le formulaire est prêt pour une intégration future en base de données.')">Soumettre l'Avis</button>
+                
+                <button onclick="alert('Fonctionnalité d\'envoi d\'avis désactivée pour cette version HTML simple. Le formulaire est maintenant interactif et prêt pour une intégration future en base de données.')">Soumettre l'Avis</button>
             </div>
         </section>
     </main>
