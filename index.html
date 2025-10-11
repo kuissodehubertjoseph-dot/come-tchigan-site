@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 <head>
@@ -133,7 +132,7 @@
         }
         
         /* Boutons d'Action (Gélule, Épuré) */
-        .btn-primary, .whatsapp-button {
+        .btn-primary, .whatsapp-button, .call-button {
             background-color: var(--color-button-primary);
             color: var(--color-button-text);
             padding: 12px 30px; 
@@ -150,7 +149,7 @@
             gap: 10px;
         }
         
-        .btn-primary:hover, .whatsapp-button:hover {
+        .btn-primary:hover, .whatsapp-button:hover, .call-button:hover {
             background-color: color-mix(in srgb, var(--color-primary), black 10%); 
             transform: translateY(-2px); 
             box-shadow: 0 6px 15px var(--color-shadow); 
@@ -166,15 +165,35 @@
             box-shadow: 0 6px 15px rgba(37, 211, 102, 0.45);
         }
 
-        /* Dark Mode Toggle (Icône de switcher iPhone) */
+        /* Dark Mode Toggle (Icône de switcher iPhone + Lune/Soleil) */
+        .dark-mode-container {
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Espacement entre icônes et switcher */
+            margin-left: 15px;
+        }
+
+        .dark-mode-container .mode-icon {
+            font-size: 1.1em;
+            color: var(--color-text);
+            opacity: 0.6;
+            transition: color 0.4s, opacity 0.4s;
+        }
+
+        html[data-bs-theme="light"] .dark-mode-container .fa-sun {
+            opacity: 1; /* Soleil allumé en mode clair */
+            color: var(--color-primary);
+        }
+        html[data-bs-theme="dark"] .dark-mode-container .fa-moon {
+            opacity: 1; /* Lune allumée en mode sombre */
+            color: var(--color-primary);
+        }
+
         .dark-mode-toggle {
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 1.2em;
-            color: var(--color-text);
-            padding: 8px;
-            margin-left: 15px;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -524,6 +543,28 @@
             font-weight: 300;
             padding-left: 5px; /* Décalage pour l'info */
         }
+        
+        .contact-card-modern .phone-options {
+            display: flex;
+            flex-direction: column; 
+            gap: 10px; 
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-card-modern .phone-options .whatsapp-button, 
+        .contact-card-modern .phone-options .call-button {
+            width: 100%; 
+            padding: 12px 0; 
+        }
+        .contact-card-modern .phone-options .call-button {
+            background-color: var(--color-secondary); /* Couleur pour l'appel */
+            color: var(--color-text);
+        }
+        .contact-card-modern .phone-options .call-button:hover {
+            background-color: color-mix(in srgb, var(--color-secondary), black 10%);
+        }
+
 
         .contact-card-modern strong {
             font-weight: 500;
@@ -548,20 +589,26 @@
             margin-bottom: 5px;
             font-size: 0.95em;
             font-weight: 300;
-            /* Pas d'icône pour les heures pour épuration */
         }
         
         /* Bouton Voir sur Maps (Full width) */
-        .contact-card-modern .btn-primary {
+        .contact-card-modern .btn-maps {
             width: 100%;
             margin-top: 30px;
-            background-color: var(--color-secondary); /* Beige doux */
+            background-color: var(--color-primary); 
             color: white; 
             font-weight: 500;
             padding: 14px 0; /* Un peu plus grand */
+            border-radius: 30px;
+            text-align: center;
+            text-decoration: none;
+            display: block; 
+            box-shadow: 0 4px 10px var(--color-shadow-light);
         }
-        .contact-card-modern .btn-primary:hover {
-            background-color: color-mix(in srgb, var(--color-secondary), black 10%);
+        .contact-card-modern .btn-maps:hover {
+            background-color: color-mix(in srgb, var(--color-primary), black 10%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--color-shadow); 
         }
 
 
@@ -636,9 +683,8 @@
                 font-size: 2.4em; 
             }
 
-            .dark-mode-toggle { 
-                margin-left: 0; 
-                font-size: 1.1em; 
+            .dark-mode-container {
+                gap: 5px;
             }
             
             .hero {
@@ -699,6 +745,10 @@
                 bottom: 15px;
                 right: 15px;
             }
+            
+            .contact-card-modern .phone-options {
+                flex-direction: column; 
+            }
         }
     </style>
 </head>
@@ -715,10 +765,12 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             
-            <div style="display: flex; align-items: center; gap: 10px;">
-                 <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+            <div class="dark-mode-container">
+                <i class="fas fa-sun mode-icon"></i>
+                <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
                     <span class="switcher-icon"></span> 
                 </button>
+                <i class="fas fa-moon mode-icon"></i>
             </div>
         </nav>
         
@@ -1146,7 +1198,22 @@
                     <div style="padding-left: 5px;">
                         <p><strong>Nom :</strong> Côme Tchigan</p>
                         <p><strong>Adresse :</strong> 9925+HJ6, Cotonou, Bénin</p>
-                        <p style="margin-bottom: 25px;"><strong>Téléphone :</strong> +229 01 97 95 68 82</p>
+                        <p style="margin-bottom: 25px;"><strong>Téléphone 1 :</strong> (+229)0197956882</p>
+                        <p><strong>Téléphone 2 :</strong> (+229)0196317685</p>
+
+                        <h4 style="margin-top: 5px;">Nous Contacter Directement :</h4>
+                        <div class="phone-options">
+                            <a href="tel:+2290197956882" class="call-button">
+                                <i class="fas fa-phone-alt"></i> Appeler (+229)0197956882
+                            </a>
+                            <a href="tel:+2290196317685" class="call-button">
+                                <i class="fas fa-phone-alt"></i> Appeler (+229)0196317685
+                            </a>
+                            <a href="https://wa.me/2290196317685" target="_blank" class="whatsapp-button">
+                                <i class="fab fa-whatsapp"></i> WhatsApp (+229)0196317685
+                            </a>
+                        </div>
+
 
                         <h4>Horaires :</h4>
                         <ul>
@@ -1157,7 +1224,7 @@
                         </ul>
                     </div>
                     
-                    <a href="https://maps.google.com/?q=9925%2BHJ6,+Cotonou,+Bénin" target="_blank" class="btn-primary">
+                    <a href="https://maps.app.goo.gl/TLhnMYSu7eZVY6UX9" target="_blank" class="btn-maps">
                         <i class="fas fa-map-marked-alt"></i> Voir sur Maps
                     </a>
                 </div>
@@ -1170,7 +1237,7 @@
         <p>© 2025 Côme Tchigan. Conception Apple Cozy. Tous droits réservés.</p>
     </footer>
 
-    <a href="https://wa.me/22996317685" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/2290196317685" target="_blank" class="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
     </a>
     
@@ -1178,8 +1245,7 @@
         // --- 1. Gestion du Dark Mode ---
         const htmlElement = document.documentElement;
         const toggleButton = document.getElementById('darkModeToggle');
-        const switcherIcon = toggleButton.querySelector('.switcher-icon');
-
+        
         function setDarkMode(isDark) {
             htmlElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
             localStorage.setItem('darkMode', isDark);
@@ -1331,7 +1397,7 @@
         function prepareWhatsAppOrder() {
             updateTotal(); 
             
-            const phone = "22996317685";
+            const phone = "2290196317685"; // Utilisation du deuxième numéro pour la commande WA
             let finalMessage = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
             let needsConfirmation = false;
             let orderDetails = [];
@@ -1369,8 +1435,6 @@
             window.open(whatsappUrl, '_blank');
         }
 
-        // --- 5. Initialisation du contenu de l'accordéon (pour qu'il ne soit pas ouvert par défaut)
-        // On peut ajouter ici une logique pour ouvrir le premier ou rien
     </script>
 
 </body>
