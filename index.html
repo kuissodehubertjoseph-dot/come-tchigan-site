@@ -849,21 +849,10 @@
                     
                     <div class="menu-category-card">
                         <div class="category-header" data-target="content1-v2">
-                            1. Protéines (Viandes & Volailles)
+                            1. Sélections de volailles.
                             <i class="fas fa-chevron-down"></i>
                         </div>
                         <div class="category-content" id="content1-v2">
-                            <div class="menu-item-flex" data-item="mouton">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Viande de Mouton</span>
-                                </div>
-                                <span class="item-price-flex">2000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'mouton')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="2000">
-                                    <button onclick="updateQuantity(this, 1, 'mouton')">+</button>
-                                </div>
-                            </div>
                             
                             <div class="menu-item-flex" data-item="aileron">
                                 <div class="item-info-flex">
@@ -926,10 +915,10 @@
                             </div>
                         </div>
                     </div>
-
+                    
                     <div class="menu-category-card">
                         <div class="category-header" data-target="content2-v2">
-                            2. Poissons (Prix Multiples & Flexibles)
+                            2. Trésors de nos eaux (Poissons & Sauces)
                             <i class="fas fa-chevron-down"></i>
                         </div>
                         <div class="category-content" id="content2-v2">
@@ -997,16 +986,91 @@
                                     <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
                                 </div>
                             </div>
+                            
+                            <hr style="margin: 15px 0; border-top: var(--color-accent-border);">
+                            <div class="menu-item-flex" data-item="yovovi">
+                                <div class="item-info-flex">
+                                    <span class="item-name-flex">Yovovi (Sauce Spéciale)</span>
+                                </div>
+                                <span class="item-price-flex">500 FCFA</span>
+                                <div class="item-quantity-flex">
+                                    <button onclick="updateQuantity(this, -1, 'yovovi')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
+                                    <button onclick="updateQuantity(this, 1, 'yovovi')">+</button>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-flex" data-item="akpavi">
+                                <div class="item-info-flex">
+                                    <span class="item-name-flex">Akpavi (Sauce Spéciale)</span>
+                                </div>
+                                <span class="item-price-flex">500 FCFA</span>
+                                <div class="item-quantity-flex">
+                                    <button onclick="updateQuantity(this, -1, 'akpavi')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
+                                    <button onclick="updateQuantity(this, 1, 'akpavi')">+</button>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-flex" data-item="tcheke">
+                                <div class="item-info-flex">
+                                    <span class="item-name-flex">Tchèkè (Sauce Spéciale)</span>
+                                </div>
+                                <span class="item-price-flex">500 FCFA</span>
+                                <div class="item-quantity-flex">
+                                    <button onclick="updateQuantity(this, -1, 'tcheke')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
+                                    <button onclick="updateQuantity(this, 1, 'tcheke')">+</button>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-flex" data-item="crevette">
+                                <div class="item-info-flex">
+                                    <span class="item-name-flex">Crevette (Sauce Spéciale)</span>
+                                </div>
+                                <span class="item-price-flex">500 FCFA</span>
+                                <div class="item-quantity-flex">
+                                    <button onclick="updateQuantity(this, -1, 'crevette')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
+                                    <button onclick="updateQuantity(this, 1, 'crevette')">+</button>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-flex" data-item="adgodoue">
+                                <div class="item-info-flex">
+                                    <span class="item-name-flex">Adgodoué (Sauce Spéciale)</span>
+                                </div>
+                                <span class="item-price-flex">1000 FCFA</span>
+                                <div class="item-quantity-flex">
+                                    <button onclick="updateQuantity(this, -1, 'adgodoue')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="1000">
+                                    <button onclick="updateQuantity(this, 1, 'adgodoue')">+</button>
+                                </div>
+                            </div>
+                            
                         </div>
                     </div>
 
                     <div class="menu-category-card">
                         <div class="category-header" data-target="content3-v2">
-                            3. Accompagnements et Suppléments
+                            3. Viandes et Accompagnements (Prix Fixes)
                             <i class="fas fa-chevron-down"></i>
                         </div>
                         <div class="category-content" id="content3-v2">
                             
+                            <div class="menu-item-flex" data-item="mouton">
+                                <div class="item-info-flex">
+                                    <span class="item-name-flex">Viande de Mouton</span>
+                                </div>
+                                <span class="item-price-flex">2000 FCFA</span>
+                                <div class="item-quantity-flex">
+                                    <button onclick="updateQuantity(this, -1, 'mouton')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="2000">
+                                    <button onclick="updateQuantity(this, 1, 'mouton')">+</button>
+                                </div>
+                            </div>
+                            
+                            <hr style="margin: 15px 0; border-top: var(--color-accent-border);">
                             <div class="menu-item-flex" data-item="pate_rouge">
                                 <div class="item-info-flex">
                                     <span class="item-name-flex">Portion de Pâte Rouge</span>
@@ -1088,75 +1152,6 @@
                                     <button onclick="updateQuantity(this, -1, 'oeuf')">-</button>
                                     <input type="number" class="qty-input" value="0" min="0" data-price="500">
                                     <button onclick="updateQuantity(this, 1, 'oeuf')">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-category-card">
-                        <div class="category-header" data-target="content4-v2">
-                            4. Sauces Spéciales
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="category-content" id="content4-v2">
-                            
-                            <div class="menu-item-flex" data-item="yovovi">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Yovovi</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'yovovi')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'yovovi')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="akpavi">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Akpavi</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'akpavi')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'akpavi')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="tcheke">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Tchèkè</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'tcheke')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'tcheke')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="crevette">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Crevette</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'crevette')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'crevette')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="adgodoue">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Adgodoué</span>
-                                </div>
-                                <span class="item-price-flex">1000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'adgodoue')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="1000">
-                                    <button onclick="updateQuantity(this, 1, 'adgodoue')">+</button>
                                 </div>
                             </div>
                         </div>
@@ -1300,12 +1295,19 @@
         // --- 3. Logique de Commande et de Total ---
         const menuItems = {
             // Prix Fixes
-            mouton: { name: "Viande de Mouton", price: 2000, type: 'fixed' },
-            aileron: { name: "Aileron (Fixe)", price: 2000, type: 'fixed' },
-            croupion: { name: "Croupion (Fixe)", price: 2000, type: 'fixed' },
+            aileron: { name: "Aileron", price: 2000, type: 'fixed' },
+            croupion: { name: "Croupion", price: 2000, type: 'fixed' },
             poulet_entier: { name: "Poulet Entier", price: 6000, type: 'fixed' },
             demi_poulet: { name: "Demi Poulet", price: 3500, type: 'fixed' },
             quart_poulet: { name: "Quart de Poulet", price: 2000, type: 'fixed' },
+            
+            yovovi: { name: "Yovovi (Sauce Spéciale)", price: 500, type: 'fixed' },
+            akpavi: { name: "Akpavi (Sauce Spéciale)", price: 500, type: 'fixed' },
+            tcheke: { name: "Tchèkè (Sauce Spéciale)", price: 500, type: 'fixed' },
+            crevette: { name: "Crevette (Sauce Spéciale)", price: 500, type: 'fixed' },
+            adgodoue: { name: "Adgodoué (Sauce Spéciale)", price: 1000, type: 'fixed' },
+            
+            mouton: { name: "Viande de Mouton", price: 2000, type: 'fixed' },
             pate_rouge: { name: "Portion de Pâte Rouge", price: 500, type: 'fixed' },
             comes: { name: "Comes", price: 100, type: 'fixed' },
             akassa: { name: "Akassa", price: 100, type: 'fixed' },
@@ -1313,11 +1315,6 @@
             gari: { name: "Gari", price: 500, type: 'fixed' },
             sardine: { name: "Sardine", price: 500, type: 'fixed' },
             oeuf: { name: "Œuf", price: 500, type: 'fixed' },
-            yovovi: { name: "Yovovi", price: 500, type: 'fixed' },
-            akpavi: { name: "Akpavi", price: 500, type: 'fixed' },
-            tcheke: { name: "Tchèkè", price: 500, type: 'fixed' },
-            crevette: { name: "Crevette", price: 500, type: 'fixed' },
-            adgodoue: { name: "Adgodoué", price: 1000, type: 'fixed' },
             
             // Prix Flexibles (poissons)
             silvi: { name: "Silvi", price: 0, type: 'flexible' },
@@ -1357,6 +1354,7 @@
                     let unitPrice = menuItems[itemKey].price;
                     
                     if (menuItems[itemKey].type === 'flexible' && priceInput) {
+                        // Pour les flexibles, on prend le prix saisi ou 0 si rien n'est saisi
                         unitPrice = parseInt(priceInput.value) || 0;
                     } 
                     
@@ -1369,7 +1367,8 @@
                         type: menuItems[itemKey].type
                     };
 
-                    if (unitPrice > 0) {
+                    // On n'ajoute au total que si le prix est connu/fixe
+                    if (unitPrice > 0 || menuItems[itemKey].type === 'fixed') {
                         total += calculatedPrice;
                     } 
                 }
@@ -1404,22 +1403,35 @@
             let orderDetails = [];
             let total = 0; 
             
-            for (const key in currentOrder) {
-                const item = currentOrder[key];
-                const itemTotal = item.quantity * item.unitPrice;
-                
-                if (item.type === 'flexible' && item.unitPrice > 0) {
-                    total += itemTotal;
-                    orderDetails.push(`- ${item.quantity}x ${item.name} (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
-                } else if (item.type === 'flexible' && item.unitPrice === 0) {
-                    needsConfirmation = true;
-                    orderDetails.push(`- ${item.quantity}x ${item.name} (Prix à confirmer)`);
-                } else if (item.type === 'fixed') {
-                    total += itemTotal;
-                    orderDetails.push(`- ${item.quantity}x ${item.name} (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
+            // Construire les détails de la commande dans l'ordre du menu
+            const menuOrderKeys = [
+                // 1. Volaille
+                'aileron', 'croupion', 'poulet_entier', 'demi_poulet', 'quart_poulet',
+                // 2. Trésors de nos eaux (Flexibles en premier)
+                'silvi', 'sol', 'bar', 'carpe', 
+                'yovovi', 'akpavi', 'tcheke', 'crevette', 'adgodoue',
+                // 3. Viandes et Accompagnements
+                'mouton', 'pate_rouge', 'comes', 'akassa', 'piron', 'gari', 'sardine', 'oeuf'
+            ];
+
+            menuOrderKeys.forEach(key => {
+                if (currentOrder[key]) {
+                    const item = currentOrder[key];
+                    const itemTotal = item.quantity * item.unitPrice;
+                    
+                    if (item.type === 'flexible' && item.unitPrice > 0) {
+                        total += itemTotal;
+                        orderDetails.push(`- ${item.quantity}x ${item.name} (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
+                    } else if (item.type === 'flexible' && item.unitPrice === 0) {
+                        needsConfirmation = true;
+                        orderDetails.push(`- ${item.quantity}x ${item.name} (Prix à confirmer)`);
+                    } else if (item.type === 'fixed') {
+                        total += itemTotal;
+                        orderDetails.push(`- ${item.quantity}x ${item.name} (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
+                    }
                 }
-            }
-            
+            });
+
             if (orderDetails.length === 0) {
                 alert("Veuillez sélectionner au moins un article pour passer commande.");
                 return;
