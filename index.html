@@ -1,47 +1,51 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Côme Tchigan - Cuisine Béninoise Authentique</title>
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAfW21jAAAACXBIWXMAAAsTAAALEwEAmpwYAAABHUlEQ4nGNgGAWDAzYQjM8I1xYkPnv2bH8TGBiI3d3d+w0MDPTy8nIHMzMz/05OTgK8QzFQDdEwX3t7+x+Qn5//A0g3f/z48eO/gGj23r17/3+m5n8GBgY6sJqBgYFhB0gK/GdgYOB4g4E3iYGBoQ+Ynp7+NTAwMPgEIPoYGBjYtBwXF3duYGDgXwwMzKqBgYGhB4iJifk/wAApPzAwwAYwzMrKysJqBgYGgg0gJk1QUFDfwsjI6M9gaGFhYRsQGBh4DMD4+PiPgYGBgQ+YnJy8QTAwMHxAo/j379//Y2BgsBHgKAYK0TCfE0sQy2FhYd9fXV3tZ2BgoBHgr8TEjRsvwzAYHh7+GxgYGOgEGACg/x4qS8s0DAAAAAElFTkSuQmCC">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         /* Variables et Réinitialisation */
         :root {
-            --color-primary: #8B4513; /* Terre de Sienne (Marron chaud) */
-            --color-secondary: #E9967A; /* Saumon clair */
+            /* Palette Cozy/Naturelle */
+            --color-primary: #A0522D; /* Terre Brûlée (Sienna foncé) - plus doux */
+            --color-secondary: #D2B48C; /* Beige/Tan clair - pour les accents chaleureux */
             --color-accent: #6B8E23; /* Vert olive (pour les icônes/prix) */
             --color-text: #444;
-            --color-bg: #F5EFEB; /* Fond très clair, presque blanc cassé */
-            --color-card-bg: #FFF8F5; /* Fond des cartes */
+            --color-bg: #F9F4F1; /* Fond très très clair, presque blanc cassé/rose clair */
+            --color-card-bg: #FFFFFF; /* Fond des cartes */
             --color-shadow: rgba(0, 0, 0, 0.1);
             --color-shadow-light: rgba(0, 0, 0, 0.05);
-            --color-footer-bg: #E4D8C4; /* Fond légèrement plus foncé pour le bas */
-            --color-link-hover: var(--color-accent);
-            --color-total-bg: #e1f7e1; /* Vert très clair pour le total */
+            --color-footer-bg: #EAE3D4; /* Fond légèrement plus foncé et chaud pour le bas */
+            --color-link-hover: var(--color-primary);
+            --color-total-bg: #f5f0e9; /* Beige très clair pour le total */
             --color-star: gold; /* Couleur Or pour les étoiles */
             --color-input-bg: #ffffff;
-            --color-transparent-card-bg: rgba(255, 255, 255, 0.85); /* Semi-transparent */
+            --color-transparent-card-bg: rgba(255, 255, 255, 0.9); /* Semi-transparent */
             --color-transparent-shadow: rgba(0, 0, 0, 0.08); /* Ombre légère */
         }
         
         /* Dark Mode Variables */
         html[data-bs-theme="dark"] {
             --color-text: #EBEBEB;
-            --color-bg: #1A1A1A;
-            --color-card-bg: #2B2B2B;
+            --color-bg: #212121; /* Gris foncé moderne */
+            --color-card-bg: #333333;
             --color-shadow: rgba(255, 255, 255, 0.1);
             --color-shadow-light: rgba(255, 255, 255, 0.05);
-            --color-footer-bg: #3A3A3A;
+            --color-footer-bg: #444444;
             --color-primary: #C5986D; /* Marron plus clair */
-            --color-secondary: #FFDAB9; /* Pêche plus clair */
+            --color-secondary: #A0887A; /* Beige plus foncé */
             --color-accent: #A2D148; /* Vert plus vif */
-            --color-total-bg: #3d5e3d;
-            --color-star: #FFD700; /* Or en Dark Mode */
-            --color-input-bg: #1A1A1A;
-            --color-transparent-card-bg: rgba(43, 43, 43, 0.85); /* Semi-transparent */
-            --color-transparent-shadow: rgba(255, 255, 255, 0.08); /* Ombre légère */
+            --color-total-bg: #3d3d3d;
+            --color-star: #FFD700; 
+            --color-input-bg: #212121;
+            --color-transparent-card-bg: rgba(51, 51, 51, 0.9); 
+            --color-transparent-shadow: rgba(255, 255, 255, 0.08); 
         }
 
         /* Styles de base et typographie */
@@ -53,40 +57,43 @@
         }
 
         body {
-            font-family: 'Arial', sans-serif;
+            font-family: 'Poppins', sans-serif; /* Police moderne et légère */
             line-height: 1.6;
             color: var(--color-text);
             background-color: var(--color-bg);
-            padding-top: 60px; /* Espace pour le header fixe */
+            padding-top: 60px; 
+            font-weight: 300; /* Plus slim */
+        }
+        
+        /* Titres - Police plus élégante */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif; /* Police Serif élégante pour les titres */
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        h1 { font-size: 2.5em; }
+        h2 {
+            text-align: center;
+            font-size: 2.2em; /* Slimmer */
+            margin-bottom: 40px;
         }
         
         /* Styles des Inputs */
         input:not(.qty-input, [type="radio"]), textarea {
             background-color: var(--color-input-bg) !important;
-            border: 1px solid var(--color-shadow) !important;
+            border: 1px solid var(--color-secondary) !important; /* Bordure plus douce */
             color: var(--color-text) !important;
             padding: 10px;
-            border-radius: 5px;
+            border-radius: 8px; /* Plus doux */
             width: 100%;
             margin-bottom: 15px;
         }
 
-        h1, h2, h3 {
-            font-family: 'Georgia', serif;
-            color: var(--color-primary);
-            font-weight: 700;
-        }
-
-        h2 {
-            text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 40px;
-        }
-        
         /* Header et Navigation FIXÉ */
         header {
             background-color: var(--color-card-bg);
-            box-shadow: 0 2px 4px var(--color-shadow);
+            box-shadow: 0 2px 8px var(--color-shadow);
             position: fixed;
             top: 0;
             left: 0;
@@ -105,16 +112,18 @@
         }
 
         .logo a {
-            font-size: 1.5em;
-            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            font-weight: 700;
             color: var(--color-primary);
             text-decoration: none;
         }
-
+        
+        /* Navigation Links (Desktop) */
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 20px;
+            gap: 25px;
             margin: 0;
             padding: 0;
         }
@@ -122,7 +131,7 @@
         .nav-links a {
             text-decoration: none;
             color: var(--color-text);
-            font-weight: 500;
+            font-weight: 400; /* Plus slim */
             padding: 5px 10px;
             border-radius: 5px;
             transition: color 0.3s, background-color 0.3s;
@@ -132,65 +141,91 @@
             color: var(--color-link-hover);
         }
         
+        /* Bouton Dark Mode (Nouvelle Position sur Desktop) */
         .dark-mode-toggle {
             background: none;
             border: none;
             cursor: pointer;
             font-size: 1.2em;
             color: var(--color-primary);
-            margin-left: 20px;
-            padding: 5px; /* Pour un clic plus facile */
+            margin-left: 10px; /* Moins d'espace */
+            padding: 5px; 
         }
 
         .dark-mode-toggle:hover {
             color: var(--color-accent);
         }
+        
+        /* Menu Burger (Mobile) */
+        .menu-toggle {
+            display: none; /* Cache sur desktop */
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: var(--color-primary);
+        }
 
         /* Hero Section (Bannière) */
         .hero {
             position: relative;
-            height: 400px; /* Taille réduite pour un meilleur affichage initial */
+            height: 450px; /* Légèrement plus haut */
             background: url('plat_hero.jpg') no-repeat center center/cover;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 50px; /* Plus d'espace */
         }
 
         .hero-content {
-            background-color: rgba(255, 255, 255, 0.7); /* Arrière-plan semi-transparent pour le texte */
-            padding: 20px 40px;
-            border-radius: 10px;
-            max-width: 600px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.85); /* Arrière-plan semi-transparent pour le texte */
+            padding: 25px 50px;
+            border-radius: 12px;
+            max-width: 700px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* Ombre plus marquée */
+            color: var(--color-text);
         }
         html[data-bs-theme="dark"] .hero-content {
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.85);
+            color: var(--color-text);
         }
         
-        /* Boutons Épurés Général */
-        .btn-discover, .map-button, .review-card button {
+        .hero-content h1 {
+            color: var(--color-primary);
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+        
+        .hero-content p {
+            font-size: 1.1em;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        
+        /* Boutons Épurés Général (Slimmer & plus Rond) */
+        .btn-discover, .map-button, .review-card button, .whatsapp-button {
             background-color: var(--color-secondary);
-            color: white;
-            padding: 10px 25px; /* Rendu plus slim */
+            color: var(--color-text); /* Texte foncé pour l'effet cozy */
+            padding: 10px 30px; 
             border: none;
-            border-radius: 20px; /* Bords plus arrondis */
+            border-radius: 25px; /* Très rond */
             font-size: 1em;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
-            box-shadow: 0 4px 6px var(--color-shadow-light); /* Ombre légère */
-            text-decoration: none; /* Pour le lien .btn-discover */
+            box-shadow: 0 4px 8px var(--color-shadow); 
+            text-decoration: none; 
             display: inline-block;
             text-align: center;
             line-height: 1.5;
         }
         
-        .btn-discover:hover, .map-button:hover, .review-card button:hover {
+        .btn-discover:hover, .map-button:hover, .review-card button:hover, .whatsapp-button:hover {
             background-color: var(--color-primary);
-            box-shadow: 0 6px 10px var(--color-shadow);
-            transform: translateY(-2px);
+            color: white; /* Texte blanc au hover */
+            box-shadow: 0 6px 12px var(--color-shadow);
+            transform: translateY(-1px);
         }
 
         /* Styles de base des sections */
@@ -204,171 +239,240 @@
             margin-bottom: 80px;
         }
         
-        /* Section Signature (Grid et Images Fix) */
-        .signature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
+        /* Section Signature */
         .signature-card {
             background-color: var(--color-card-bg);
-            border-radius: 10px;
-            box-shadow: 0 4px 10px var(--color-shadow);
-            overflow: hidden;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
+            border-radius: 12px; /* Plus rond */
+            box-shadow: 0 6px 15px var(--color-shadow-light); /* Ombre légère mais visible */
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .signature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--color-shadow);
         }
 
         .signature-card img {
-            width: 100%;
-            height: 200px; /* Hauteur Fixée pour la cohérence */
-            object-fit: cover; /* Assure que l'image couvre sans déformation majeure */
-            display: block;
+            border-radius: 12px 12px 0 0;
         }
         
-        .signature-info {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        .signature-info h3 {
+            font-size: 1.4em;
+            margin-bottom: 8px;
         }
-
+        
         /* Section Menu & Commande (COZY & TRANSPARENT) */
         .order-section {
             background-color: var(--color-transparent-card-bg); 
-            backdrop-filter: blur(5px); /* Effet verre dépoli */
-            -webkit-backdrop-filter: blur(5px);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 16px var(--color-transparent-shadow);
-            border: 1px solid var(--color-shadow-light);
+            backdrop-filter: blur(8px); /* Effet verre dépoli plus fort */
+            -webkit-backdrop-filter: blur(8px);
+            padding: 40px; /* Plus d'espace */
+            border-radius: 20px; /* Très rond */
+            box-shadow: 0 10px 20px var(--color-transparent-shadow);
+            border: 1px solid rgba(160, 82, 45, 0.1); /* Bordure douce */
         }
 
         .order-section h2 {
-            margin-top: 0;
-            margin-bottom: 30px;
-            font-size: 2em; /* Rendu plus slim que le 2.5em du h2 général */
+            font-size: 1.8em; /* Plus fin */
         }
         
         .menu-item-flex {
+            padding: 15px 0; /* Plus d'espace */
+        }
+        
+        /* Accordion Style Slim */
+        .order-accordion {
+            margin-bottom: 10px;
+        }
+        
+        .accordion-header {
+            background-color: var(--color-total-bg); /* Fond plus clair */
+            color: var(--color-primary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px dashed var(--color-shadow-light);
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 5px var(--color-shadow-light);
         }
-        
-        /* Style des boutons Quantité (+/-) - Épuré et Slim */
-        .item-quantity-flex {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .item-quantity-flex > div {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .item-quantity-flex button {
+
+        .accordion-header:hover {
             background-color: var(--color-secondary);
-            color: white;
-            border: none;
-            width: 28px; /* Plus petit */
-            height: 28px;
-            border-radius: 5px; /* Carré doux */
-            cursor: pointer;
-            font-size: 1em;
-            line-height: 1;
-            padding: 0;
-            font-weight: bold;
-            box-shadow: 0 2px 4px var(--color-shadow-light);
-            transition: background-color 0.2s, transform 0.1s;
-            flex-shrink: 0;
-        }
-
-        .item-quantity-flex button:hover {
-            background-color: var(--color-primary);
-            transform: scale(1.05);
-        }
-
-        .item-quantity-flex input.qty-input {
-            width: 40px;
-            text-align: center;
-            padding: 5px;
-            margin-bottom: 0 !important;
         }
         
-        .item-quantity-flex input.price-input {
-            width: 90px;
-            text-align: center;
-            padding: 5px;
-            margin-bottom: 0 !important;
-            font-size: 0.9em;
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+            background-color: var(--color-card-bg);
+            border-radius: 0 0 10px 10px;
+            margin-top: -5px; 
+            padding-top: 10px; 
         }
 
-        /* Section Galerie FIXÉE */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+        .accordion-content.active {
+            padding-bottom: 20px;
         }
 
-        .gallery-item img {
-            width: 100%;
-            height: 220px; /* Hauteur Fixée pour la cohérence */
-            object-fit: cover;
-            border-radius: 10px 10px 0 0;
-            display: block;
+        .accordion-header i {
+            transition: transform 0.3s;
         }
         
-        .gallery-item p {
-            padding: 10px;
-            font-style: italic;
-            font-size: 0.9em;
+        /* Total */
+        .order-total {
+            background-color: var(--color-total-bg);
             color: var(--color-primary);
+            font-size: 1.2em;
+            font-weight: 600;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px var(--color-shadow);
+        }
+
+        .whatsapp-button {
+            width: 100%;
+            margin-top: 20px;
+            background-color: #25D366; /* Couleur WhatsApp */
+            color: white;
+        }
+        
+        .whatsapp-button:hover {
+            background-color: #128C7E;
         }
         
         /* Section Contact & Avis (FIXÉ) */
-        .contact-section {
-            display: flex;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
         .contact-card, .review-card {
-            flex: 1;
-            background-color: var(--color-card-bg);
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px var(--color-shadow);
+            border-radius: 15px; /* Plus rond */
+            box-shadow: 0 6px 15px var(--color-shadow-light);
         }
         
-        .review-card label {
-            display: block;
+        .review-card h3, .contact-card h3 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        /* NOUVEAU: Style pour l'affichage des avis (Reviews-display) */
+        .reviews-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .review-item {
+            background-color: var(--color-card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--color-primary); /* Ligne d'accent */
+            box-shadow: 0 2px 10px var(--color-shadow-light);
+            font-size: 0.95em;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 5px;
-            font-weight: bold;
+        }
+
+        .review-author {
+            font-weight: 600;
             color: var(--color-primary);
         }
 
-        /* NOUVEAU: Système de Notation Étoiles (CSS Pur) */
-        .rating-stars {
-            display: flex;
-            flex-direction: row-reverse;
-            justify-content: flex-end;
-            margin-bottom: 15px;
+        .review-date {
+            display: block;
+            font-size: 0.8em;
+            color: #888;
+            margin-bottom: 10px;
         }
-        /* ... (styles étoiles inchangés) ... */
 
-        /* Responsive FIXÉ */
+        .review-rating-display {
+            color: var(--color-star);
+            font-size: 1.2em;
+        }
+        
+        /* Footer Slim */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--color-footer-bg);
+            color: #555;
+            font-size: 0.9em;
+            border-top: 1px solid var(--color-shadow-light);
+        }
+        html[data-bs-theme="dark"] footer {
+            color: #ccc;
+        }
+
+        /* WhatsApp Flottant */
+        .whatsapp-float {
+            background-color: #25D366;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            color: white;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* NOUVEAU: Media Queries pour Responsive & Mobile (Amélioration du Header) */
         @media (max-width: 992px) {
             .nav-links {
-                display: none; /* Simplification sur mobile */
+                display: none;
             }
+            .menu-toggle {
+                display: block;
+            }
+            
+            /* Menu Mobile */
+            .mobile-menu {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-card-bg);
+                box-shadow: 0 4px 8px var(--color-shadow);
+                display: none;
+                flex-direction: column;
+                padding: 10px 0;
+                z-index: 999;
+                border-bottom: 1px solid var(--color-shadow-light);
+            }
+            .mobile-menu.active {
+                display: flex;
+            }
+            .mobile-menu a {
+                padding: 10px 20px;
+                text-decoration: none;
+                color: var(--color-text);
+                font-weight: 500;
+                border-bottom: 1px dashed var(--color-shadow-light);
+            }
+            .mobile-menu a:hover {
+                background-color: var(--color-total-bg);
+            }
+            .mobile-menu .dark-mode-toggle-mobile {
+                display: block;
+                padding: 10px 20px;
+                text-align: left;
+                width: 100%;
+            }
+            
             nav {
                 justify-content: space-between;
             }
@@ -376,17 +480,23 @@
         
         @media (max-width: 768px) {
             h2 {
-                font-size: 2em;
+                font-size: 1.8em;
+            }
+            .hero-content h1 {
+                font-size: 2.2em;
             }
             .contact-section {
                 flex-direction: column;
                 gap: 30px;
             }
             .hero {
-                height: 300px;
+                height: 350px;
             }
             .item-quantity-flex input.price-input {
                 width: 70px;
+            }
+            .order-section {
+                padding: 25px;
             }
         }
     </style>
@@ -396,18 +506,30 @@
     <header>
         <nav>
             <div class="logo"><a href="#">Côme Tchigan</a></div>
+            
             <ul class="nav-links">
                 <li><a href="#signature">Plats Signature</a></li>
                 <li><a href="#commander">Menu & Commande</a></li>
                 <li><a href="#galerie-cadre">Cadre</a></li> 
                 <li><a href="#contact">Contact & Avis</a></li>
-                <li>
-                    <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
-                        <i class="fas fa-sun"></i> 
-                    </button>
-                </li>
             </ul>
+            
+            <div style="display: flex; align-items: center;">
+                 <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-sun"></i> 
+                </button>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </nav>
+        
+        <div id="mobileMenu" class="mobile-menu">
+            <a href="#signature" onclick="closeMobileMenu()">Plats Signature</a>
+            <a href="#commander" onclick="closeMobileMenu()">Menu & Commande</a>
+            <a href="#galerie-cadre" onclick="closeMobileMenu()">Cadre</a>
+            <a href="#contact" onclick="closeMobileMenu()">Contact & Avis</a>
+        </div>
     </header>
 
     <main>
@@ -480,11 +602,10 @@
                 
                 <div class="order-accordion">
                     <div class="accordion-header" data-target="content1">
-                        1. Viandes et Volailles (Prix Fixes)
+                        1. Protéines (Viandes & Volailles)
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="accordion-content" id="content1">
-                        
                         <div class="menu-item-flex" data-item="mouton">
                             <div class="item-info-flex">
                                 <span class="item-name-flex">Viande de Mouton</span>
@@ -801,7 +922,7 @@
                 <span id="totalPrice">0 FCFA</span>
             </div>
             
-            <p style="text-align: center; font-size: 0.9em; margin-top: 10px; color: var(--color-primary);">
+            <p style="text-align: center; font-size: 0.9em; margin-top: 10px; color: var(--color-primary); font-weight: 400;">
                 * Les articles avec un prix à saisir seront confirmés dans le message WhatsApp.
             </p>
 
@@ -888,7 +1009,7 @@
         <p>© 2025 Côme Tchigan. Propulsé par la cuisine béninoise. Tous droits réservés.</p>
     </footer>
 
-    <a href="https://wa.me/22996317685" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/22996317685" target="_blank" class="whatsapp-float" style="position: fixed; display: flex; justify-content: center; align-items: center;">
         <i class="fab fa-whatsapp" style="font-size: 30px;"></i>
     </a>
     
@@ -896,6 +1017,8 @@
         // --- 1. Gestion du Dark Mode (FIXÉ pour Mobile) ---
         const htmlElement = document.documentElement;
         const toggleButton = document.getElementById('darkModeToggle');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.getElementById('mobileMenu');
         const sunIcon = document.createElement('i');
         sunIcon.classList.add('fas', 'fa-sun');
         const moonIcon = document.createElement('i');
@@ -923,7 +1046,6 @@
         if (storedMode !== null) {
             isDarkModeInitial = storedMode === 'true';
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            // Utilise la préférence système si aucune n'est stockée
             isDarkModeInitial = true;
         } else {
             isDarkModeInitial = false;
@@ -938,7 +1060,22 @@
 
         toggleButton.addEventListener('click', toggleDarkMode);
         
-        // --- 2. Gestion de l'Accordéon ---
+        // --- 2. Gestion du Menu Mobile (Burger) ---
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            // Change l'icône
+            const isMenuOpen = mobileMenu.classList.contains('active');
+            menuToggle.querySelector('i').classList.toggle('fa-bars', !isMenuOpen);
+            menuToggle.querySelector('i').classList.toggle('fa-times', isMenuOpen);
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            menuToggle.querySelector('i').classList.remove('fa-times');
+            menuToggle.querySelector('i').classList.add('fa-bars');
+        }
+        
+        // --- 3. Gestion de l'Accordéon ---
         const headers = document.querySelectorAll('.accordion-header');
         headers.forEach(header => {
             header.addEventListener('click', () => {
@@ -956,7 +1093,6 @@
                 // Ouvrir ou fermer l'accordéon cliqué
                 if (!isActive) {
                     content.classList.add('active');
-                    // Recalculer le scrollHeight au cas où le contenu change de taille
                     content.style.maxHeight = content.scrollHeight + 'px';
                     header.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
                 }
@@ -970,7 +1106,7 @@
             });
         });
 
-        // --- 3. Définition des Prix et des Items (Identique à V15) ---
+        // --- 4. Définition des Prix et des Items (Identique à V15/V16) ---
         const menuItems = {
             // Prix Fixes
             mouton: { name: "Viande de Mouton", price: 2000, type: 'fixed' },
@@ -1001,7 +1137,7 @@
 
         let order = {};
 
-        // --- 4. Fonction de Mise à Jour de la Quantité et du Total (Identique à V15) ---
+        // --- 5. Fonction de Mise à Jour de la Quantité et du Total (Identique à V15/V16) ---
         function updateQuantity(button, change, itemKey) {
             const container = button.closest('.menu-item-flex');
             const qtyInput = container.querySelector('.qty-input');
@@ -1070,7 +1206,7 @@
             return orderDetails;
         }
 
-        // --- 5. Fonction d'envoi de la commande WhatsApp (Identique à V15) ---
+        // --- 6. Fonction d'envoi de la commande WhatsApp (Identique à V15/V16) ---
         function prepareWhatsAppOrder() {
             const details = updateTotal();
             let total = 0;
