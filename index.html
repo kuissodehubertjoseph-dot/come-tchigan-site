@@ -683,7 +683,7 @@
     </div>
 </footer>
 
-<a href="https://wa.me/2290197956882" target="_blank" class="whatsapp-float">
+<a href="https://wa.me/22996317685" target="_blank" class="whatsapp-float">
     <i class="fab fa-whatsapp" style="font-size: 30px;"></i>
 </a>
 
@@ -816,10 +816,13 @@
         btnOrder.onclick = () => sendWhatsAppOrder(orderDetails, total);
     }
     
-    // --- 5. Fonction d'envoi de la commande WhatsApp ---
-    function sendWhatsAppOrder(details, total) {
-        const phone = "2290197956882"; // Numéro de Côme Tchigan
-        let message = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
+  // --- 5. Fonction d'envoi de la commande WhatsApp ---
+function sendWhatsAppOrder(details, total) {
+    // Le numéro est collé : 229 + 96317685
+    const phone = "22996317685";
+    let message = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
+    // ...
+}
         
         if (details.length === 0) {
             alert("Veuillez sélectionner au moins un article avant de commander.");
