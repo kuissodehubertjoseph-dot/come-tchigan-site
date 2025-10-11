@@ -89,6 +89,8 @@
             left: 0;
             width: 100%;
             z-index: 1000;
+            /* FIX MOBILE : Améliore le rendu de position: fixed sur certains navigateurs mobiles */
+            transform: translateZ(0); 
         }
 
         nav {
@@ -410,6 +412,15 @@
         html[data-bs-theme="dark"] .menu-item-flex {
             border-bottom: 1px solid rgba(255,255,255,0.05);
         }
+        
+        /* Flexbox pour les informations (Nom + Description) */
+        .item-info-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 3px;
+        }
 
         .item-description-v2 {
             font-size: 0.85em; 
@@ -701,21 +712,45 @@
                 gap: 20px;
             }
             
+            /* --- NOUVELLE MISE EN PAGE DU MENU MOBILE (V29) --- */
+            
+            /* Utilisation de la grille sur mobile pour aligner Prix et Quantité */
             .menu-item-flex {
-                grid-template-columns: 1fr auto; 
-                gap: 8px;
+                display: grid; 
+                grid-template-columns: 1fr 130px; /* Colonne du nom / Colonne du prix/quantité */
+                gap: 5px 15px; 
+                align-items: center;
                 padding: 12px 0;
                 font-size: 0.95em;
             }
             
-            .item-price-flex {
-                display: none; 
+            .item-info-flex {
+                grid-column: 1; 
+                grid-row: 1 / 3; /* Le nom et la description occupent 2 lignes */
+                align-items: flex-start;
+                margin-bottom: 0; 
             }
             
+            .item-description-v2 {
+                font-size: 0.9em; 
+            }
+
+            /* Prix Fixe (doit être visible sur mobile) */
+            .item-price-flex {
+                display: block !important; /* Rétablit l'affichage du prix fixe */
+                grid-column: 2; 
+                grid-row: 1; 
+                justify-self: end; 
+                font-size: 0.95em;
+                margin-right: 0; /* Suppression de la marge pour l'alignement */
+            }
+            
+            /* Inputs de quantité */
             .item-quantity-flex {
-                flex-direction: row-reverse; 
-                justify-content: flex-end;
-                gap: 5px;
+                grid-column: 2; 
+                grid-row: 2; 
+                justify-self: end; 
+                margin-left: auto; 
             }
             
             .qty-input {
@@ -728,15 +763,36 @@
                 height: 26px;
                 font-size: 0.9em;
             }
+            
+            /* Gestion des prix variables (Poissons) */
+            .menu-item-flex[data-item^="silvi"] .item-price-flex,
+            .menu-item-flex[data-item^="sol"] .item-price-flex,
+            .menu-item-flex[data-item^="bar"] .item-price-flex,
+            .menu-item-flex[data-item^="carpe"] .item-price-flex {
+                display: none !important; /* Cache le placeholder "Prix Unitaire" pour ces items */
+            }
 
             .price-input {
+                /* L'input de prix prend la première colonne sur la 3ème ligne */
+                grid-column: 1; 
+                grid-row: 3; 
+                width: 100%;
+                margin-right: 0; 
                 margin-left: 0;
-                order: 3; 
-                width: 70px;
-                padding: 3px 5px;
-                font-size: 0.85em;
+                text-align: left;
+                font-size: 0.9em;
+                justify-self: start;
             }
             
+            .item-quantity-flex.variable {
+                 /* Positionne les boutons de quantité pour les articles variables sur la 3ème ligne */
+                grid-column: 2; 
+                grid-row: 3; 
+                justify-self: end;
+            }
+            /* --- FIN NOUVELLE MISE EN PAGE DU MENU MOBILE (V29) --- */
+
+
             .whatsapp-float {
                 width: 45px;
                 height: 45px;
@@ -937,7 +993,7 @@
 
                     <div class="menu-category-card">
                         <div class="category-header" data-target="content3-v2">
-                            3. Trésors de nos eaux (Poissons)
+                            3. Trésors de nos eaux (Poissons & Fruits de Mer)
                             <i class="fas fa-chevron-down"></i>
                         </div>
                         <div class="category-content" id="content3-v2">
@@ -946,14 +1002,11 @@
                                     <span class="item-name-flex">Silvi (Variable)</span>
                                     <span class="item-description-v2">Prix : 1500 à 3000 FCFA</span>
                                 </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span>
-                                <div class="item-quantity-flex">
-                                    <div>
-                                        <button onclick="updateQuantity(this, -1, 'silvi')">-</button>
-                                        <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                        <button onclick="updateQuantity(this, 1, 'silvi')">+</button>
-                                    </div>
-                                    <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <div class="item-quantity-flex variable">
+                                    <button onclick="updateQuantity(this, -1, 'silvi')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
+                                    <button onclick="updateQuantity(this, 1, 'silvi')">+</button>
                                 </div>
                             </div>
                             
@@ -962,14 +1015,11 @@
                                     <span class="item-name-flex">Sol (Variable)</span>
                                     <span class="item-description-v2">Prix : 2000 à 6000 FCFA</span>
                                 </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span>
-                                <div class="item-quantity-flex">
-                                    <div>
-                                        <button onclick="updateQuantity(this, -1, 'sol')">-</button>
-                                        <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                        <button onclick="updateQuantity(this, 1, 'sol')">+</button>
-                                    </div>
-                                    <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <div class="item-quantity-flex variable">
+                                    <button onclick="updateQuantity(this, -1, 'sol')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
+                                    <button onclick="updateQuantity(this, 1, 'sol')">+</button>
                                 </div>
                             </div>
                             
@@ -978,14 +1028,11 @@
                                     <span class="item-name-flex">Bar (Variable)</span>
                                     <span class="item-description-v2">Prix : 2500 à 6000 FCFA</span>
                                 </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span>
-                                <div class="item-quantity-flex">
-                                    <div>
-                                        <button onclick="updateQuantity(this, -1, 'bar')">-</button>
-                                        <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                        <button onclick="updateQuantity(this, 1, 'bar')">+</button>
-                                    </div>
-                                    <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <div class="item-quantity-flex variable">
+                                    <button onclick="updateQuantity(this, -1, 'bar')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
+                                    <button onclick="updateQuantity(this, 1, 'bar')">+</button>
                                 </div>
                             </div>
                             
@@ -994,17 +1041,14 @@
                                     <span class="item-name-flex">Carpe (Variable)</span>
                                     <span class="item-description-v2">Prix : 2500 à 4000 FCFA</span>
                                 </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span>
-                                <div class="item-quantity-flex">
-                                    <div>
-                                        <button onclick="updateQuantity(this, -1, 'carpe')">-</button>
-                                        <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                        <button onclick="updateQuantity(this, 1, 'carpe')">+</button>
-                                    </div>
-                                    <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
+                                <div class="item-quantity-flex variable">
+                                    <button onclick="updateQuantity(this, -1, 'carpe')">-</button>
+                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
+                                    <button onclick="updateQuantity(this, 1, 'carpe')">+</button>
                                 </div>
                             </div>
-
+                            
                             <div class="menu-item-flex" data-item="yovovi">
                                 <div class="item-info-flex">
                                     <span class="item-name-flex">Yovovi</span>
@@ -1295,14 +1339,7 @@
         });
 
         // --- 3. Logique de Commande et de Total ---
-        // Liste des prix variables pour l'affichage (non utilisée dans le calcul, mais utile pour le placeholder/description)
-        const variablePrices = {
-            silvi: "1500 FCFA / 2000 FCFA / 2500 FCFA / 3000 FCFA",
-            sol: "2000 FCFA / 2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA / 5000 FCFA / 6000 FCFA",
-            bar: "2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA / 5000 FCFA / 6000 FCFA",
-            carpe: "2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA",
-        };
-        
+        // Liste des prix confirmés
         const menuItems = {
             // Délices du Mouton (Fixed Price)
             mouton: { name: "Viande de Mouton", price: 2000, type: 'fixed' },
@@ -1315,10 +1352,10 @@
             quart_poulet: { name: "Quart de Poulet", price: 2000, type: 'fixed' },
 
             // Trésors de nos eaux (Flexible Price)
-            silvi: { name: "Silvi", price: 0, type: 'flexible' },
-            sol: { name: "Sol", price: 0, type: 'flexible' },
-            bar: { name: "Bar", price: 0, type: 'flexible' },
-            carpe: { name: "Carpe", price: 0, type: 'flexible' },
+            silvi: { name: "Silvi", price: 0, type: 'flexible', range: "1500 FCFA / 2000 FCFA / 2500 FCFA / 3000 FCFA" },
+            sol: { name: "Sol", price: 0, type: 'flexible', range: "2000 FCFA / 2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA / 5000 FCFA / 6000 FCFA" },
+            bar: { name: "Bar", price: 0, type: 'flexible', range: "2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA / 5000 FCFA / 6000 FCFA" },
+            carpe: { name: "Carpe", price: 0, type: 'flexible', range: "2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA" },
             
             // Trésors de nos eaux (Fixed Price)
             yovovi: { name: "Yovovi", price: 500, type: 'fixed' },
@@ -1338,6 +1375,24 @@
         };
 
         let currentOrder = {}; 
+
+        // Met à jour la description des prix variables au chargement (seulement si le JS est chargé)
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.menu-item-flex[data-item]').forEach(itemElement => {
+                const itemKey = itemElement.dataset.item;
+                if (menuItems[itemKey] && menuItems[itemKey].type === 'flexible') {
+                    const descSpan = itemElement.querySelector('.item-description-v2');
+                    if (descSpan) {
+                        descSpan.textContent = `Prix : ${menuItems[itemKey].range}`;
+                    }
+                }
+            });
+            // Pour l'input de prix variable, il est important qu'il soit de type 'number'
+            document.querySelectorAll('.price-input').forEach(input => {
+                input.type = 'number';
+            });
+        });
+
 
         function updateQuantity(button, change, itemKey) {
             const container = button.closest('.menu-item-flex');
@@ -1424,7 +1479,7 @@
                 if (item.type === 'flexible' && item.unitPrice > 0) {
                     // Poissons variables avec prix saisi
                     total += itemTotal;
-                    orderDetails.push(`- ${item.quantity}x ${item.name} (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
+                    orderDetails.push(`- ${item.quantity}x ${item.name} à ${item.unitPrice.toLocaleString('fr-FR')} FCFA l'unité (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
                 } else if (item.type === 'flexible' && item.unitPrice === 0) {
                     // Poissons variables sans prix saisi
                     needsConfirmation = true;
