@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Côme Tchigan - Cuisine Béninoise Authentique</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* CSS INTÉGRÉ */
+        
+        /* 1. Variables de couleurs (Thème "Nature & Cozy") */
+        :root {
+            /* Couleurs principales (Terre & Corail) */
+            --color-primary: #D8816C; /* Corail Doux */
+            --color-secondary: #4A4A4A; /* Gris foncé doux */
+            
+            /* Fond et Éléments (Sable et Mer) */
+            --color-bg: #EAE7E1; /* Beige Sable très clair */
+            --color-card-bg: #FFFFFF; /* Fond des cartes blanc pur */
+            --color-accent-soft: #B0C4DE; /* Bleu-Gris Clair (effet mer/calme) */
+            
+            /* Ombres et Bordures (Mat & Transparence) */
+            --color-light-text: #888888; 
+            --shadow-cozy: 0 4px 12px rgba(0, 0, 0, 0.06); /* Ombre très légère */
+            --border-radius-soft: 20px; /* Bordures bien arrondies */
+            --border-soft: 1px solid rgba(176, 176, 176, 0.15); /* Bordure quasi invisible */
+        }
+
+        /* 2. Dark Mode (Ajusté pour rester Cozy) */
+        .dark {
+            --color-primary: #FFB3A0; 
+            --color-secondary: #E0E0E0; 
+            --color-bg: #1A1A1A; 
+            --color-card-bg: #2C2C2C;
+            --color-light-text: #B0B0B0;
+            --shadow-cozy: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --border-soft: 1px solid rgba(255, 255, 255, 0.1);
+            --color-accent-soft: #6A7F9D;
+        }
+
+        /* 3. Styles de base et Utilities */
+        body { font-family: 'Poppins', sans-serif; background-color: var(--color-bg); color: var(--color-secondary); scroll-behavior: smooth; transition: background-color 0.4s, color 0.4s; margin: 0; padding: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .text-center { text-align: center; }
+        .py-16 { padding-top: 64px; padding-bottom: 64px; }
+        .section-title { font-size: 36px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; }
+        .fcfa { font-size: 0.8em; font-weight: 400; color: var(--color-light-text); margin-left: 4px; }
+
+        /* 4. Navbar & Logo */
+        .navbar { background-color: var(--color-card-bg); position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-cozy); padding: 16px; }
+        .navbar a { color: var(--color-secondary); text-decoration: none; margin-left: 20px; font-size: 14px; font-weight: 500;}
+        .logo-text { font-family: 'Balsamiq Sans', cursive; font-size: 28px; font-weight: 800; color: var(--color-primary); transition: color 0.4s; }
+
+        /* 5. Hero Section */
+        .hero { 
+            /* Utilisation du nom standardisé */
+            background-image: url('plat_hero.jpg'); 
+            background-size: cover;
+            background-position: center;
+            height: 70vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-overlay { background-color: rgba(0, 0, 0, 0.5); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .hero-content { position: relative; z-index: 10; width: 100%; }
+        
+        .hero-title-text { 
+            font-family: 'Poppins', sans-serif;
+            color: #FFFFFF;
+            font-size: 3.5rem; 
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7); 
+            margin-bottom: 10px;
+        }
+
+        .hero-name-plume {
+            font-family: 'Balsamiq Sans', cursive; 
+            color: var(--color-primary); 
+            font-size: 5rem; 
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            margin-top: 0;
+            margin-bottom: 20px;
+            animation: pulse 5s infinite; 
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); }
+        }
+
+        .hero-subtitle-tagline { 
+            color: #FFFFFF; 
+            font-size: 1.8rem; 
+            font-weight: 400; 
+            margin-bottom: 40px; 
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7); 
+        }
+
+        .btn-discover { 
+            padding: 14px 40px; 
+            border-radius: 50px; 
+            color: white; 
+            font-weight: 600; 
+            background-color: var(--color-primary); 
+            border: none; 
+            cursor: pointer; 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: inline-block; 
+        }
+        .btn-discover:hover {
+            transform: translateY(-2px) scale(1.02); 
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 6. Cartes (Menu) */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .menu-card { 
+            background-color: var(--color-card-bg); 
+            border-radius: var(--border-radius-soft); 
+            box-shadow: var(--shadow-cozy); 
+            overflow: hidden; 
+            border: var(--border-soft); 
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .menu-card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px); 
+        }
+        .card-image { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-title { font-family: 'Balsamiq Sans', cursive; font-size: 22px; color: var(--color-primary); margin-top: 0; }
+        .card-description { font-size: 14px; color: var(--color-secondary); }
+
+        /* 7. Styles Commande (Accordéon) */
+        .accordion-item { 
+            background-color: var(--color-card-bg); 
+            border-radius: 10px; 
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: var(--border-soft);
+        }
+        .accordion-header {
+            display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;
+            cursor: pointer; background-color: var(--color-bg); font-weight: 600;
+        }
+        .accordion-content {
+            padding: 15px 20px; display: none; border-top: 1px solid rgba(176, 176, 176, 0.1);
+        }
+        .accordion-content.active { display: block; }
+
+        .dish-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 10px; 
+            padding: 5px 0; 
+            border-bottom: 1px dashed rgba(176, 176, 176, 0.1); 
+        }
+        .dish-name { font-size: 15px; font-weight: 500; flex-grow: 1; }
+        
+        /* ALIGNEMENT PRIX ET CONTROLES */
+        .dish-price { 
+            font-size: 14px; 
+            color: var(--color-primary); 
+            font-weight: 600; 
+            text-align: right; 
+            min-width: 150px; 
+            margin-right: 15px; 
+        }
+        
+        .quantity-controls { 
+            display: flex; 
+            align-items: center; 
+            min-width: 110px; 
+        }
+        
+        .price-input-flex {
+            width: 180px; 
+            height: 30px;
+            padding: 0 5px;
+            text-align: center;
+            border: 1px solid var(--color-primary);
+            border-radius: 5px;
+            background-color: var(--color-bg);
+            color: var(--color-secondary);
+            font-size: 14px;
+        }
+
+        .quantity-btn { 
+            background-color: var(--color-primary); color: white; border: none; 
+            border-radius: 5px; width: 30px; height: 30px; cursor: pointer; font-size: 16px;
+            transition: background-color 0.2s;
+        }
+        .quantity-btn:hover { background-color: #C76F5E; }
+        .quantity-input { 
+            width: 40px; text-align: center; border: 1px solid var(--color-light-text); 
+            margin: 0 5px; border-radius: 5px; background-color: var(--color-card-bg);
+            color: var(--color-secondary);
+        }
+        
+        .total-box { 
+            background-color: var(--color-accent-soft); 
+            padding: 20px; border-radius: 10px; 
+            margin-top: 20px; font-size: 20px; 
+            font-weight: 700; color: var(--color-secondary);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .btn-whatsapp-order {
+            background-color: #25d366; 
+            color: white; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .btn-whatsapp-order:hover { background-color: #1DA851; }
+
+        /* 8. Avis/Contact (Styles) */
+        .review-box { 
+            background-color: var(--color-card-bg); 
+            border-radius: var(--border-radius-soft); 
+            box-shadow: var(--shadow-cozy); 
+            padding: 40px; 
+            border: var(--border-soft); 
+            margin-bottom: 64px;
+        }
+        .review-input, .review-textarea, #review-rating {
+            width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 10px;
+            border: 1px solid rgba(176, 176, 176, 0.3); 
+            background-color: var(--color-bg);
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-secondary);
+        }
+        .review-button {
+            background-color: var(--color-primary); 
+            color: white; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        /* 9. Affichage des Avis (Ajusté) */
+        .reviews-display { margin-bottom: 30px; }
+        .review-item { 
+            border-bottom: 1px solid var(--color-accent-soft); 
+            padding-bottom: 15px; 
+            margin-bottom: 15px; 
+            position: relative; 
+        }
+        .review-author { font-weight: 700; color: var(--color-primary); margin-bottom: 5px; }
+        .review-rating { color: gold; font-size: 1.1em; }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--color-light-text);
+            cursor: pointer;
+            font-size: 18px;
+            opacity: 0.5;
+            transition: opacity 0.2s, color 0.2s;
+        }
+        .delete-btn:hover {
+            opacity: 1;
+            color: red;
+        }
+
+        /* 10. WhatsApp Flottant */
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px;
+            background-color: #25d366; 
+            color: #FFF; 
+            border-radius: 50%; 
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.6); 
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.8);
+        }
+
+        /* Correction pour le bouton "Voir sur Maps" pour ne pas déborder */
+        .review-box .btn-discover {
+            width: 100%; 
+            max-width: 100%;
+            box-sizing: border-box;
+            display: block; 
+        }
+        @media (max-width: 768px) {
+            .hero-title-text { font-size: 2.5rem; }
+            .hero-name-plume { font-size: 4rem; }
+            .hero-subtitle-tagline { font-size: 1.5rem; }
+            .section-title { font-size: 30px; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            .whatsapp-float .fab { font-size: 25px; }
+        }
+    </style>
+</head>
+<body id="body-main">
+
+<header class="navbar">
+    <div class="container flex-between">
+        <div style="display: flex; align-items: center;">
+            <span class="logo-text">Côme Tchigan</span>
+        </div>
+        
+        <div style="display: flex; align-items: center;">
+            <a href="#menu">Menu</a>
+            <a href="#commande">Commander</a> 
+            <a href="#contact">Contact</a>
+            
+            <button id="btn-theme-toggle" style="margin-left: 20px; padding: 8px; border-radius: 50%; background-color: var(--color-bg); border: var(--border-soft); cursor: pointer;">
+                <span id="theme-icon" style="font-size: 20px; color: var(--color-secondary);">☀️</span>
+            </button>
+            
+        </div>
+    </div>
+</header>
+
+<section id="accueil" class="hero">
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content container text-center">
+        <p class="hero-title-text">Cuisine Béninoise Authentique, Élégance & Saveurs</p>
+        <h1 class="hero-name-plume">Côme Tchigan</h1>
+        <p class="hero-subtitle-tagline">Savourer l'Authenticité du Bénin.</p>
+        <button onclick="scrollToMenu()" class="btn-discover">
+            Découvrir le Menu
+            <i class="fas fa-arrow-down" style="margin-left: 8px;"></i>
+        </button>
+    </div>
+</section>
+
+---
+
+<section id="menu" class="py-16">
+    <div class="container">
+        
+        <h2 class="section-title text-center" style="margin-bottom: 40px;">Nos Plats Signature</h2>
+
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <img src="plat_signature_come_monyo.jpg" alt="Côme & Monyo avec pâte" class="card-image">
+                <div class="card-content">
+                    <h4 class="card-title">🍲 Côme & Monyo</h4>
+                    <p class="card-description">Délice du Sud béninois : pâte de maïs ou de manioc servie avec une sauce tomate pimentée et des poissons frits. Un goût chaud, typique et plein de caractère !</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="plat_signature_gari_complet.jpg" alt="Gari Gnignan Complet" class="card-image">
+                <div class="card-content">
+                    <h4 class="card-title">🌾 Gari Gnignan Complet</h4>
+                    <p class="card-description">Gari doré et croustillant, marié à une sauce rouge pimentée et servi avec poisson frit, œufs ou légumes. Un plat simple, rapide… et délicieusement irrésistible !</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="plat_signature_gari_simple.jpg" alt="Gari Gnignan simple" class="card-image">
+                <div class="card-content">
+                    <h4 class="card-title">🌾 Gari Gnignan (Version Simple)</h4>
+                    <p class="card-description">Une version plus légère du Gari Gnignan, avec moins d'accompagnements, idéale pour un repas rapide et savoureux.</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+---
+
+<section id="commande" class="py-16" style="background-color: var(--color-card-bg); border-top: 1px solid var(--color-accent-soft);">
+    <div class="container">
+        <h2 class="section-title text-center" style="margin-bottom: 40px;">Composez Votre Assiette Sur-Mesure</h2>
+        
+        <div id="accordion-container">
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1. Protéines (Viandes & Volailles)</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="dish-item" data-price="2000" data-name="Viande de Mouton" data-type="fixed">
+                        <span class="dish-name">Viande de Mouton</span>
+                        <span class="dish-price">2000 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="2000" data-name="Aileron" data-type="fixed">
+                        <span class="dish-name">Aileron</span>
+                        <span class="dish-price">2000 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="2000" data-name="Croupion" data-type="fixed">
+                        <span class="dish-name">Croupion</span>
+                        <span class="dish-price">2000 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="6000" data-name="Poulet entier" data-type="fixed">
+                        <span class="dish-name">Poulet entier</span>
+                        <span class="dish-price">6000 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="3500" data-name="Demi poulet" data-type="fixed">
+                        <span class="dish-name">Demi poulet</span>
+                        <span class="dish-price">3500 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="2000" data-name="Quart de poulet" data-type="fixed">
+                        <span class="dish-name">Quart de poulet</span>
+                        <span class="dish-price">2000 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2. Poissons (Prix et Quantité Flexibles)</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="dish-item" data-name="Poisson Silivi" data-type="flexible">
+                        <span class="dish-name">Poisson Silivi (1500 - 3000)</span>
+                        <input type="text" class="price-input-flex" placeholder="Qté et Prix (ex: 2x3000)" oninput="recalculateFlexibleTotal()">
+                    </div>
+                    <div class="dish-item" data-name="Poisson Sol" data-type="flexible">
+                        <span class="dish-name">Poisson Sol (2000 - 6000)</span>
+                        <input type="text" class="price-input-flex" placeholder="Qté et Prix (ex: 1x4500)" oninput="recalculateFlexibleTotal()">
+                    </div>
+                    <div class="dish-item" data-name="Poisson Bar" data-type="flexible">
+                        <span class="dish-name">Poisson Bar (2500 - 6000)</span>
+                        <input type="text" class="price-input-flex" placeholder="Qté et Prix (ex: 3x2500)" oninput="recalculateFlexibleTotal()">
+                    </div>
+                    <div class="dish-item" data-name="Poisson Carpe" data-type="flexible">
+                        <span class="dish-name">Poisson Carpe (2500 - 4000)</span>
+                        <input type="text" class="price-input-flex" placeholder="Qté et Prix (ex: 1x4000)" oninput="recalculateFlexibleTotal()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>3. Accompagnements (Pâtes et Bases)</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="dish-item" data-price="500" data-name="Portion de Pâte rouge" data-type="fixed">
+                        <span class="dish-name">Portion de Pâte rouge</span>
+                        <span class="dish-price">500 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="100" data-name="Comes" data-type="fixed">
+                        <span class="dish-name">Comes</span>
+                        <span class="dish-price">100 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="100" data-name="Akassa" data-type="fixed">
+                        <span class="dish-name">Akassa</span>
+                        <span class="dish-price">100 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="100" data-name="Piron" data-type="fixed">
+                        <span class="dish-name">Piron</span>
+                        <span class="dish-price">100 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="500" data-name="Gari" data-type="fixed">
+                        <span class="dish-name">Gari</span>
+                        <span class="dish-price">500 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>4. Suppléments et Petits Plats</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="dish-item" data-price="500" data-name="Sardine" data-type="fixed">
+                        <span class="dish-name">Sardine</span>
+                        <span class="dish-price">500 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="500" data-name="Saucisson" data-type="fixed">
+                        <span class="dish-name">Saucisson</span>
+                        <span class="dish-price">500 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="500" data-name="Omelette" data-type="fixed">
+                        <span class="dish-name">Omelette</span>
+                        <span class="dish-price">500 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="1000" data-name="Agbodouè (Portion)" data-type="fixed">
+                        <span class="dish-name">Agbodouè (Portion)</span>
+                        <span class="dish-price">1000 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="dish-item" data-price="1000" data-name="Tchèkè (Portion)" data-type="fixed">
+                        <span class="dish-name">Tchèkè (Portion)</span>
+                        <span class="dish-price">1000 FCFA</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" min="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="total-box">
+            <span>Total estimé de la commande :</span>
+            <span id="order-total">0 FCFA</span>
+        </div>
+        
+        <button id="btn-order" class="btn-whatsapp-order" disabled>
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Envoyer la commande par WhatsApp
+        </button>
+
+    </div>
+</section>
+
+---
+
+<section id="contact" class="py-16" style="background-color: var(--color-bg); border-top: 1px solid var(--color-accent-soft);">
+    <div class="container">
+        <h2 class="section-title text-center" style="margin-bottom: 40px;">Contact & Avis</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            
+            <div class="review-box">
+                <h4 class="card-title" style="margin-bottom: 20px;"><i class="fas fa-map-marker-alt" style="color: var(--color-primary); margin-right: 10px;"></i> Où nous trouver ?</h4>
+                <p><strong>Nom :</strong> Côme Tchigan</p>
+                <p><strong>Adresse :</strong> 9925+HJ6, Cotonou, Bénin</p>
+                <p><strong>Téléphone :</strong> +229 01 97 95 68 82</p>
+                <p><strong>Horaires :</strong></p>
+                <ul>
+                    <li>Lundi : Fermé</li>
+                    <li>Mardi - Vendredi : 10:00 - 00:00</li>
+                    <li>Samedi : 10:00 - 02:00</li>
+                    <li>Dimanche : 10:00 - 00:00</li>
+                </ul>
+                <a href="https://www.google.com/maps/search/?api=1&query=9925%2BHJ6%2C+Cotonou%2C+B%C3%A9nin" target="_blank" class="btn-discover" style="text-align: center; margin-top: 20px;">
+                    <i class="fas fa-route" style="margin-right: 8px;"></i> Voir sur Maps
+                </a>
+            </div>
+            
+            <div class="review-box">
+                <h4 class="card-title" style="margin-bottom: 20px;"><i class="fas fa-star" style="color: gold; margin-right: 10px;"></i> Laisser un Avis</h4>
+                <input type="text" class="review-input" placeholder="Votre nom" id="review-author">
+                <select id="review-rating" style="appearance: none;">
+                    <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                    <option value="4">⭐⭐⭐⭐ (Très Bien)</option>
+                    <option value="3">⭐⭐⭐ (Moyen)</option>
+                    <option value="2">⭐⭐ (Mauvais)</option>
+                    <option value="1">⭐ (Horrible)</option>
+                </select>
+                <textarea class="review-textarea" placeholder="Votre commentaire..." rows="4" id="review-text"></textarea>
+                <button class="review-button" onclick="submitReview()">
+                    Soumettre l'avis
+                </button>
+            </div>
+            
+        </div>
+        
+        <h3 class="section-title text-center" style="font-size: 28px; margin-top: 64px; border-top: 1px solid var(--color-accent-soft); padding-top: 40px;">Ce que nos clients disent :</h3>
+        <div id="reviews-list" class="reviews-display">
+            
+            <div class="review-item" data-id="1">
+                <div class="review-author">Sylvie K. <span class="review-rating">⭐⭐⭐⭐⭐</span></div>
+                <p class="card-description">"Le Gari Gnignan est croustillant et parfaitement épicé, une tuerie ! J'ai commandé le Sol, excellent."</p>
+            </div>
+            <div class="review-item" data-id="2">
+                <div class="review-author">Jean M. <span class="review-rating">⭐⭐⭐⭐</span></div>
+                <p class="card-description">"Le Côme & Monyo est authentique et copieux. Seul bémol, l'attente est parfois un peu longue, mais ça vaut le coup !"</p>
+            </div>
+            <div class="review-item" data-id="3">
+                <div class="review-author">Aïcha B. <span class="review-rating">⭐⭐⭐⭐⭐</span></div>
+                <p class="card-description">"Un délice ! La pâte de maïs était fondante. Je recommande vivement pour un vrai goût du Bénin."</p>
+            </div>
+            </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container text-center py-16" style="font-size: 14px; color: var(--color-light-text);">
+        © 2025 Côme Tchigan. Tous droits réservés.
+    </div>
+</footer>
+
+<a href="https://wa.me/2290197956882" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp" style="font-size: 30px;"></i>
+</a>
+
+<script>
+    // JS INTÉGRÉ (Logique du Menu, Commande et Thème)
+
+    // --- 1. Gestion du Mode Sombre (Dark Mode) ---
+    document.getElementById('btn-theme-toggle').addEventListener('click', function() {
+        const body = document.getElementById('body-main');
+        const icon = document.getElementById('theme-icon');
+        body.classList.toggle('dark');
+        if (body.classList.contains('dark')) {
+            icon.innerHTML = '🌙'; // Icône Lune pour le mode sombre
+        } else {
+            icon.innerHTML = '☀️'; // Icône Soleil pour le mode clair
+        }
+    });
+
+    // --- 2. Scroll vers la section Menu ---
+    function scrollToMenu() {
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- 3. Gestion de l'Accordéon (Menu de commande) ---
+    function toggleAccordion(header) {
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('.fa-chevron-right');
+        
+        // Fermer tous les autres
+        document.querySelectorAll('.accordion-content.active').forEach(item => {
+            if (item !== content) {
+                item.classList.remove('active');
+                item.previousElementSibling.querySelector('.fa-chevron-right').style.transform = 'rotate(0deg)';
+            }
+            // Réinitialiser les icônes fermées
+            const closedIcon = item.previousElementSibling.querySelector('.fa-chevron-right');
+            if (closedIcon) closedIcon.style.transform = 'rotate(0deg)';
+
+        });
+
+        // Ouvrir/Fermer l'actuel
+        content.classList.toggle('active');
+        if (content.classList.contains('active')) {
+            icon.style.transform = 'rotate(90deg)';
+        } else {
+            icon.style.transform = 'rotate(0deg)';
+        }
+    }
+
+
+    // --- 4. Logique de Commande et Calcul du Total ---
+    
+    // Total des plats à prix fixes (quantité * prix)
+    function updateQuantity(button, change) {
+        const input = button.parentElement.querySelector('.quantity-input');
+        let quantity = parseInt(input.value);
+        quantity = Math.max(0, quantity + change); // Assure que la quantité ne descend pas sous zéro
+        input.value = quantity;
+        recalculateTotal();
+    }
+    
+    // Total des plats à prix flexibles (Qté x Prix, ex: 2x3000)
+    function recalculateFlexibleTotal() {
+        recalculateTotal();
+    }
+
+    function parseFlexiblePrice(value) {
+        // Cherche les formats "NxP" ou "PxN" ou juste "P"
+        const matches = value.match(/(\d+)\s*x\s*(\d+)/) || value.match(/(\d+)\s*x\s*(\d+)/);
+        if (matches) {
+            const quantity = parseInt(matches[1]);
+            const price = parseInt(matches[2]);
+            return quantity * price;
+        }
+        const singlePrice = parseInt(value);
+        if (!isNaN(singlePrice) && singlePrice > 0) {
+            return singlePrice;
+        }
+        return 0; 
+    }
+
+    function recalculateTotal() {
+        let total = 0;
+        let orderDetails = [];
+
+        // 1. Calculer le total des plats à PRIX FIXES
+        document.querySelectorAll('.dish-item[data-type="fixed"]').forEach(item => {
+            const price = parseInt(item.getAttribute('data-price'));
+            const name = item.getAttribute('data-name');
+            const quantity = parseInt(item.querySelector('.quantity-input').value);
+            
+            if (quantity > 0) {
+                total += price * quantity;
+                orderDetails.push(`${quantity}x ${name} (${price.toLocaleString()} FCFA/u)`);
+            }
+        });
+        
+        // 2. Calculer le total des plats à PRIX FLEXIBLES
+        document.querySelectorAll('.dish-item[data-type="flexible"]').forEach(item => {
+            const name = item.getAttribute('data-name');
+            const input = item.querySelector('.price-input-flex');
+            const input_value = input.value.trim().replace(/\s/g, ''); // Supprimer les espaces
+            const flexible_total_price = parseFlexiblePrice(input_value);
+
+            if (flexible_total_price > 0) {
+                // Tenter de détailler dans les notes WhatsApp
+                let detail = `${name} : ${input_value} FCFA`;
+                
+                // Si l'utilisateur a juste mis un prix unique (ex: "4500"), on affiche clairement
+                if (!input_value.includes('x') && !isNaN(parseInt(input_value))) {
+                    detail = `${name} (Prix unique) : ${flexible_total_price.toLocaleString()} FCFA`;
+                } else if (input_value.includes('x')) {
+                    // Si l'utilisateur a mis (ex: 2x3000)
+                    detail = `${name} : ${input_value.toUpperCase()} FCFA`; 
+                }
+
+                total += flexible_total_price;
+                orderDetails.push(detail);
+            }
+        });
+
+        // Mise à jour de l'affichage
+        document.getElementById('order-total').textContent = `${total.toLocaleString()} FCFA`;
+        
+        // Activation/Désactivation du bouton WhatsApp
+        const btnOrder = document.getElementById('btn-order');
+        btnOrder.disabled = total === 0;
+        
+        // Mémoriser les détails pour WhatsApp
+        btnOrder.onclick = () => sendWhatsAppOrder(orderDetails, total);
+    }
+    
+    // --- 5. Fonction d'envoi de la commande WhatsApp ---
+    function sendWhatsAppOrder(details, total) {
+        const phone = "2290197956882"; // Numéro de Côme Tchigan
+        let message = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
+        
+        if (details.length === 0) {
+            alert("Veuillez sélectionner au moins un article avant de commander.");
+            return;
+        }
+
+        details.forEach(item => {
+            message += `- ${item}\n`;
+        });
+
+        message += `\n*TOTAL ESTIMÉ : ${total.toLocaleString()} FCFA*`;
+        message += `\n\nMerci de confirmer la disponibilité et le prix total exact.`;
+        
+        const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    }
+
+    // --- 6. Logique de Soumission et de Gestion d'Avis (Simulation Locale) ---
+
+    let currentReviewId = 4; // Commence après les avis initiaux (1, 2, 3)
+
+    function renderReviews() {
+        const reviewsList = document.getElementById('reviews-list');
+        // Parcourir les avis existants pour ajouter les boutons de suppression
+        Array.from(reviewsList.children).forEach(reviewItem => {
+            // Supprimer l'ancien bouton si existant pour éviter les doublons
+            let oldBtn = reviewItem.querySelector('.delete-btn');
+            if (oldBtn) {
+                reviewItem.removeChild(oldBtn);
+            }
+
+            // Ajouter le bouton de suppression pour les avis créés localement
+            const reviewId = parseInt(reviewItem.getAttribute('data-id'));
+            if (reviewId >= 4) { // Seuls les avis ajoutés par l'utilisateur (ID >= 4) sont concernés
+                const deleteBtn = document.createElement('button');
+                deleteBtn.classList.add('delete-btn');
+                deleteBtn.innerHTML = '<i class="fas fa-times-circle"></i>';
+                deleteBtn.title = "Supprimer cet avis (visible par vous seul)";
+                deleteBtn.onclick = () => deleteReview(reviewItem);
+                reviewItem.appendChild(deleteBtn);
+            }
+        });
+    }
+
+    function submitReview() {
+        const author = document.getElementById('review-author').value.trim();
+        const rating = parseInt(document.getElementById('review-rating').value);
+        const text = document.getElementById('review-text').value.trim();
+        const reviewsList = document.getElementById('reviews-list');
+        
+        if (!author || !text) {
+            alert("Veuillez remplir votre nom et votre commentaire.");
+            return;
+        }
+
+        const newReview = document.createElement('div');
+        newReview.classList.add('review-item');
+        newReview.setAttribute('data-id', currentReviewId++); // Assignation d'un ID unique
+        
+        let stars = '';
+        for (let i = 0; i < rating; i++) {
+            stars += '⭐';
+        }
+        
+        newReview.innerHTML = `
+            <div class="review-author">${author} <span class="review-rating">${stars}</span></div>
+            <p class="card-description">${text}</p>
+        `;
+        
+        // Ajouter le bouton de suppression immédiatement pour le nouvel avis (fonctionnalité demandée)
+        const deleteBtn = document.createElement('button');
+        deleteBtn.classList.add('delete-btn');
+        deleteBtn.innerHTML = '<i class="fas fa-times-circle"></i>';
+        deleteBtn.title = "Supprimer cet avis (visible par vous seul)";
+        deleteBtn.onclick = () => deleteReview(newReview);
+        newReview.appendChild(deleteBtn);
+
+
+        // Ajouter le nouvel avis en haut de la liste
+        reviewsList.prepend(newReview);
+        
+        // Réinitialiser le formulaire
+        document.getElementById('review-author').value = '';
+        document.getElementById('review-rating').value = '5';
+        document.getElementById('review-text').value = '';
+        
+        alert("Merci ! Votre avis a été soumis (localement).");
+    }
+
+    function deleteReview(reviewElement) {
+        if (confirm("Êtes-vous sûr de vouloir supprimer cet avis ? Cette suppression n'est visible que pour vous sur ce navigateur.")) {
+            reviewElement.remove();
+        }
+    }
+
+    // Initialiser le total et les boutons de suppression au chargement
+    window.onload = () => {
+        recalculateTotal();
+        renderReviews(); 
+    };
+
+</script>
+</body>
+</html>
