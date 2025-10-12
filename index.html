@@ -48,8 +48,32 @@
             --color-input-bg: #3A3A3C;
             --color-accent-border: 1px solid rgba(197, 152, 109, 0.1);
         }
-*********************************** */ @media screen and (max-width: 768px) { /* 1. Force tous les conteneurs (lignes, grilles) à s'empiler en colonne */ .row, .container-fluid, .section-plats, .grid-container, .gallery, .gallery-grid, .menu-grid-container { display: flex !important; flex-direction: column !important; } /* 2. Force tous les éléments de colonne à prendre 100% de la largeur du mobile */ .col-md-6, .col-sm-12, .col-6, .col-12, .card, .product-item { width: 100% !important; margin-bottom: 20px; } /* 3. Ajuste la taille de la police pour une meilleure lecture sur mobile */ h1, h2 { font-size: 1.8em !important; } p { font-size: 1.1em !important; } html { width: 100% !important; min-width: 100% !important; overflow-x: hidden !important; } }      
-
+@media screen and (max-width: 768px) {
+    .row, .container-fluid, .section-plats, .grid-container, .gallery, .gallery-grid, .menu-grid-container { 
+        display: flex !important; 
+        flex-direction: column !important; 
+    }
+    .signature-grid, .gallery-grid { 
+        display: flex !important; 
+        flex-direction: column !important; 
+    }
+    .col-md-6, .col-sm-12, .col-6, .col-12, .card, .product-item, .signature-card { 
+        width: 100% !important; 
+        margin-bottom: 20px; 
+    } 
+    h1, h2 { 
+        font-size: 1.8em !important; 
+    } 
+    p { 
+        font-size: 1.1em !important; 
+    } 
+    html { 
+        width: 100% !important; 
+        min-width: 100% !important; 
+        overflow-x: hidden !important; 
+    }
+}
+  
   /* Styles de base (Apple-like, Slim) */
         * {
             box-sizing: border-box;
@@ -871,11 +895,11 @@
             </div>
         </section>
 
-       <section id="signature">
+      <section id="signature">
     <h2>Nos Plats Signature</h2>
-    <div class="row">
+    <div class="signature-grid">
 
-        <div class="signature-card col-12 col-md-6">
+        <div class="signature-card">
             <img src="plat_signature_come_monyo.jpg" alt="Côme & Monyo avec pâte">
             <div class="signature-info">
                 <h3><span class="icon-text">🌱</span> Côme & Monyo</h3>
@@ -883,7 +907,7 @@
             </div>
         </div>
 
-        <div class="signature-card col-12 col-md-6">
+        <div class="signature-card">
             <img src="plat_signature_gari_complet.jpg" alt="Gari Gnignan Complet avec aileron et œuf">
             <div class="signature-info">
                 <h3><span class="icon-text">🍴</span> Gari Gnignan Complet</h3>
@@ -891,7 +915,7 @@
             </div>
         </div>
         
-        <div class="signature-card col-12 col-md-6">
+        <div class="signature-card">
             <img src="plat_signature_gari_simple.jpg" alt="Gari Gnignan Version Simple">
             <div class="signature-info">
                 <h3><span class="icon-text">🌱</span> Gari Gnignan (Simple)</h3>
