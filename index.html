@@ -48,7 +48,9 @@
             --color-input-bg: #3A3A3C;
             --color-accent-border: 1px solid rgba(197, 152, 109, 0.1);
         }
-*********************************** */ @media screen and (max-width: 768px) { /* 1. Force tous les conteneurs (lignes, grilles) à s'empiler en colonne */ .row, .container-fluid, .section-plats, .grid-container, .gallery, .gallery-grid, .menu-grid-container { display: flex !important; flex-direction: column !important; } /* 2. Force tous les éléments de colonne à prendre 100% de la largeur du mobile */ .col-md-6, .col-sm-12, .col-6, .col-12, .card, .product-item { width: 100% !important; margin-bottom: 20px; } /* 3. Ajuste la taille de la police pour une meilleure lecture sur mobile */ h1, h2 { font-size: 1.8em !important; } p { font-size: 1.1em !important; } }        /* Styles de base (Apple-like, Slim) */
+*********************************** */ @media screen and (max-width: 768px) { /* 1. Force tous les conteneurs (lignes, grilles) à s'empiler en colonne */ .row, .container-fluid, .section-plats, .grid-container, .gallery, .gallery-grid, .menu-grid-container { display: flex !important; flex-direction: column !important; } /* 2. Force tous les éléments de colonne à prendre 100% de la largeur du mobile */ .col-md-6, .col-sm-12, .col-6, .col-12, .card, .product-item { width: 100% !important; margin-bottom: 20px; } /* 3. Ajuste la taille de la police pour une meilleure lecture sur mobile */ h1, h2 { font-size: 1.8em !important; } p { font-size: 1.1em !important; } html { width: 100% !important; min-width: 100% !important; overflow-x: hidden !important; } }      
+
+  /* Styles de base (Apple-like, Slim) */
         * {
             box-sizing: border-box;
             margin: 0;
