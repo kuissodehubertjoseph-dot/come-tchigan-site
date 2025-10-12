@@ -49,6 +49,29 @@
             --color-accent-border: 1px solid rgba(197, 152, 109, 0.1);
         }
 
+/* *********************************** */
+@media screen and (max-width: 768px) {
+    /* Force les conteneurs à s'empiler pour une lecture facile sur mobile */
+    .row, .container-fluid, .section-plats, .grid-container, .gallery {
+        flex-direction: column !important;
+    }
+    /* Les éléments prennent 100% de la largeur du mobile */
+    .col-md-6, .col-sm-12, .col-6, .col-12, .card {
+        width: 100% !important;
+        margin-bottom: 20px;
+    }
+    /* Correction de la taille des polices pour éviter qu'elles soient trop petites */
+    .display-4 {
+        font-size: 2.5rem !important;
+    }
+    .h2, h2 {
+        font-size: 1.8rem !important;
+    }
+    /* Cache les éléments qui encombrent l'écran mobile (si nécessaire) */
+    .desktop-only {
+        display: none !important;
+    }
+}
         /* Styles de base (Apple-like, Slim) */
         * {
             box-sizing: border-box;
@@ -56,6 +79,7 @@
             padding: 0;
             transition: background-color 0.4s ease-out, color 0.4s ease-out, border-color 0.4s ease-out, box-shadow 0.4s ease-out, transform 0.2s ease;
         }
+
 
         body {
             font-family: 'Poppins', sans-serif;
