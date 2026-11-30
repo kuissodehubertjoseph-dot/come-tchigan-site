@@ -49,7 +49,7 @@ $('#burger').addEventListener('click', () => {
 });
 
 // Souligne la page en cours dans le menu
-$$('#navLinks a').forEach(a => a.classList.toggle('active', a.dataset.page === document.body.dataset.page));
+$$('#navLinks a, #bottomNav a').forEach(a => a.classList.toggle('active', a.dataset.page === document.body.dataset.page));
 
 // Anciens liens du site « une page » (ex. …/#commander) : on redirige vers la bonne page
 (function oldAnchors() {
@@ -235,6 +235,8 @@ function updateBadge(animate) {
   badge.textContent = count;
   badge.classList.toggle('show', count > 0);
   if (animate && count > 0) bump(badge);
+  const bn = $('#bnBadge'); // pastille sur « Menu » dans la barre du bas
+  if (bn) { bn.textContent = count; bn.classList.toggle('show', count > 0); }
 }
 updateBadge(false);
 

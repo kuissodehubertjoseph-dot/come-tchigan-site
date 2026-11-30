@@ -1167,3 +1167,52 @@ html[data-theme="dark"] .dish {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px -16px rgba(0,0,0,.6);
 }
 .dish.in-cart { background: color-mix(in srgb, var(--green) 7%, color-mix(in srgb, var(--surface) 62%, transparent)); }
+
+/* =========================================================
+   NAVIGATION DU BAS — barre fixe façon application (mobile)
+   ========================================================= */
+:root { --bn-h: 64px; --bn-total: calc(var(--bn-h) + env(safe-area-inset-bottom, 0px)); }
+.bottom-nav { display: none; }
+
+@media (max-width: 860px) {
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 110;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    height: var(--bn-total); padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: 0 -1px 0 var(--line), 0 -10px 30px -18px rgba(0,0,0,.35);
+  }
+  .bottom-nav a {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    color: var(--muted); text-decoration: none; font-size: .68rem; font-weight: 500; letter-spacing: .01em;
+    -webkit-tap-highlight-color: transparent; transition: color .25s;
+  }
+  .bottom-nav a i { font-size: 1.15rem; transition: transform .35s var(--ease); }
+  .bottom-nav a::before { /* petit trait rouge au-dessus de l'onglet actif */
+    content: ''; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; margin-left: -14px;
+    border-radius: 0 0 3px 3px; background: var(--primary); transform: scaleX(0); transition: transform .35s var(--ease);
+  }
+  .bottom-nav a.active { color: var(--primary); }
+  .bottom-nav a.active i { transform: translateY(-1px) scale(1.08); }
+  .bottom-nav a.active::before { transform: scaleX(1); }
+  .bottom-nav a:active i { transform: scale(.88); }
+  .bn-badge {
+    position: absolute; top: 7px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px;
+    border-radius: 999px; background: var(--primary); color: var(--primary-ink);
+    font-size: .64rem; font-weight: 600; line-height: 18px; text-align: center;
+    box-shadow: 0 0 0 2px var(--bg); transform: scale(0); transition: transform .35s var(--ease);
+  }
+  .bn-badge.show { transform: scale(1); }
+
+  /* On laisse la place à la barre : pied de page et boutons flottants remontent */
+  body { padding-bottom: var(--bn-total); }
+  .cart-bar { bottom: calc(var(--bn-total) + 10px); }
+  .wa-float { bottom: calc(var(--bn-total) + 16px); }
+  .to-top { bottom: calc(var(--bn-total) + 84px); }
+  .order-pill, body[data-page="menu"] .order-pill { bottom: calc(var(--bn-total) + 14px); }
+  body[data-page="menu"] .order-pill { bottom: calc(var(--bn-total) + 88px); }
+}
+@media (max-width: 600px) {
+  .order-pill { left: 12px; }
+}
