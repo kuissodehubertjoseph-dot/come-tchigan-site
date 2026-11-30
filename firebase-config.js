@@ -21,4 +21,11 @@
    (Ces valeurs ne sont pas secrètes : la sécurité est assurée
    par les règles de firestore.rules.)
    ========================================================= */
-window.FIREBASE_CONFIG = null;
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBZI5c9T0Tosm8Q7LHuV-OBzKdVA_oCruc",
+  authDomain: "come-tchigan.firebaseapp.com",
+  projectId: "come-tchigan",
+  storageBucket: "come-tchigan.firebasestorage.app",
+  messagingSenderId: "488018355394",
+  appId: "1:488018355394:web:5bb0d19c4b37a081acc75b"
+};
