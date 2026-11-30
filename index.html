@@ -1,1581 +1,239 @@
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="light">
+<html lang="fr" data-theme="light">
 <head>
-    <title>Côme Tchigan | Cuisine Béninoise Authentique et Moderne - Commandes en Ligne</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Côme Tchigan | Cuisine Béninoise Authentique et Moderne à Cotonou</title>
 <link rel="canonical" href="https://www.cometchigan.com/">
-    <meta name="description" content="Découvrez le meilleur de la cuisine béninoise chez Côme Tchigan. Plats authentiques, poissons, grillades et accompagnements. Commandez en ligne facilement et faites-vous livrer au Bénin.">
-    <meta name="keywords" content="Côme Tchigan, cuisine béninoise, restaurant Cotonou, cuisine africaine, commande en ligne, poisson braisé, akassa, yovovi, plats béninois">
-    <meta name="author" content="Côme Tchigan">
-    
-    <link rel="icon" type="image/png" href="data:image/png;base64,... (le long code de ton Favicon ici) ...">
+<meta name="description" content="Découvrez le meilleur de la cuisine béninoise chez Côme Tchigan à Fidjrossè, Cotonou. Plats authentiques, poissons, grillades et accompagnements. Commandez en ligne via WhatsApp.">
+<meta name="keywords" content="Côme Tchigan, cuisine béninoise, restaurant Cotonou, Fidjrossè, cuisine africaine, commande en ligne, poisson braisé, akassa, yovovi, plats béninois">
+<meta name="author" content="Côme Tchigan">
+<meta name="theme-color" content="#0B3D25">
+<meta property="og:title" content="Côme Tchigan | Cuisine Béninoise Authentique">
+<meta property="og:description" content="Plats béninois authentiques à Fidjrossè. Commandez en ligne via WhatsApp.">
+<meta property="og:image" content="plat_hero.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D21F2B'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23FFFFFF'>C</text></svg>">
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-        /* Variables Cozy/Minimaliste */
-        :root {
-            /* Palette Cozy/Naturelle */
-            --color-primary: #A0522D; /* Sienna (Terre Brûlée) */
-            --color-secondary: #D2B48C; /* Tan (Beige doux) - Accents légers */
-            --color-text: #444;
-            --color-bg: #F9F4F1; /* Fond très clair, presque blanc cassé */
-            --color-card-bg: rgba(255, 255, 255, 0.9); /* Effet Verre Flottant Apple */
-            --color-shadow: rgba(0, 0, 0, 0.1);
-            --color-shadow-light: rgba(0, 0, 0, 0.05);
-            --color-footer-bg: #EAE3D4; 
-            --color-button-primary: var(--color-primary); 
-            --color-button-text: white;
-            --color-total-bg: #f5f0e9; 
-            --color-input-bg: #ffffff;
-            --color-accent-border: 1px solid rgba(160, 82, 45, 0.1); /* Bordure très douce */
-            --color-whatsapp-bg: #25D366;
-            --color-whatsapp-hover: #128C7E;
-        }
-        
-        /* Dark Mode Variables (Minimaliste/Sombre) */
-        html[data-bs-theme="dark"] {
-            --color-text: #EBEBEB;
-            --color-bg: #1C1C1E; /* Gris très sombre */
-            --color-card-bg: rgba(30, 30, 30, 0.9); 
-            --color-shadow: rgba(255, 255, 255, 0.1);
-            --color-shadow-light: rgba(255, 255, 255, 0.05);
-            --color-footer-bg: #333333;
-            --color-primary: #C5986D; /* Marron plus clair */
-            --color-secondary: #A0887A; 
-            --color-button-primary: var(--color-primary); 
-            --color-button-text: #1C1C1E; /* Texte foncé sur bouton clair */
-            --color-total-bg: #292929;
-            --color-input-bg: #3A3A3C;
-            --color-accent-border: 1px solid rgba(197, 152, 109, 0.1);
-        }
-@media screen and (max-width: 768px) {
-    .row, .container-fluid, .section-plats, .grid-container, .gallery, .gallery-grid, .menu-grid-container { 
-        display: flex !important; 
-        flex-direction: column !important; 
-    }
-    .signature-grid, .gallery-grid { 
-        display: flex !important; 
-        flex-direction: column !important; 
-    }
-    .col-md-6, .col-sm-12, .col-6, .col-12, .card, .product-item, .signature-card { 
-        width: 100% !important; 
-        margin-bottom: 20px; 
-    } 
-    h1, h2 { 
-        font-size: 1.8em !important; 
-    } 
-    p { 
-        font-size: 1.1em !important; 
-    } 
-    html { 
-        width: 100% !important; 
-        min-width: 100% !important; 
-        overflow-x: hidden !important; .col-6 {
-    width: 100% !important;
-}
-.card {
-    width: 100% !important;
-}
-    }
-}
-  
-  /* Styles de base (Apple-like, Slim) */
-        * {body {
-    overflow-x: hidden !important;
-    min-width: 320px;
-}
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: background-color 0.4s ease-out, color 0.4s ease-out, border-color 0.4s ease-out, box-shadow 0.4s ease-out, transform 0.2s ease;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css?v=13">
 
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: var(--color-text);
-            background-color: var(--color-bg);
-            padding-top: 60px; /* Espace pour le header */
-            font-weight: 300; 
-            min-height: 100vh; 
-        }
-
-        /* Typographie */
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif; 
-            color: var(--color-primary);
-            font-weight: 700;
-        }
-
-        h2 {
-            text-align: center;
-            font-size: 2.2em;
-            margin-bottom: 50px;
-        }
-        
-        /* Header (Apple : Fin et Flottant) */
-        header {
-            background-color: var(--color-card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 2px 6px var(--color-shadow);
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            /* FIX MOBILE : Améliore le rendu de position: fixed sur certains navigateurs mobiles */
-            transform: translateZ(0); 
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 60px;
-        }
-
-        /* Logo Côme Tchigan (Police Extravagante style Canva) */
-        .logo a {
-            font-family: 'Dancing Script', cursive; /* Police Extravagante/Script */
-            font-size: 2.8em; /* Agrandie */
-            font-weight: 700;
-            color: var(--color-primary);
-            text-decoration: none;
-            text-shadow: 1px 1px 3px var(--color-shadow-light); 
-        }
-        
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 35px; /* Augmenter l'espacement pour l'épuration */
-            margin: 0; 
-            padding: 0; 
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--color-text);
-            font-weight: 400; 
-            padding: 5px 0; 
-            font-size: 1.1em; /* Légèrement augmentée comme demandé */
-        }
-
-        .nav-links a:hover {
-            color: var(--color-primary);
-        }
-        
-        /* Boutons d'Action (Gélule, Épuré) */
-        .btn-primary, .whatsapp-button, .call-button {
-            background-color: var(--color-button-primary);
-            color: var(--color-button-text);
-            padding: 12px 30px; 
-            border: none;
-            border-radius: 30px; 
-            font-size: 1em; 
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: 0 4px 10px var(--color-shadow-light);
-            text-decoration: none; 
-            display: inline-flex; 
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        .btn-primary:hover, .whatsapp-button:hover, .call-button:hover {
-            background-color: color-mix(in srgb, var(--color-primary), black 10%); 
-            transform: translateY(-2px); 
-            box-shadow: 0 6px 15px var(--color-shadow); 
-        }
-
-        .whatsapp-button {
-            background-color: var(--color-whatsapp-bg); 
-            color: white;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
-        }
-        .whatsapp-button:hover {
-            background-color: var(--color-whatsapp-hover);
-            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.45);
-        }
-
-        /* Dark Mode Toggle (Icône de switcher iPhone + Lune/Soleil) */
-        .dark-mode-container {
-            display: flex;
-            align-items: center;
-            gap: 8px; /* Espacement entre icônes et switcher */
-            margin-left: 15px;
-        }
-
-        .dark-mode-container .mode-icon {
-            font-size: 1.1em;
-            color: var(--color-text);
-            opacity: 0.6;
-            transition: color 0.4s, opacity 0.4s;
-        }
-
-        html[data-bs-theme="light"] .dark-mode-container .fa-sun {
-            opacity: 1; /* Soleil allumé en mode clair */
-            color: var(--color-primary);
-        }
-        html[data-bs-theme="dark"] .dark-mode-container .fa-moon {
-            opacity: 1; /* Lune allumée en mode sombre */
-            color: var(--color-primary);
-        }
-
-        .dark-mode-toggle {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .dark-mode-toggle .switcher-icon {
-            width: 30px; 
-            height: 18px; 
-            background-color: #aaa; 
-            border-radius: 9px; 
-            position: relative;
-            transition: background-color 0.3s;
-        }
-
-        .dark-mode-toggle .switcher-icon::before {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 14px; 
-            height: 14px;
-            background-color: white;
-            border-radius: 50%; 
-            transition: transform 0.3s;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.4);
-        }
-
-        html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon {
-            background-color: var(--color-primary); 
-        }
-
-        html[data-bs-theme="dark"] .dark-mode-toggle .switcher-icon::before {
-            transform: translateX(12px); 
-        }
-        
-        /* Menu Mobile (Supprimé car non fonctionnel) */
-        .nav-links { 
-            display: flex; 
-        } 
-        @media (max-width: 992px) {
-            .nav-links { 
-                display: none; 
-            }
-        }
-        
-        /* Hero Section */
-        .hero {
-            height: 550px;
-            background: url('plat_hero.jpg') no-repeat center center/cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 80px;
-            position: relative;
-        }
-        
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.25); 
-            z-index: 1;
-        }
-
-        .hero-content {
-            z-index: 2;
-            text-align: center;
-            color: white; 
-            padding: 30px;
-            max-width: 800px;
-        }
-        
-        .hero-content h1 {
-            color: white; 
-            font-size: 3.5em; 
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); 
-            margin-bottom: 15px;
-        }
-        
-        .hero-content p {
-            font-size: 1.2em; 
-            font-weight: 400;
-            margin-bottom: 30px;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-        }
-
-        /* Bouton "Passer Commande" du Hero (un peu plus grand) */
-        .hero .btn-primary {
-            padding: 15px 45px; /* Agrandir */
-            font-size: 1.15em; /* Agrandir */
-            font-weight: 600;
-        }
-
-
-        /* Main Content */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 50px;
-        }
-
-        section {
-            margin-bottom: 90px; 
-        }
-        
-        /* Grille des Plats Signature & Galerie */
-        .signature-grid, .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px; 
-        }
-        
-        /* Cartes Flottantes (Apple Cozy) */
-        .signature-card, .gallery-item, .order-card, .contact-card-modern {
-            background-color: var(--color-card-bg);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 18px; 
-            box-shadow: 0 8px 20px var(--color-shadow-light); 
-            overflow: hidden;
-            border: var(--color-accent-border);
-        }
-        
-        .signature-card:hover, .gallery-item:hover {
-            transform: translateY(-5px); 
-            box-shadow: 0 12px 30px var(--color-shadow); 
-        }
-
-        .signature-card img, .gallery-item img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            display: block;
-        }
-        
-        .signature-info, .gallery-item p {
-            padding: 20px;
-        }
-
-        .signature-info h3 {
-            font-size: 1.5em; 
-            margin-bottom: 8px;
-        }
-        
-        /* Section Commande (Plus Fondu - Épuré) */
-        .order-layout {
-            display: flex;
-            gap: 30px; 
-        }
-        
-        .menu-list-container {
-            flex: 2; 
-        }
-        
-        .summary-container {
-            flex: 1; 
-        }
-        
-        /* Cartes Menu Expansibles (Plus Épurées) */
-        .menu-category-card {
-            margin-bottom: 20px; 
-            border: none; 
-            background-color: var(--color-card-bg); 
-            border-radius: 18px;
-            box-shadow: 0 5px 15px var(--color-shadow-light); 
-            overflow: hidden;
-        }
-
-        .category-header {
-            padding: 20px 25px; 
-            font-size: 1.2em; 
-            font-weight: 500; 
-            color: var(--color-primary);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: var(--color-card-bg);
-            border-bottom: var(--color-accent-border); 
-        }
-        
-        .category-header.closed {
-            border-bottom: none; 
-        }
-        
-        .category-content {
-            padding: 0 25px;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out, padding 0.4s ease-out; 
-        }
-        
-        .category-content.active {
-            padding: 15px 25px 20px; 
-        }
-        
-        .category-header i {
-            transition: transform 0.3s;
-        }
-
-        /* Item de Menu (Plus Clean) */
-        .menu-item-flex {
-            display: grid;
-            grid-template-columns: 1fr auto auto; 
-            align-items: center;
-            padding: 15px 0; 
-            border-bottom: 1px solid rgba(0,0,0,0.05); 
-            font-weight: 300; /* Plus léger pour épuration */
-            font-size: 1em; 
-        }
-        html[data-bs-theme="dark"] .menu-item-flex {
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        
-        /* Flexbox pour les informations (Nom + Description) */
-        .item-info-flex {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 3px;
-        }
-
-        .item-description-v2 {
-            font-size: 0.85em; 
-            color: var(--color-text);
-            font-weight: 300;
-            opacity: 0.8; 
-        }
-
-        .item-price-flex {
-            font-weight: 500;
-            color: var(--color-primary);
-            text-align: right;
-            margin-right: 15px; 
-        }
-        
-        /* Quantité/Input (Cozy & Slim) */
-        .item-quantity-flex {
-            display: flex;
-            align-items: center;
-            gap: 6px; 
-        }
-        
-        .item-quantity-flex button {
-            background-color: var(--color-secondary);
-            color: var(--color-text); 
-            border: none;
-            width: 28px; 
-            height: 28px; 
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.1em; 
-            line-height: 1;
-            padding: 0;
-            font-weight: 400;
-            box-shadow: 0 1px 3px var(--color-shadow-light);
-        }
-        .item-quantity-flex button:hover {
-            background-color: var(--color-primary);
-            color: white;
-        }
-        
-        .qty-input {
-            width: 40px; 
-            text-align: center;
-            border: var(--color-accent-border);
-            background-color: var(--color-input-bg);
-            border-radius: 8px; 
-            padding: 5px;
-            font-weight: 300;
-            font-size: 0.95em;
-        }
-
-        .price-input {
-            width: 100px; 
-            border: var(--color-accent-border);
-            background-color: var(--color-input-bg);
-            border-radius: 8px;
-            padding: 5px 8px;
-            text-align: center;
-            margin-left: 10px;
-            font-weight: 300;
-            font-size: 0.95em;
-        }
-
-        /* Summary (Total) */
-        .order-summary {
-            background-color: var(--color-card-bg);
-            padding: 25px; 
-            border-radius: 18px; 
-            box-shadow: 0 5px 15px var(--color-shadow-light);
-            position: sticky; 
-            top: 80px; 
-            border: var(--color-accent-border);
-            text-align: center; 
-        }
-        
-        .order-total {
-            background-color: var(--color-total-bg);
-            color: var(--color-primary);
-            font-size: 1.3em; 
-            font-weight: 600;
-            padding: 15px; 
-            border-radius: 10px; 
-            margin-bottom: 20px; 
-            display: flex;
-            justify-content: space-between;
-            box-shadow: 0 2px 5px var(--color-shadow-light);
-        }
-
-        .order-summary p {
-            font-size: 0.9em; 
-            margin-bottom: 25px;
-            opacity: 0.9; 
-        }
-        
-        .order-summary .whatsapp-button {
-            width: 100%;
-        }
-
-
-        /* Section Contact (Épurée - Single Card) */
-        .contact-section {
-            display: flex; 
-            justify-content: center;
-            align-items: center;
-            padding: 0 20px;
-        }
-        
-        .contact-card-modern {
-            max-width: 480px; /* Largeur de carte augmentée pour plus d'espace */
-            width: 100%;
-            padding: 35px 40px; 
-            text-align: left; /* Aligner le texte à gauche */
-        }
-        
-        .contact-card-modern .contact-info-group {
-            font-size: 1.2em; 
-            font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 10px;
-        }
-
-        .contact-card-modern p {
-            font-size: 1em; 
-            line-height: 1.5;
-            margin-bottom: 12px;
-            font-weight: 300;
-            padding-left: 5px; /* Décalage pour l'info */
-        }
-        
-        .contact-card-modern .phone-options {
-            display: flex;
-            flex-direction: column; 
-            gap: 10px; 
-            margin-top: 15px;
-            margin-bottom: 25px;
-        }
-
-        .contact-card-modern .phone-options .whatsapp-button, 
-        .contact-card-modern .phone-options .call-button {
-            width: 100%; 
-            padding: 12px 0; 
-        }
-        .contact-card-modern .phone-options .call-button {
-            background-color: var(--color-secondary); /* Couleur pour l'appel */
-            color: var(--color-text);
-        }
-        .contact-card-modern .phone-options .call-button:hover {
-            background-color: color-mix(in srgb, var(--color-secondary), black 10%);
-        }
-        
-        /* Style pour la nouvelle alerte de préfixe */
-        .call-prefix-alert {
-            font-size: 0.85em;
-            color: var(--color-primary); /* Rendre le texte visible mais secondaire */
-            background-color: var(--color-total-bg);
-            border-radius: 8px;
-            padding: 10px 15px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 400;
-            opacity: 0.9;
-        }
-
-        .call-prefix-alert i {
-            color: var(--color-primary);
-            font-size: 1.1em;
-        }
-
-
-        .contact-card-modern strong {
-            font-weight: 500;
-        }
-
-        .contact-card-modern h4 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3em; 
-            color: var(--color-primary);
-            margin-top: 20px;
-            margin-bottom: 10px;
-            padding-left: 5px;
-        }
-
-        .contact-card-modern ul {
-            list-style: none;
-            padding-left: 5px; 
-            margin-top: 10px;
-        }
-        .contact-card-modern ul li {
-            display: block; 
-            margin-bottom: 5px;
-            font-size: 0.95em;
-            font-weight: 300;
-        }
-        
-        /* Bouton Voir sur Maps (Full width) */
-        .contact-card-modern .btn-maps {
-            width: 100%;
-            margin-top: 30px;
-            background-color: var(--color-primary); 
-            color: white; 
-            font-weight: 500;
-            padding: 14px 0; /* Un peu plus grand */
-            border-radius: 30px;
-            text-align: center;
-            text-decoration: none;
-            display: block; 
-            box-shadow: 0 4px 10px var(--color-shadow-light);
-        }
-        .contact-card-modern .btn-maps:hover {
-            background-color: color-mix(in srgb, var(--color-primary), black 10%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px var(--color-shadow); 
-        }
-
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 25px; 
-            background-color: var(--color-footer-bg);
-            color: #555;
-            font-size: 0.95em; 
-            border-top: var(--color-accent-border);
-        }
-        html[data-bs-theme="dark"] footer { color: #ccc; }
-
-        /* WhatsApp Flottant */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 20px; 
-            right: 20px; 
-            width: 50px; 
-            height: 50px; 
-            line-height: 50px;
-            border-radius: 50%;
-            background-color: var(--color-whatsapp-bg);
-            color: white;
-            text-align: center;
-            font-size: 28px; 
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .whatsapp-float:hover {
-            transform: scale(1.08); 
-            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
-        }
-
-        /* Media Queries (Responsive) */
-        @media (max-width: 992px) {
-            .hero {
-                height: 400px;
-                margin-bottom: 60px;
-            }
-            .hero-content h1 {
-                font-size: 2.8em;
-            }
-            .hero-content p {
-                font-size: 1em;
-            }
-            h2 {
-                font-size: 2em;
-                margin-bottom: 40px;
-            }
-            
-            /* Mise en page en pile */
-            .order-layout {
-                flex-direction: column;
-            }
-            
-            .order-summary {
-                position: static; 
-                margin-top: 30px;
-            }
-            
-            .price-input {
-                width: 90px;
-            }
-        }
-        
-        @media (max-width: 600px) {
-            .logo a {
-                font-size: 2.4em; 
-            }
-
-            .dark-mode-container {
-                gap: 5px;
-            }
-            
-            .hero {
-                height: 300px;
-                margin-bottom: 30px;
-            }
-            .hero-content h1 {
-                font-size: 1.8em;
-                margin-bottom: 10px;
-            }
-            
-            .signature-grid, .gallery-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            /* --- NOUVELLE MISE EN PAGE DU MENU MOBILE (V29) --- */
-            
-            /* Utilisation de la grille sur mobile pour aligner Prix et Quantité */
-            .menu-item-flex {
-                display: grid; 
-                grid-template-columns: 1fr 130px; /* Colonne du nom / Colonne du prix/quantité */
-                gap: 5px 15px; 
-                align-items: center;
-                padding: 12px 0;
-                font-size: 0.95em;
-            }
-            
-            .item-info-flex {
-                grid-column: 1; 
-                grid-row: 1 / 3; /* Le nom et la description occupent 2 lignes */
-                align-items: flex-start;
-                margin-bottom: 0; 
-            }
-            
-            .item-description-v2 {
-                font-size: 0.9em; 
-            }
-
-            /* Prix Fixe (doit être visible sur mobile) */
-            .item-price-flex {
-                display: block !important; /* Rétablit l'affichage du prix fixe */
-                grid-column: 2; 
-                grid-row: 1; 
-                justify-self: end; 
-                font-size: 0.95em;
-                margin-right: 0; /* Suppression de la marge pour l'alignement */
-            }
-            
-            /* Inputs de quantité */
-            .item-quantity-flex {
-                grid-column: 2; 
-                grid-row: 2; 
-                justify-self: end; 
-                margin-left: auto; 
-            }
-            
-            .qty-input {
-                width: 35px;
-                padding: 3px;
-            }
-            
-            .item-quantity-flex button {
-                width: 26px;
-                height: 26px;
-                font-size: 0.9em;
-            }
-            
-            /* Gestion des prix variables (Poissons) */
-            .menu-item-flex[data-item^="silvi"] .item-price-flex,
-            .menu-item-flex[data-item^="sol"] .item-price-flex,
-            .menu-item-flex[data-item^="bar"] .item-price-flex,
-            .menu-item-flex[data-item^="carpe"] .item-price-flex {
-                display: none !important; /* Cache le placeholder "Prix Unitaire" pour ces items */
-            }
-
-            .price-input {
-                /* L'input de prix prend la première colonne sur la 3ème ligne */
-                grid-column: 1; 
-                grid-row: 3; 
-                width: 100%;
-                margin-right: 0; 
-                margin-left: 0;
-                text-align: left;
-                font-size: 0.9em;
-                justify-self: start;
-            }
-            
-            .item-quantity-flex.variable {
-                 /* Positionne les boutons de quantité pour les articles variables sur la 3ème ligne */
-                grid-column: 2; 
-                grid-row: 3; 
-                justify-self: end;
-            }
-            /* --- FIN NOUVELLE MISE EN PAGE DU MENU MOBILE (V29) --- */
-
-
-            .whatsapp-float {
-                width: 45px;
-                height: 45px;
-                line-height: 45px;
-                font-size: 24px;
-                bottom: 15px;
-                right: 15px;
-            }
-            
-            .contact-card-modern .phone-options {
-                flex-direction: column; 
-            }
-            
-            .call-prefix-alert {
-                font-size: 0.8em;
-                padding: 8px 12px;
-            }
-        }
-    </style>
+<script>
+  // Applique le thème avant l'affichage pour éviter le "flash" blanc
+  (function () {
+    var s = localStorage.getItem('theme');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
 </head>
-<body>
+<body data-page="accueil">
 
-    <header>
-        <nav>
-            <div class="logo"><a href="#">Côme Tchigan</a></div>
-            
-            <ul class="nav-links">
-                <li><a href="#signature">Signature</a></li>
-                <li><a href="#commander">Menu</a></li>
-                <li><a href="#galerie-cadre">Cadre</a></li> 
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            
-            <div class="dark-mode-container">
-                <i class="fas fa-sun mode-icon"></i>
-                <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
-                    <span class="switcher-icon"></span> 
-                </button>
-                <i class="fas fa-moon mode-icon"></i>
-            </div>
-        </nav>
-        
+<div class="progress" id="progress"></div>
 
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <nav class="nav container" aria-label="Navigation principale">
+    <a href="index.html" class="logo"><span class="l-green">Côme</span> <span class="l-red">Tchigan</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="accueil">Accueil</a></li>
+      <li><a href="menu.html" data-page="menu">Menu</a></li>
+      <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+      <li><a href="contact.html" data-page="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer de thème (clair / sombre)">
+        <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+      </button>
+      <a href="menu.html" class="icon-btn cart-btn" aria-label="Voir ma commande">
+        <i class="fas fa-shopping-basket"></i><span class="badge" id="cartBadge">0</span>
+      </a>
+      <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
 </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Cuisine Béninoise Authentique et Moderne</h1>
-                <p>Découvrez l'élégance des saveurs ou commandez pour emporter.</p>
-                <a href="#commander" class="btn-primary">Passer Commande</a>
-            </div>
-        </section>
-
-      <section id="signature">
-    <h2>Nos Plats Signature</h2>
-    <div class="signature-grid">
-
-        <div class="signature-card">
-            <img src="plat_signature_come_monyo.jpg" alt="Côme & Monyo avec pâte">
-            <div class="signature-info">
-                <h3><span class="icon-text">🌱</span> Côme & Monyo</h3>
-                <p>Pâte de maïs ou de manioc, sauce tomate pimentée et poissons frits. Un classique plein de caractère du Sud Béninois.</p>
-            </div>
+<!-- ================= HERO ================= -->
+<section class="hero" id="accueil">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1 id="heroTitle">Le goût <em>authentique</em> du Bénin, servi avec élégance</h1>
+      <p class="lead fade-up" style="animation-delay:.95s">Poissons braisés, volailles à la broche, pâte rouge et gari gnignan : des recettes du terroir préparées chaque jour à Fidjrossè. Sur place, à emporter ou livrées chez vous.</p>
+      <div class="hero-ctas fade-up" style="animation-delay:1.1s">
+        <a href="menu.html" class="btn"><i class="fas fa-utensils"></i> Commander maintenant</a>
+        <a href="#signature" class="play-link"><span class="circle"><i class="fas fa-arrow-down"></i></span> Nos plats signature</a>
+      </div>
+      <div class="hero-foot fade-up" style="animation-delay:1.25s">
+        <div class="avatars">
+          <div class="stack">
+            <img src="plat_signature_come_monyo.jpg" alt="" style="animation-delay:1.5s">
+            <img src="plat_signature_gari_complet.jpg" alt="" style="animation-delay:1.6s">
+            <img src="plat_signature_gari_simple.jpg" alt="" style="animation-delay:1.7s">
+          </div>
+          <div><strong>20+ plats</strong><small>au menu chaque jour</small></div>
         </div>
-
-        <div class="signature-card">
-            <img src="plat_signature_gari_complet.jpg" alt="Gari Gnignan Complet avec aileron et œuf">
-            <div class="signature-info">
-                <h3><span class="icon-text">🍴</span> Gari Gnignan Complet</h3>
-                <p>Gari croustillant, sauce rouge épicée, aileron de poulet ou œuf. Le plat rapide et gourmand par excellence.</p>
-            </div>
-        </div>
-        
-        <div class="signature-card">
-            <img src="plat_signature_gari_simple.jpg" alt="Gari Gnignan Version Simple">
-            <div class="signature-info">
-                <h3><span class="icon-text">🌱</span> Gari Gnignan (Simple)</h3>
-                <p>La version plus légère et végétarienne du Gari, parfaite pour une pause saine et savoureuse.</p>
-            </div>
-        </div>
-        
+        <div class="stat"><strong>6j/7</strong><span>Du mardi au dimanche</span></div>
+        <div class="stat"><strong><i class="fas fa-motorcycle" style="color:var(--primary)"></i></strong><span>Livraison possible</span></div>
+      </div>
     </div>
+
+    <div class="hero-visual">
+      <div class="hero-panel">
+        <img src="plat_hero.jpg" alt="Poisson en sauce tomate pimentée servi dans un plat en terre cuite" fetchpriority="high">
+        <div class="panel-top">
+          <span class="pill glass"><i class="fas fa-location-dot"></i> Fidjrossè · Cotonou</span>
+          <span class="pill glass"><i class="fas fa-fire"></i> Fait maison</span>
+        </div>
+        <div class="dish-card glass">
+          <div>
+            <small>Le plat du moment</small>
+            <h3>Poisson en sauce pimentée</h3>
+            <span class="price">Silvi, Sol, Bar ou Carpe</span>
+          </div>
+          <a href="menu.html" class="go" aria-label="Commander"><i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-        <section id="galerie-cadre" class="gallery-section">
-            <h2><span class="icon-text">🏛️</span> Le Cadre de Notre Restaurant</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="cadre_restaurant_1.jpg" alt="Vue de l'extérieur du restaurant">
-                    <p>Façade et Entrée</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="cadre_restaurant_2.jpg" alt="Intérieur du restaurant">
-                    <p>Espace de Repas</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="cadre_restaurant_3.jpg" alt="Le coin cuisine ou bar">
-                    <p>Le Bar et la Cuisine</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="cadre_restaurant_4.jpg" alt="Ambiance nocturne ou décoration">
-                    <p>Ambiance & Décoration</p>
-                </div>
-            </div>
-        </section>
+<!-- ================= SIGNATURE ================= -->
+<section id="signature">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Nos plats <em>signature</em></h2>
+      <p>Les recettes qui ont fait notre réputation, préparées comme à la maison.</p>
+    </div>
+    <div class="sig-grid">
+      <article class="sig-card reveal" style="--d:0s">
+        <div class="sig-media"><img src="plat_signature_come_monyo.jpg" alt="Côme &amp; Monyo avec pâte" loading="lazy"></div>
+        <div class="sig-body">
+          <h3>Côme &amp; Monyo</h3>
+          <p>Pâte de maïs ou de manioc, sauce tomate pimentée et poissons frits. Un classique plein de caractère du Sud béninois.</p>
+        </div>
+      </article>
+      <article class="sig-card reveal" style="--d:.15s">
+        <div class="sig-media"><img src="plat_signature_gari_complet.jpg" alt="Gari Gnignan complet avec aileron et œuf" loading="lazy"></div>
+        <div class="sig-body">
+          <h3>Gari Gnignan Complet</h3>
+          <p>Gari croustillant, sauce rouge épicée, aileron de poulet ou œuf. Le plat rapide et gourmand par excellence.</p>
+        </div>
+      </article>
+      <article class="sig-card reveal" style="--d:.3s">
+        <div class="sig-media"><img src="plat_signature_gari_simple.jpg" alt="Gari Gnignan version simple" loading="lazy"></div>
+        <div class="sig-body">
+          <h3>Gari Gnignan Simple</h3>
+          <p>La version légère et végétarienne du gari, parfaite pour une pause saine et savoureuse.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
+<!-- ================= DÉCOUVRIR LES PAGES ================= -->
+<section id="decouvrir">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Découvrez <em>Côme Tchigan</em></h2>
+      <p>Notre carte, notre restaurant et toutes les infos pratiques pour venir nous voir.</p>
+    </div>
+    <div class="explore-grid">
+      <a href="menu.html" class="explore-card reveal" style="--d:0s">
+        <img src="plat_signature_gari_complet.jpg" alt="" loading="lazy">
+        <div class="explore-body"><small>Commande en ligne</small><h3>Notre menu</h3><p>Volailles, poissons, accompagnements… composez votre commande.</p><span class="more">Voir le menu <i class="fas fa-arrow-right"></i></span></div>
+      </a>
+      <a href="cadre.html" class="explore-card reveal" style="--d:.12s">
+        <img src="cadre_restaurant_2.jpg" alt="" loading="lazy">
+        <div class="explore-body"><small>Bienvenue chez nous</small><h3>Le cadre</h3><p>Un lieu chaleureux pour manger entre amis ou en famille.</p><span class="more">Voir les photos <i class="fas fa-arrow-right"></i></span></div>
+      </a>
+      <a href="contact.html" class="explore-card reveal" style="--d:.24s">
+        <img src="cadre_restaurant_1.jpg" alt="" loading="lazy">
+        <div class="explore-body"><small>Venez nous voir</small><h3>Contact &amp; horaires</h3><p>Adresse, téléphones et heures d’ouverture.</p><span class="more">Nous trouver <i class="fas fa-arrow-right"></i></span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-        <section id="commander">
-            <h2><i class="fas fa-utensils"></i> Menu & Commande Sur-Mesure</h2>
+<!-- ================= APPEL À COMMANDER ================= -->
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-box reveal zoom">
+      <div>
+        <h2>Une petite <em>faim</em> ?</h2>
+        <p>Commandez en ligne ou écrivez-nous directement sur WhatsApp.</p>
+      </div>
+      <div class="btns">
+        <a href="menu.html" class="btn"><i class="fas fa-utensils"></i> Commander</a>
+        <a href="https://wa.me/2290196317685?text=Bonjour%20C%C3%B4me%20Tchigan%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="order-layout">
-                
-                <div class="menu-list-container">
-                    
-                    <div class="menu-category-card">
-                        <div class="category-header" data-target="content1-v2">
-                            1. Délices du Mouton
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="category-content" id="content1-v2">
-                            <div class="menu-item-flex" data-item="mouton">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Viande de Mouton</span>
-                                </div>
-                                <span class="item-price-flex">2000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'mouton')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="2000">
-                                    <button onclick="updateQuantity(this, 1, 'mouton')">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="menu-category-card">
-                        <div class="category-header" data-target="content2-v2">
-                            2. Volailles à la Broche
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="category-content" id="content2-v2">
-                            <div class="menu-item-flex" data-item="aileron">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Aileron</span>
-                                </div>
-                                <span class="item-price-flex">2000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'aileron')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="2000">
-                                    <button onclick="updateQuantity(this, 1, 'aileron')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="croupion">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Croupion</span>
-                                </div>
-                                <span class="item-price-flex">2000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'croupion')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="2000">
-                                    <button onclick="updateQuantity(this, 1, 'croupion')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="poulet_entier">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Poulet Entier</span>
-                                </div>
-                                <span class="item-price-flex">6000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'poulet_entier')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="6000">
-                                    <button onclick="updateQuantity(this, 1, 'poulet_entier')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="demi_poulet">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Demi Poulet</span>
-                                </div>
-                                <span class="item-price-flex">3500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'demi_poulet')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="3500">
-                                    <button onclick="updateQuantity(this, 1, 'demi_poulet')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="quart_poulet">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Quart de Poulet</span>
-                                </div>
-                                <span class="item-price-flex">2000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'quart_poulet')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="2000">
-                                    <button onclick="updateQuantity(this, 1, 'quart_poulet')">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="l-white">Côme</span> <span class="l-red">Tchigan</span></a>
+        <p>Cuisine béninoise authentique, préparée chaque jour à Fidjrossè, Cotonou.</p>
+        <div class="socials">
+          <a href="https://wa.me/2290196317685" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="tel:+2290197956882" aria-label="Appeler"><i class="fas fa-phone"></i></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=6.3515961818399065%2C2.3591684169662583" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-location-dot"></i></a>
+        </div>
+      </div>
 
-                    <div class="menu-category-card">
-                        <div class="category-header" data-target="content3-v2">
-                            3. Trésors de nos eaux (Poissons & Fruits de Mer)
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="category-content" id="content3-v2">
-                            <div class="menu-item-flex" data-item="silvi">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Silvi (Variable)</span>
-                                    <span class="item-description-v2">Prix : 1500 à 3000 FCFA</span>
-                                </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
-                                <div class="item-quantity-flex variable">
-                                    <button onclick="updateQuantity(this, -1, 'silvi')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                    <button onclick="updateQuantity(this, 1, 'silvi')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="sol">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Sol (Variable)</span>
-                                    <span class="item-description-v2">Prix : 2000 à 6000 FCFA</span>
-                                </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
-                                <div class="item-quantity-flex variable">
-                                    <button onclick="updateQuantity(this, -1, 'sol')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                    <button onclick="updateQuantity(this, 1, 'sol')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="bar">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Bar (Variable)</span>
-                                    <span class="item-description-v2">Prix : 2500 à 6000 FCFA</span>
-                                </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
-                                <div class="item-quantity-flex variable">
-                                    <button onclick="updateQuantity(this, -1, 'bar')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                    <button onclick="updateQuantity(this, 1, 'bar')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="carpe">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Carpe (Variable)</span>
-                                    <span class="item-description-v2">Prix : 2500 à 4000 FCFA</span>
-                                </div>
-                                <span class="item-price-flex variable">Prix Unitaire</span> <input type="number" class="price-input" placeholder="Prix Unitaire" onchange="updateTotal()">
-                                <div class="item-quantity-flex variable">
-                                    <button onclick="updateQuantity(this, -1, 'carpe')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="0">
-                                    <button onclick="updateQuantity(this, 1, 'carpe')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="yovovi">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Yovovi</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'yovovi')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'yovovi')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="akpavi">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Akpavi</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'akpavi')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'akpavi')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="tcheke">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Tchèkè</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'tcheke')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'tcheke')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="crevette">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Crevette</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'crevette')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'crevette')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="adgodoue">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Adgodoué</span>
-                                </div>
-                                <span class="item-price-flex">1000 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'adgodoue')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="1000">
-                                    <button onclick="updateQuantity(this, 1, 'adgodoue')">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+      <nav class="foot-col foot-nav" aria-label="Pages du site">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html" data-page="accueil">Accueil</a></li>
+          <li><a href="menu.html" data-page="menu">Menu</a></li>
+          <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+          <li><a href="contact.html" data-page="contact">Contact</a></li>
+          <li><a href="suivi.html" data-page="suivi">Suivre ma commande</a></li>
+        </ul>
+      </nav>
 
-                    <div class="menu-category-card">
-                        <div class="category-header" data-target="content4-v2">
-                            4. Accompagnements divers
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="category-content" id="content4-v2">
-                            <div class="menu-item-flex" data-item="pate_rouge">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Portion de Pâte Rouge</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'pate_rouge')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'pate_rouge')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="comes">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Comes</span>
-                                </div>
-                                <span class="item-price-flex">100 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'comes')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="100">
-                                    <button onclick="updateQuantity(this, 1, 'comes')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="akassa">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Akassa</span>
-                                </div>
-                                <span class="item-price-flex">100 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'akassa')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="100">
-                                    <button onclick="updateQuantity(this, 1, 'akassa')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="piron">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Piron</span>
-                                </div>
-                                <span class="item-price-flex">100 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'piron')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="100">
-                                    <button onclick="updateQuantity(this, 1, 'piron')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="gari">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Gari</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'gari')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'gari')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="sardine">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Sardine</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'sardine')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'sardine')">+</button>
-                                </div>
-                            </div>
-                            
-                            <div class="menu-item-flex" data-item="oeuf">
-                                <div class="item-info-flex">
-                                    <span class="item-name-flex">Œuf</span>
-                                </div>
-                                <span class="item-price-flex">500 FCFA</span>
-                                <div class="item-quantity-flex">
-                                    <button onclick="updateQuantity(this, -1, 'oeuf')">-</button>
-                                    <input type="number" class="qty-input" value="0" min="0" data-price="500">
-                                    <button onclick="updateQuantity(this, 1, 'oeuf')">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul class="foot-info">
+          <li><i class="fas fa-location-dot"></i><span>Fidjrossè fin pavé, Cotonou</span></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290197956882">+229 01 97 95 68 82</a></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290196317685">+229 01 96 31 76 85</a></li>
+          <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/2290196317685" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+        </ul>
+      </div>
 
-                </div>
+      <div class="foot-col">
+        <h4>Horaires</h4>
+        <ul class="foot-hours">
+          <li><span>Mar – Ven</span><span>11h – 00h</span></li>
+          <li><span>Samedi</span><span>10h – 02h</span></li>
+          <li><span>Dimanche</span><span>10h – 00h</span></li>
+          <li class="closed"><span>Lundi</span><span>Fermé</span></li>
+        </ul>
+      </div>
+    </div>
 
-                <div class="summary-container">
-                    <div class="order-summary">
-                        <h3><i class="fas fa-shopping-basket"></i> Mon Récapitulatif</h3>
-                        
-                        <div class="order-total">
-                            <span>Total estimé :</span>
-                            <span id="totalPrice">0 FCFA</span>
-                        </div>
-                        
-                        <p>
-                            * Le prix final des poissons (Silvi, Sol, Bar, Carpe) sera confirmé sur WhatsApp.
-                        </p>
+    <div class="foot-bottom">
+      <p>© <span id="year"></span> Côme Tchigan. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
 
-                        <button class="whatsapp-button" onclick="prepareWhatsAppOrder()">
-                            <i class="fab fa-whatsapp"></i> Envoyer la commande par WhatsApp
-                        </button>
-                        
-                    </div>
-                </div>
+<a href="https://wa.me/2290196317685" target="_blank" rel="noopener" class="wa-float" aria-label="Nous écrire sur WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="to-top" id="toTop" aria-label="Revenir en haut"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle"></i><span></span></div>
 
-            </div>
-        </section>
-
-        <section id="contact">
-            <h2><i class="fas fa-phone-alt"></i> Contact & Informations</h2>
-            <div class="contact-section">
-                
-                <div class="contact-card-modern">
-                    <p class="contact-info-group">
-                        <i class="fas fa-map-marker-alt"></i> Où nous trouver ?
-                    </p>
-                    <div style="padding-left: 5px;">
-                        <p><strong>Nom :</strong> Côme Tchigan</p>
-                        <p style="margin-bottom: 25px;">
-                            <strong>Adresse :</strong> Fidjrossè fin pavé, vous prenez par le trafic local en allant vers Togbin, 4ème von à droite, ensuite 2ème von à droite puis 2ème maison à droite
-                        </p>
-                        <p><strong>Téléphone 1 :</strong> (+229)97956882</p>
-                        <p><strong>Téléphone 2 :</strong> (+229)96317685</p>
-
-                      <h4>Nous Contacter Directement :</h4>
-<div class="call-prefix-alert">
-    <i class="fas fa-exclamation-triangle"></i>
-    Alerte : Pour les appels directs, pensez à ajouter le préfixe local '01' si votre téléphone ne le fait pas automatiquement.
-</div>
-
-<div class="d-grid gap-2">
-    <a href="tel:+22997956882" class="btn btn-contact call-button mb-2">
-        <i class="fas fa-phone-alt"></i> Appeler (+229)97956882
-    </a>
-    <a href="tel:+22996317685" class="btn btn-contact call-button mb-2">
-        <i class="fas fa-phone-alt"></i> Appeler (+229)96317685
-    </a>
-    <a href="https://wa.me/22996317685" target="_blank" class="btn btn-whatsapp mb-2 whatsapp-button">
-        <i class="fab fa-whatsapp"></i> WhatsApp (+229)96317685
-    </a>
-</div>
-                        <h4>Horaires :</h4>
-                        <ul>
-                            <li><strong>Lundi :</strong> Fermé</li>
-                            <li><strong>Mardi – Vendredi :</strong> 11:00 – 00:00</li> 
-                            <li><strong>Samedi :</strong> 10:00 – 02:00</li>
-                            <li><strong>Dimanche :</strong> 10:00 – 00:00</li>
-                        </ul>
-                    </div>
-                    
-                    <a href="https://maps.app.goo.gl/TLhnMYSu7eZVY6UX9" target="_blank" class="btn-maps">
-                        <i class="fas fa-map-marked-alt"></i> Voir sur Maps
-                    </a>
-                </div>
-            </div>
-        </section>
-        
-        </main>
-
-    <footer>
-        <p>© 2025 Côme Tchigan. Conception Apple Cozy. Tous droits réservés.</p>
-    </footer>
-
-    <a href="https://wa.me/22996317685" target="_blank" class="whatsapp-float">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-    
-    <script>
-        // --- 1. Gestion du Dark Mode ---
-        const htmlElement = document.documentElement;
-        const toggleButton = document.getElementById('darkModeToggle');
-        
-        function setDarkMode(isDark) {
-            htmlElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
-            localStorage.setItem('darkMode', isDark);
-        }
-        
-        const storedMode = localStorage.getItem('darkMode');
-        let isDarkModeInitial;
-
-        if (storedMode !== null) {
-            isDarkModeInitial = storedMode === 'true';
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            isDarkModeInitial = true;
-        } else {
-            isDarkModeInitial = false;
-        }
-        
-        setDarkMode(isDarkModeInitial);
-
-        function toggleDarkMode() {
-            const isDark = htmlElement.getAttribute('data-bs-theme') === 'light';
-            setDarkMode(isDark);
-        }
-
-        toggleButton.addEventListener('click', toggleDarkMode);
-        
-        // --- 2. Gestion de l'Expansion des Cartes Menu ---
-        const categoryHeaders = document.querySelectorAll('.category-header');
-        categoryHeaders.forEach(header => {
-            header.addEventListener('click', () => {
-                const content = header.nextElementSibling;
-                const icon = header.querySelector('.fa-chevron-down');
-
-                content.classList.toggle('active');
-                header.classList.toggle('closed');
-                
-                if (content.classList.contains('active')) {
-                    content.style.maxHeight = content.scrollHeight + 'px';
-                    icon.style.transform = 'rotate(180deg)';
-                } else {
-                    content.style.maxHeight = '0';
-                    icon.style.transform = 'rotate(0deg)';
-                }
-            });
-        });
-        
-        window.addEventListener('resize', () => {
-            document.querySelectorAll('.category-content.active').forEach(content => {
-                content.style.maxHeight = content.scrollHeight + 'px';
-            });
-        });
-
-        // --- 3. Logique de Commande et de Total ---
-        // Liste des prix confirmés
-        const menuItems = {
-            // Délices du Mouton (Fixed Price)
-            mouton: { name: "Viande de Mouton", price: 2000, type: 'fixed' },
-            
-            // Volailles à la Broche (Fixed Price)
-            aileron: { name: "Aileron", price: 2000, type: 'fixed' },
-            croupion: { name: "Croupion", price: 2000, type: 'fixed' },
-            poulet_entier: { name: "Poulet Entier", price: 6000, type: 'fixed' },
-            demi_poulet: { name: "Demi Poulet", price: 3500, type: 'fixed' },
-            quart_poulet: { name: "Quart de Poulet", price: 2000, type: 'fixed' },
-
-            // Trésors de nos eaux (Flexible Price)
-            silvi: { name: "Silvi", price: 0, type: 'flexible', range: "1500 FCFA / 2000 FCFA / 2500 FCFA / 3000 FCFA" },
-            sol: { name: "Sol", price: 0, type: 'flexible', range: "2000 FCFA / 2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA / 5000 FCFA / 6000 FCFA" },
-            bar: { name: "Bar", price: 0, type: 'flexible', range: "2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA / 5000 FCFA / 6000 FCFA" },
-            carpe: { name: "Carpe", price: 0, type: 'flexible', range: "2500 FCFA / 3000 FCFA / 3500 FCFA / 4000 FCFA" },
-            
-            // Trésors de nos eaux (Fixed Price)
-            yovovi: { name: "Yovovi", price: 500, type: 'fixed' },
-            akpavi: { name: "Akpavi", price: 500, type: 'fixed' },
-            tcheke: { name: "Tchèkè", price: 500, type: 'fixed' },
-            crevette: { name: "Crevette", price: 500, type: 'fixed' },
-            adgodoue: { name: "Adgodoué", price: 1000, type: 'fixed' },
-            
-            // Accompagnements divers (Fixed Price)
-            pate_rouge: { name: "Portion de Pâte Rouge", price: 500, type: 'fixed' },
-            comes: { name: "Comes", price: 100, type: 'fixed' },
-            akassa: { name: "Akassa", price: 100, type: 'fixed' },
-            piron: { name: "Piron", price: 100, type: 'fixed' },
-            gari: { name: "Gari", price: 500, type: 'fixed' },
-            sardine: { name: "Sardine", price: 500, type: 'fixed' },
-            oeuf: { name: "Œuf", price: 500, type: 'fixed' },
-        };
-
-        let currentOrder = {}; 
-
-        // Met à jour la description des prix variables au chargement (seulement si le JS est chargé)
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.menu-item-flex[data-item]').forEach(itemElement => {
-                const itemKey = itemElement.dataset.item;
-                if (menuItems[itemKey] && menuItems[itemKey].type === 'flexible') {
-                    const descSpan = itemElement.querySelector('.item-description-v2');
-                    if (descSpan) {
-                        descSpan.textContent = `Prix : ${menuItems[itemKey].range}`;
-                    }
-                }
-            });
-            // Pour l'input de prix variable, il est important qu'il soit de type 'number'
-            document.querySelectorAll('.price-input').forEach(input => {
-                input.type = 'number';
-            });
-        });
-
-
-        function updateQuantity(button, change, itemKey) {
-            const container = button.closest('.menu-item-flex');
-            const qtyInput = container.querySelector('.qty-input');
-            
-            let currentValue = parseInt(qtyInput.value);
-            let newValue = currentValue + change;
-
-            if (newValue < 0 || isNaN(newValue)) { 
-                newValue = 0;
-            }
-
-            qtyInput.value = newValue;
-            updateTotal();
-        }
-
-        function updateTotal() {
-            let total = 0;
-            currentOrder = {}; 
-
-            document.querySelectorAll('.menu-item-flex').forEach(itemElement => {
-                const itemKey = itemElement.dataset.item;
-                const qtyInput = itemElement.querySelector('.qty-input');
-                const priceInput = itemElement.querySelector('.price-input');
-                const quantity = parseInt(qtyInput.value) || 0;
-                
-                if (quantity > 0) {
-                    let unitPrice = menuItems[itemKey].price;
-                    
-                    if (menuItems[itemKey].type === 'flexible' && priceInput) {
-                        // Pour les poissons variables, le prix vient du champ de saisie
-                        unitPrice = parseInt(priceInput.value) || 0;
-                    } 
-                    
-                    const calculatedPrice = quantity * unitPrice;
-
-                    currentOrder[itemKey] = {
-                        name: menuItems[itemKey].name,
-                        quantity: quantity,
-                        unitPrice: unitPrice,
-                        type: menuItems[itemKey].type
-                    };
-
-                    // Ajoute au total uniquement si le prix est défini (pour les articles flexibles sans prix saisi, total reste 0)
-                    if (unitPrice > 0 || menuItems[itemKey].type === 'fixed') { 
-                        total += calculatedPrice;
-                    } 
-                }
-            });
-
-            document.getElementById('totalPrice').innerText = total.toLocaleString('fr-FR') + ' FCFA';
-        }
-
-        document.querySelectorAll('.qty-input, .price-input').forEach(input => {
-            input.addEventListener('change', (e) => {
-                if (parseInt(e.target.value) < 0 || isNaN(parseInt(e.target.value))) {
-                    e.target.value = 0;
-                }
-                updateTotal();
-            });
-             input.addEventListener('input', (e) => { 
-                if (parseInt(e.target.value) < 0 && e.target.value !== "") {
-                    e.target.value = 0;
-                }
-                updateTotal(); 
-            });
-        });
-        
-        // --- 4. Fonction d'envoi de la commande WhatsApp ---
-        function prepareWhatsAppOrder() {
-            updateTotal(); 
-            
-            // Le numéro de téléphone au format WhatsApp (indicatif pays + 8 chiffres)
-            const phone = "22996317685"; 
-            let finalMessage = `Bonjour Côme Tchigan, je souhaiterais passer une commande : \n\n`;
-            let needsConfirmation = false;
-            let orderDetails = [];
-            let total = 0; 
-            
-            for (const key in currentOrder) {
-                const item = currentOrder[key];
-                const itemTotal = item.quantity * item.unitPrice;
-                
-                if (item.type === 'flexible' && item.unitPrice > 0) {
-                    // Poissons variables avec prix saisi
-                    total += itemTotal;
-                    orderDetails.push(`- ${item.quantity}x ${item.name} à ${item.unitPrice.toLocaleString('fr-FR')} FCFA l'unité (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
-                } else if (item.type === 'flexible' && item.unitPrice === 0) {
-                    // Poissons variables sans prix saisi
-                    needsConfirmation = true;
-                    orderDetails.push(`- ${item.quantity}x ${item.name} (Prix à confirmer)`);
-                } else if (item.type === 'fixed') {
-                    // Articles à prix fixes (Volailles, Accompagnements, Poissons Fixes)
-                    total += itemTotal;
-                    orderDetails.push(`- ${item.quantity}x ${item.name} (${itemTotal.toLocaleString('fr-FR')} FCFA)`);
-                }
-            }
-            
-            if (orderDetails.length === 0) {
-                alert("Veuillez sélectionner au moins un article pour passer commande.");
-                return;
-            }
-
-            finalMessage += orderDetails.join('\n');
-            finalMessage += `\n\nTotal Estimé : ${total.toLocaleString('fr-FR')} FCFA`;
-            
-            if (needsConfirmation) {
-                finalMessage += `\n\n* Merci de confirmer la disponibilité et le prix total de(s) article(s) sans prix saisi.`;
-            }
-
-            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(finalMessage)}`;
-            window.open(whatsappUrl, '_blank');
-        }
-
-    </script>
-
+<script src="menu-data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

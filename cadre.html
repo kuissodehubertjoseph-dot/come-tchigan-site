@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Cadre | Côme Tchigan</title>
+<meta name="description" content="Découvrez en photos le cadre chaleureux du restaurant Côme Tchigan à Fidjrossè, Cotonou.">
+<meta name="keywords" content="Côme Tchigan, cuisine béninoise, restaurant Cotonou, Fidjrossè, cuisine africaine, commande en ligne, poisson braisé, akassa, yovovi, plats béninois">
+<meta name="author" content="Côme Tchigan">
+<meta name="theme-color" content="#0B3D25">
+<meta property="og:title" content="Côme Tchigan | Cuisine Béninoise Authentique">
+<meta property="og:description" content="Plats béninois authentiques à Fidjrossè. Commandez en ligne via WhatsApp.">
+<meta property="og:image" content="plat_hero.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D21F2B'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23FFFFFF'>C</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css?v=13">
+
+<script>
+  // Applique le thème avant l'affichage pour éviter le "flash" blanc
+  (function () {
+    var s = localStorage.getItem('theme');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+</head>
+<body data-page="cadre">
+
+<div class="progress" id="progress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <nav class="nav container" aria-label="Navigation principale">
+    <a href="index.html" class="logo"><span class="l-green">Côme</span> <span class="l-red">Tchigan</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="accueil">Accueil</a></li>
+      <li><a href="menu.html" data-page="menu">Menu</a></li>
+      <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+      <li><a href="contact.html" data-page="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer de thème (clair / sombre)">
+        <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+      </button>
+      <a href="menu.html" class="icon-btn cart-btn" aria-label="Voir ma commande">
+        <i class="fas fa-shopping-basket"></i><span class="badge" id="cartBadge">0</span>
+      </a>
+      <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= TITRE DE LA PAGE ================= -->
+<section class="page-hero page-hero--photo" style="--bg-img: url('cadre_restaurant_3.jpg')">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Accueil</a><i class="fas fa-chevron-right"></i>Le Cadre</div>
+    <h1>Le cadre de notre <em>restaurant</em></h1>
+    <p>Un lieu chaleureux pour partager un repas entre amis ou en famille.</p>
+  </div>
+</section>
+
+<!-- ================= CADRE ================= -->
+<section id="cadre">
+  <div class="container">
+    <div class="gallery" id="gallery">
+      <button class="g-item reveal zoom" style="--d:0s"><figure><img src="cadre_restaurant_1.jpg" alt="Façade et entrée du restaurant" loading="lazy"><figcaption>Façade &amp; entrée <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:.1s"><figure><img src="cadre_restaurant_2.jpg" alt="Espace de repas" loading="lazy"><figcaption>Espace de repas <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:.2s"><figure><img src="cadre_restaurant_3.jpg" alt="Le bar et la cuisine" loading="lazy"><figcaption>Le bar &amp; la cuisine <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:.3s"><figure><img src="cadre_restaurant_4.jpg" alt="Ambiance et décoration" loading="lazy"><figcaption>Ambiance &amp; décoration <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom g-tall" style="--d:0.1s"><figure><img src="cadre_enseigne.jpg" alt="Notre enseigne" loading="lazy"><figcaption>Notre enseigne <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:0.2s"><figure><img src="plat_poisson_omelette.jpg" alt="Poisson braisé et omelette" loading="lazy"><figcaption>Poisson braisé &amp; omelette <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:0.3s"><figure><img src="cadre_table_akassa.jpg" alt="À table : akassa et sauce" loading="lazy"><figcaption>À table : akassa &amp; sauce <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom g-tall" style="--d:0.0s"><figure><img src="plat_gari_complet_2.jpg" alt="Gari complet" loading="lazy"><figcaption>Gari complet <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom g-tall" style="--d:0.1s"><figure><img src="plat_piron_poisson.jpg" alt="Piron et poisson en sauce" loading="lazy"><figcaption>Piron &amp; poisson en sauce <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:0.2s"><figure><img src="plat_poisson_sauce.jpg" alt="Poisson en sauce rouge" loading="lazy"><figcaption>Poisson en sauce rouge <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom g-wide" style="--d:0.3s"><figure><img src="plat_poissons_frits.jpg" alt="Poissons frits au comptoir" loading="lazy"><figcaption>Poissons frits au comptoir <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:0.0s"><figure><img src="plat_piron_yovo.jpg" alt="Piron, poisson et piment" loading="lazy"><figcaption>Piron, poisson &amp; piment <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:0.1s"><figure><img src="plat_croupion_sardines.jpg" alt="Croupion, sardines et omelette" loading="lazy"><figcaption>Croupion, sardines &amp; omelette <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:0.2s"><figure><img src="plat_poisson_sauce_2.jpg" alt="Poisson et sa sauce" loading="lazy"><figcaption>Poisson &amp; sa sauce <i class="fas fa-expand"></i></figcaption></figure></button>
+      <button class="g-item reveal zoom" style="--d:0.3s"><figure><img src="plat_omelette_croupion.jpg" alt="Omelette et croupion" loading="lazy"><figcaption>Omelette &amp; croupion <i class="fas fa-expand"></i></figcaption></figure></button>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="lb-close" aria-label="Fermer"><i class="fas fa-times"></i></button>
+  <button class="lb-nav lb-prev" aria-label="Photo précédente"><i class="fas fa-chevron-left"></i></button>
+  <figure><img src="" alt=""><p></p></figure>
+  <button class="lb-nav lb-next" aria-label="Photo suivante"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="l-white">Côme</span> <span class="l-red">Tchigan</span></a>
+        <p>Cuisine béninoise authentique, préparée chaque jour à Fidjrossè, Cotonou.</p>
+        <div class="socials">
+          <a href="https://wa.me/2290196317685" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="tel:+2290197956882" aria-label="Appeler"><i class="fas fa-phone"></i></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=6.3515961818399065%2C2.3591684169662583" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-location-dot"></i></a>
+        </div>
+      </div>
+
+      <nav class="foot-col foot-nav" aria-label="Pages du site">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html" data-page="accueil">Accueil</a></li>
+          <li><a href="menu.html" data-page="menu">Menu</a></li>
+          <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+          <li><a href="contact.html" data-page="contact">Contact</a></li>
+          <li><a href="suivi.html" data-page="suivi">Suivre ma commande</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul class="foot-info">
+          <li><i class="fas fa-location-dot"></i><span>Fidjrossè fin pavé, Cotonou</span></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290197956882">+229 01 97 95 68 82</a></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290196317685">+229 01 96 31 76 85</a></li>
+          <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/2290196317685" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Horaires</h4>
+        <ul class="foot-hours">
+          <li><span>Mar – Ven</span><span>11h – 00h</span></li>
+          <li><span>Samedi</span><span>10h – 02h</span></li>
+          <li><span>Dimanche</span><span>10h – 00h</span></li>
+          <li class="closed"><span>Lundi</span><span>Fermé</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© <span id="year"></span> Côme Tchigan. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2290196317685" target="_blank" rel="noopener" class="wa-float" aria-label="Nous écrire sur WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="to-top" id="toTop" aria-label="Revenir en haut"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle"></i><span></span></div>
+
+<script src="menu-data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

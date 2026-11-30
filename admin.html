@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tableau de bord | Côme Tchigan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B3D25">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D21F2B'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23FFFFFF'>C</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="admin.css?v=2">
+
+<script>
+  (function () {
+    var s = localStorage.getItem('theme');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+</head>
+<body class="admin-body">
+
+<!-- ================= CONNEXION ================= -->
+<div class="adm-login" id="loginView" hidden>
+  <div class="login-visual" aria-hidden="true">
+    <img src="plat_hero.jpg" alt="">
+    <div class="lv-content">
+      <span class="lv-tag"><span class="dot open"></span> Cuisine en direct</span>
+      <h2>Chaque commande,<br><em>au bon moment.</em></h2>
+      <ul>
+        <li><i class="fas fa-bell"></i> Alerte sonore à chaque nouvelle commande</li>
+        <li><i class="fas fa-circle-check"></i> Le client est prévenu à chaque étape</li>
+        <li><i class="fas fa-utensils"></i> Votre carte et vos prix, modifiés en un clic</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="login-side">
+    <form class="login-card" id="loginForm" novalidate>
+      <div class="login-brand"><span class="brand-mark">C</span><span class="logo"><span class="l-green">Côme</span> <span class="l-red">Tchigan</span></span></div>
+      <h1>Espace <em>restaurant</em></h1>
+      <p class="login-sub">Gérant ou employé : connectez-vous pour gérer les commandes.</p>
+      <p class="demo-hint" id="demoHint" hidden><i class="fas fa-flask"></i> Mode démo : gérant, laissez l’e-mail vide et tapez <b>admin</b>. Employé, utilisez le numéro de téléphone et le mot de passe créés par le gérant.</p>
+      <label class="field" id="emailField"><span>Téléphone (employé) ou e-mail (gérant)</span><input type="text" id="lgEmail" autocomplete="username" placeholder="Ex : 01 97 00 00 00"></label>
+      <label class="field"><span>Mot de passe</span><input type="password" id="lgPass" autocomplete="current-password" placeholder="••••••••"></label>
+      <p class="login-err" id="loginErr" role="alert" hidden></p>
+      <button class="btn btn-block" type="submit" id="loginBtn"><i class="fas fa-right-to-bracket"></i> Se connecter</button>
+      <a href="index.html" class="login-back"><i class="fas fa-arrow-left"></i> Retour au site</a>
+    </form>
+  </div>
+</div>
+
+<!-- ================= TABLEAU DE BORD ================= -->
+<div class="adm" id="appView" hidden>
+  <aside class="adm-side">
+    <a href="index.html" class="side-brand" target="_blank" rel="noopener" title="Voir le site">
+      <span class="brand-mark">C</span>
+      <span><span class="logo"><span class="l-white">Côme</span> <span class="l-red">Tchigan</span></span><small id="roleLabel">Espace gérant</small></span>
+    </a>
+    <nav class="adm-nav" aria-label="Sections">
+      <button class="adm-tab active" data-view="orders"><i class="fas fa-receipt"></i><span>Commandes</span><b class="tab-badge" id="newBadge" hidden>0</b></button>
+      <button class="adm-tab" data-view="menu" data-admin-only><i class="fas fa-utensils"></i><span>Carte</span><b class="tab-dot" id="menuDirtyDot" hidden></b></button>
+      <button class="adm-tab" data-view="team" data-admin-only><i class="fas fa-users"></i><span>Équipe</span></button>
+      <button class="adm-tab" data-view="settings"><i class="fas fa-sliders"></i><span>Réglages</span></button>
+    </nav>
+    <div class="adm-side-foot">
+      <label class="accept-toggle" title="Ouvrir ou fermer les commandes en ligne" data-admin-only>
+        <input type="checkbox" id="acceptQuick" checked>
+        <span class="sw"></span>
+        <span class="accept-txt"><b id="acceptLabel">Commandes ouvertes</b><small>sur le site</small></span>
+      </label>
+      <a href="index.html" target="_blank" rel="noopener" class="side-link"><i class="fas fa-arrow-up-right-from-square"></i> Voir le site</a>
+      <button class="side-link" id="logoutBtn"><i class="fas fa-right-from-bracket"></i> Se déconnecter</button>
+    </div>
+  </aside>
+
+  <main class="adm-main">
+    <header class="adm-hero">
+      <div class="hero-text">
+        <p class="hero-date" id="today">&nbsp;</p>
+        <h1 id="viewTitle">Commandes</h1>
+        <p class="adm-hello" id="hello"></p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-clock" id="clock" aria-label="Heure">--:--</div>
+        <div class="adm-top-actions">
+          <span class="live-chip" id="liveChip"><span class="dot open"></span> En direct</span>
+          <button class="icon-btn" id="notifBtn" title="Activer les alertes du navigateur"><i class="fas fa-bell-slash"></i></button>
+          <button class="icon-btn" id="soundBtn" title="Son des nouvelles commandes"><i class="fas fa-volume-high"></i></button>
+          <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer de thème"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="adm-body">
+      <div class="demo-banner" id="demoBanner" hidden>
+        <i class="fas fa-flask"></i>
+        <div><b>Mode démo.</b> Les commandes ne sont visibles que sur cet appareil et ce navigateur. Pour les recevoir sur votre téléphone depuis n’importe où, branchez Firebase (voir <code>GUIDE-ADMIN.md</code>).</div>
+      </div>
+      <div class="error-banner" id="errBanner" hidden></div>
+
+      <!-- ---------- COMMANDES ---------- -->
+      <section class="view" id="view-orders">
+        <div class="stats">
+          <div class="stat s-today"><span class="stat-ic"><i class="fas fa-receipt"></i></span><div><small>Commandes du jour</small><strong id="stToday">0</strong></div><i class="fas fa-receipt stat-bg" aria-hidden="true"></i></div>
+          <div class="stat s-money" data-admin-only><span class="stat-ic"><i class="fas fa-coins"></i></span><div><small>Chiffre du jour</small><strong id="stRevenue">0 F</strong></div><i class="fas fa-coins stat-bg" aria-hidden="true"></i></div>
+          <div class="stat s-todo"><span class="stat-ic"><i class="fas fa-fire-burner"></i></span><div><small>À traiter</small><strong id="stTodo">0</strong></div><i class="fas fa-fire-burner stat-bg" aria-hidden="true"></i></div>
+          <div class="stat s-ready"><span class="stat-ic"><i class="fas fa-bell-concierge"></i></span><div><small>Prêtes / en route</small><strong id="stReady">0</strong></div><i class="fas fa-bell-concierge stat-bg" aria-hidden="true"></i></div>
+        </div>
+
+        <div class="o-toolbar">
+          <div class="o-filters" role="tablist">
+            <button class="o-filter active" data-filter="live"><i class="fas fa-table-columns"></i> En direct <b data-count="live">0</b></button>
+            <button class="o-filter" data-filter="done"><i class="fas fa-check-double"></i> Terminées <b data-count="done">0</b></button>
+            <button class="o-filter" data-filter="cancel"><i class="fas fa-ban"></i> Annulées <b data-count="cancel">0</b></button>
+            <button class="o-filter" data-filter="all"><i class="fas fa-list"></i> Toutes <b data-count="all">0</b></button>
+          </div>
+          <label class="o-search"><i class="fas fa-magnifying-glass"></i><input type="search" id="orderSearch" placeholder="Nom, téléphone, n°…"></label>
+        </div>
+
+        <div class="o-list" id="orderList"></div>
+        <div class="o-empty" id="orderEmpty" hidden>
+          <span class="o-empty-ic"><i class="fas fa-mug-hot"></i></span>
+          <h3>Aucune commande ici</h3>
+          <p>Les nouvelles commandes apparaissent automatiquement, avec un son et une alerte.</p>
+        </div>
+      </section>
+
+      <!-- ---------- CARTE ---------- -->
+      <section class="view" id="view-menu" hidden>
+        <p class="view-intro"><i class="fas fa-circle-info"></i><span>Modifiez les plats, les prix et la disponibilité. Pour un plat à plusieurs tailles, séparez les prix par des virgules (ex. <b>1500, 2000, 2500</b>). Décochez un plat pour l’afficher « Épuisé ».</span></p>
+        <div id="menuEditor" class="me"></div>
+        <div class="me-bottom">
+          <button class="btn btn-soft" id="addCat"><i class="fas fa-folder-plus"></i> Ajouter une catégorie</button>
+          <button class="link-btn" id="resetMenu"><i class="fas fa-rotate-left"></i> Revenir à la carte d’origine</button>
+        </div>
+        <div class="save-bar" id="saveBar" hidden>
+          <span><i class="fas fa-pen"></i> Modifications non enregistrées</span>
+          <div>
+            <button class="btn btn-outline" id="cancelMenu">Annuler</button>
+            <button class="btn" id="saveMenu"><i class="fas fa-check"></i> Enregistrer la carte</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- ÉQUIPE (gérant uniquement) ---------- -->
+      <section class="view" id="view-team" hidden>
+        <p class="view-intro"><i class="fas fa-circle-info"></i><span>Créez un compte pour chaque employé. Un employé voit <b>uniquement les commandes</b> : il peut les valider, faire avancer les étapes et écrire au client. Il n’a pas accès à la carte, aux prix, aux réglages ni à l’équipe.</span></p>
+        <div class="set-grid">
+          <form class="set-card" id="staffForm" novalidate>
+            <h3><span class="set-ic"><i class="fas fa-user-plus"></i></span> Nouveau compte employé</h3>
+            <label class="field"><span>Nom et prénoms</span><input type="text" id="stName" maxlength="60" placeholder="Ex : Aïcha Dossou" autocomplete="off"></label>
+            <label class="field"><span>Numéro de téléphone (sert à se connecter)</span><input type="tel" id="stPhone" maxlength="20" inputmode="tel" placeholder="Ex : 01 97 00 00 00" autocomplete="off"></label>
+            <label class="field"><span>Mot de passe (6 caractères minimum)</span>
+              <span class="pass-wrap"><input type="text" id="stPass" maxlength="64" autocomplete="new-password" spellcheck="false"><button type="button" class="link-btn" id="stGen" title="Générer un mot de passe"><i class="fas fa-wand-magic-sparkles"></i> Générer</button></span></label>
+            <p class="login-err" id="staffErr" role="alert" hidden></p>
+            <button class="btn" type="submit" id="staffBtn"><i class="fas fa-user-plus"></i> Créer le compte</button>
+            <p class="set-tip"><i class="fas fa-lightbulb"></i> Notez le mot de passe et donnez-le à l’employé : il ne sera plus affiché ensuite.</p>
+          </form>
+
+          <div class="set-card">
+            <h3><span class="set-ic"><i class="fas fa-users"></i></span> Comptes employés <b class="team-count" id="staffCount">0</b></h3>
+            <ul class="team-list" id="staffList"></ul>
+            <p class="team-empty" id="staffEmpty">Aucun employé pour l’instant.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- RÉGLAGES ---------- -->
+      <section class="view" id="view-settings" hidden>
+        <div class="set-grid">
+          <div class="set-card" data-admin-only>
+            <h3><span class="set-ic"><i class="fas fa-store"></i></span> Commandes en ligne</h3>
+            <label class="set-row">
+              <span><b>Accepter les commandes</b><small>Si c’est désactivé, le bouton « Envoyer ma commande » est bloqué sur le site.</small></span>
+              <span class="switch"><input type="checkbox" id="acceptOrders" checked><span></span></span>
+            </label>
+            <label class="field"><span>Message affiché quand les commandes sont fermées</span>
+              <textarea id="closedMessage" rows="3" maxlength="240" placeholder="Ex : Nous sommes complets ce soir, merci de votre compréhension !"></textarea></label>
+            <button class="btn" id="saveSettings"><i class="fas fa-check"></i> Enregistrer</button>
+          </div>
+
+          <div class="set-card">
+            <h3><span class="set-ic"><i class="fas fa-bell"></i></span> Alertes</h3>
+            <div class="set-row">
+              <span><b>Notifications du navigateur</b><small id="notifState">—</small></span>
+              <button class="btn btn-soft" id="notifBtn2">Activer</button>
+            </div>
+            <label class="set-row">
+              <span><b>Son des nouvelles commandes</b><small>Une sonnerie se répète tant qu’une commande n’est pas validée.</small></span>
+              <span class="switch"><input type="checkbox" id="soundToggle" checked><span></span></span>
+            </label>
+            <button class="btn btn-outline" id="testAlert"><i class="fas fa-play"></i> Tester l’alerte</button>
+            <p class="set-tip"><i class="fas fa-lightbulb"></i> Gardez cette page ouverte sur la tablette ou le téléphone de la caisse : les commandes arrivent en direct.</p>
+          </div>
+
+          <div class="set-card">
+            <h3><span class="set-ic"><i class="fas fa-user-shield"></i></span> Compte</h3>
+            <div class="set-row"><span><b>Connecté en tant que</b><small id="accountEmail">—</small></span></div>
+            <div class="set-row"><span><b>Rôle</b><small id="accountRole">—</small></span></div>
+            <div class="set-row"><span><b>Base de données</b><small id="accountMode">—</small></span></div>
+            <button class="btn btn-outline danger-outline" id="clearDemo" hidden><i class="fas fa-trash-can"></i> Effacer les commandes de démo</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle"></i><span></span></div>
+
+<script src="menu-data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store.js?v=4"></script>
+<script src="admin.js?v=5"></script>
+</body>
+</html>

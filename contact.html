@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact & Horaires | Côme Tchigan</title>
+<meta name="description" content="Adresse, téléphones, WhatsApp et horaires d’ouverture du restaurant Côme Tchigan à Fidjrossè, Cotonou.">
+<meta name="keywords" content="Côme Tchigan, cuisine béninoise, restaurant Cotonou, Fidjrossè, cuisine africaine, commande en ligne, poisson braisé, akassa, yovovi, plats béninois">
+<meta name="author" content="Côme Tchigan">
+<meta name="theme-color" content="#0B3D25">
+<meta property="og:title" content="Côme Tchigan | Cuisine Béninoise Authentique">
+<meta property="og:description" content="Plats béninois authentiques à Fidjrossè. Commandez en ligne via WhatsApp.">
+<meta property="og:image" content="plat_hero.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D21F2B'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23FFFFFF'>C</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css?v=13">
+
+<script>
+  // Applique le thème avant l'affichage pour éviter le "flash" blanc
+  (function () {
+    var s = localStorage.getItem('theme');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+</head>
+<body data-page="contact">
+
+<div class="progress" id="progress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <nav class="nav container" aria-label="Navigation principale">
+    <a href="index.html" class="logo"><span class="l-green">Côme</span> <span class="l-red">Tchigan</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="accueil">Accueil</a></li>
+      <li><a href="menu.html" data-page="menu">Menu</a></li>
+      <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+      <li><a href="contact.html" data-page="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer de thème (clair / sombre)">
+        <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+      </button>
+      <a href="menu.html" class="icon-btn cart-btn" aria-label="Voir ma commande">
+        <i class="fas fa-shopping-basket"></i><span class="badge" id="cartBadge">0</span>
+      </a>
+      <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= TITRE DE LA PAGE ================= -->
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Accueil</a><i class="fas fa-chevron-right"></i>Contact</div>
+    <h1>Contact &amp; <em>informations</em></h1>
+    <p>Retrouvez-nous à Fidjrossè, appelez-nous ou écrivez-nous sur WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-grid">
+      <div class="card card-where reveal from-left">
+        <h3 class="where-title">Fidjrossè <em>fin pavé</em></h3>
+        <ol class="route-steps" aria-label="Itinéraire">
+          <li><span>Prenez le <b>trafic local</b> en allant vers Togbin</span></li>
+          <li><span><b>4<sup>e</sup> von</b> à droite</span></li>
+          <li><span><b>2<sup>e</sup> von</b> à droite</span></li>
+          <li><span><b>2<sup>e</sup> maison</b> à droite</span></li>
+        </ol>
+        <div class="phones">
+          <a href="tel:+2290197956882" class="phone-tile"><span class="ic"><i class="fas fa-phone"></i></span><span><small>Téléphone 1</small><strong>+229 01 97 95 68 82</strong></span></a>
+          <a href="tel:+2290196317685" class="phone-tile"><span class="ic"><i class="fas fa-phone"></i></span><span><small>Téléphone 2</small><strong>+229 01 96 31 76 85</strong></span></a>
+        </div>
+        <div class="where-actions">
+          <a href="https://wa.me/2290196317685" target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Écrire sur WhatsApp</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6.3515961818399065%2C2.3591684169662583" target="_blank" rel="noopener" class="btn btn-light btn-maps"><i class="fas fa-route"></i> Itinéraire Google Maps</a>
+        </div>
+      </div>
+
+      <div class="card card-hours reveal from-right">
+        <h3>Ouvert <em>6 jours</em> sur 7</h3>
+        <ul class="hours" id="hours">
+          <li data-day="1"><span class="d">Lundi</span><span class="track off"></span><span class="t closed">Fermé</span></li>
+          <li data-day="2" data-open="11" data-close="24"><span class="d">Mardi</span><span class="track"><span class="bar" style="--s:6.25%;--w:81.25%"></span></span><span class="t">11:00 – 00:00</span></li>
+          <li data-day="3" data-open="11" data-close="24"><span class="d">Mercredi</span><span class="track"><span class="bar" style="--s:6.25%;--w:81.25%"></span></span><span class="t">11:00 – 00:00</span></li>
+          <li data-day="4" data-open="11" data-close="24"><span class="d">Jeudi</span><span class="track"><span class="bar" style="--s:6.25%;--w:81.25%"></span></span><span class="t">11:00 – 00:00</span></li>
+          <li data-day="5" data-open="11" data-close="24"><span class="d">Vendredi</span><span class="track"><span class="bar" style="--s:6.25%;--w:81.25%"></span></span><span class="t">11:00 – 00:00</span></li>
+          <li data-day="6" data-open="10" data-close="26"><span class="d">Samedi</span><span class="track"><span class="bar" style="--s:0%;--w:100%"></span></span><span class="t">10:00 – 02:00</span></li>
+          <li data-day="0" data-open="10" data-close="24"><span class="d">Dimanche</span><span class="track"><span class="bar" style="--s:0%;--w:87.5%"></span></span><span class="t">10:00 – 00:00</span></li>
+        </ul>
+        <div class="hours-scale" aria-hidden="true"><span></span><span class="ticks"><span>10h</span><span>14h</span><span>18h</span><span>22h</span><span>2h</span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="map-card reveal">
+      <iframe src="https://maps.google.com/maps?q=6.3515961818399065,2.3591684169662583&amp;z=17&amp;hl=fr&amp;output=embed" title="Carte : emplacement du restaurant Côme Tchigan à Fidjrossè" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="map-overlay">
+        <div><strong>Côme Tchigan</strong><span>Fidjrossè fin pavé, Cotonou</span></div>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6.3515961818399065%2C2.3591684169662583" target="_blank" rel="noopener" class="btn"><i class="fas fa-diamond-turn-right"></i> Y aller</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="l-white">Côme</span> <span class="l-red">Tchigan</span></a>
+        <p>Cuisine béninoise authentique, préparée chaque jour à Fidjrossè, Cotonou.</p>
+        <div class="socials">
+          <a href="https://wa.me/2290196317685" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="tel:+2290197956882" aria-label="Appeler"><i class="fas fa-phone"></i></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=6.3515961818399065%2C2.3591684169662583" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-location-dot"></i></a>
+        </div>
+      </div>
+
+      <nav class="foot-col foot-nav" aria-label="Pages du site">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html" data-page="accueil">Accueil</a></li>
+          <li><a href="menu.html" data-page="menu">Menu</a></li>
+          <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+          <li><a href="contact.html" data-page="contact">Contact</a></li>
+          <li><a href="suivi.html" data-page="suivi">Suivre ma commande</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul class="foot-info">
+          <li><i class="fas fa-location-dot"></i><span>Fidjrossè fin pavé, Cotonou</span></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290197956882">+229 01 97 95 68 82</a></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290196317685">+229 01 96 31 76 85</a></li>
+          <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/2290196317685" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Horaires</h4>
+        <ul class="foot-hours">
+          <li><span>Mar – Ven</span><span>11h – 00h</span></li>
+          <li><span>Samedi</span><span>10h – 02h</span></li>
+          <li><span>Dimanche</span><span>10h – 00h</span></li>
+          <li class="closed"><span>Lundi</span><span>Fermé</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© <span id="year"></span> Côme Tchigan. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2290196317685" target="_blank" rel="noopener" class="wa-float" aria-label="Nous écrire sur WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="to-top" id="toTop" aria-label="Revenir en haut"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle"></i><span></span></div>
+
+<script src="menu-data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

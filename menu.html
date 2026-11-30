@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu & Commande | Côme Tchigan</title>
+<meta name="description" content="Le menu de Côme Tchigan : mouton, volailles à la broche, poissons et accompagnements. Composez votre commande et envoyez-la sur WhatsApp.">
+<meta name="keywords" content="Côme Tchigan, cuisine béninoise, restaurant Cotonou, Fidjrossè, cuisine africaine, commande en ligne, poisson braisé, akassa, yovovi, plats béninois">
+<meta name="author" content="Côme Tchigan">
+<meta name="theme-color" content="#0B3D25">
+<meta property="og:title" content="Côme Tchigan | Cuisine Béninoise Authentique">
+<meta property="og:description" content="Plats béninois authentiques à Fidjrossè. Commandez en ligne via WhatsApp.">
+<meta property="og:image" content="plat_hero.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D21F2B'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23FFFFFF'>C</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css?v=13">
+
+<script>
+  // Applique le thème avant l'affichage pour éviter le "flash" blanc
+  (function () {
+    var s = localStorage.getItem('theme');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+</head>
+<body data-page="menu">
+
+<div class="progress" id="progress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <nav class="nav container" aria-label="Navigation principale">
+    <a href="index.html" class="logo"><span class="l-green">Côme</span> <span class="l-red">Tchigan</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="accueil">Accueil</a></li>
+      <li><a href="menu.html" data-page="menu">Menu</a></li>
+      <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+      <li><a href="contact.html" data-page="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer de thème (clair / sombre)">
+        <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+      </button>
+      <a href="menu.html" class="icon-btn cart-btn" aria-label="Voir ma commande">
+        <i class="fas fa-shopping-basket"></i><span class="badge" id="cartBadge">0</span>
+      </a>
+      <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= TITRE DE LA PAGE ================= -->
+<section class="page-hero page-hero--photo" style="--bg-img: url('plat_signature_gari_complet.jpg')">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Accueil</a><i class="fas fa-chevron-right"></i>Menu</div>
+    <h1>Menu &amp; commande <em>sur-mesure</em></h1>
+    <p>Composez votre commande, puis envoyez-la en un clic sur WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ================= MENU & COMMANDE ================= -->
+<section id="commander">
+  <div class="container">
+
+    <div class="order-layout">
+      <div class="menu-col">
+        <div class="menu-toolbar">
+          <label class="search"><i class="fas fa-magnifying-glass"></i><input type="search" id="menuSearch" placeholder="Rechercher un plat…" aria-label="Rechercher un plat" autocomplete="off"></label>
+          <nav class="cat-nav" id="catNav" aria-label="Catégories du menu"></nav>
+        </div>
+        <div id="menuBoard"></div>
+        <p class="no-result" id="noResult" hidden><i class="fas fa-magnifying-glass"></i>Aucun plat ne correspond à votre recherche.</p>
+      </div>
+
+      <aside class="ticket reveal" id="summary" aria-label="Ma commande">
+        <div class="ticket-top">
+          <div class="ticket-head">
+            <div><small>Côme Tchigan</small><h3>Ma commande</h3></div>
+            <span class="ticket-count" id="ticketCount" aria-label="Nombre d'articles">0</span>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <ul class="cart-list" id="cartList"></ul>
+          <div class="cart-empty" id="cartEmpty"><i class="fas fa-bowl-food"></i>Votre commande est vide.<br>Ajoutez un plat avec le bouton <b>+</b>.</div>
+          <button class="link-btn" id="clearCart" hidden><i class="fas fa-trash-can"></i> Vider la commande</button>
+
+          <div class="perf" aria-hidden="true"><span></span><span></span></div>
+
+          <div class="total-row"><span>Total estimé</span><strong id="totalPrice">0 FCFA</strong></div>
+
+          <p class="ticket-label">Comment souhaitez-vous être servi ?</p>
+          <div class="mode-pick" role="radiogroup" aria-label="Mode de service">
+            <input type="radio" name="mode" id="m1" value="Sur place" checked><label for="m1"><i class="fas fa-chair"></i>Sur place</label>
+            <input type="radio" name="mode" id="m2" value="À emporter"><label for="m2"><i class="fas fa-bag-shopping"></i>À emporter</label>
+            <input type="radio" name="mode" id="m3" value="Livraison"><label for="m3"><i class="fas fa-motorcycle"></i>Livraison</label>
+          </div>
+          <label class="field"><span>Nom et prénoms</span><input type="text" id="custName" autocomplete="name" maxlength="60" placeholder="Ex : Aïcha Dossou"></label>
+          <label class="field" id="tableField"><span>Numéro de table</span><input type="text" id="custTable" inputmode="numeric" maxlength="10" placeholder="Ex : 5"></label>
+          <label class="field" id="phoneField" hidden><span>Votre téléphone</span><input type="tel" id="custPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ex : 01 97 00 00 00"></label>
+          <label class="field" id="addrField" hidden><span>Adresse de livraison</span><input type="text" id="custAddr" maxlength="200" autocomplete="street-address" placeholder="Quartier, repère…"></label>
+          <label class="field" id="noteField" hidden><span>Précision (facultatif)</span><textarea id="custNote" rows="2" maxlength="400" placeholder="Ex : pas trop pimenté, heure de passage…"></textarea></label>
+
+          <div class="ticket-closed" id="ticketClosed" hidden><i class="fas fa-store-slash"></i><span></span></div>
+          <button class="btn btn-block btn-send" id="sendOrder"><i class="fas fa-paper-plane"></i> Envoyer ma commande</button>
+          <button type="button" class="wa-alt" id="waOrder"><i class="fab fa-whatsapp"></i> ou commander par WhatsApp</button>
+          <p class="note">Après l’envoi, vous suivez votre commande en direct et vous êtes prévenu quand elle est prête. Le prix des poissons dépend de la taille choisie.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<a href="#summary" class="cart-bar" id="cartBar">
+  <span><span id="barCount">0 article</span><br><strong id="barTotal">0 FCFA</strong></span>
+  <span class="btn btn-wa">Voir la commande <i class="fas fa-arrow-right"></i></span>
+</a>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="l-white">Côme</span> <span class="l-red">Tchigan</span></a>
+        <p>Cuisine béninoise authentique, préparée chaque jour à Fidjrossè, Cotonou.</p>
+        <div class="socials">
+          <a href="https://wa.me/2290196317685" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="tel:+2290197956882" aria-label="Appeler"><i class="fas fa-phone"></i></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=6.3515961818399065%2C2.3591684169662583" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-location-dot"></i></a>
+        </div>
+      </div>
+
+      <nav class="foot-col foot-nav" aria-label="Pages du site">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html" data-page="accueil">Accueil</a></li>
+          <li><a href="menu.html" data-page="menu">Menu</a></li>
+          <li><a href="cadre.html" data-page="cadre">Le Cadre</a></li>
+          <li><a href="contact.html" data-page="contact">Contact</a></li>
+          <li><a href="suivi.html" data-page="suivi">Suivre ma commande</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul class="foot-info">
+          <li><i class="fas fa-location-dot"></i><span>Fidjrossè fin pavé, Cotonou</span></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290197956882">+229 01 97 95 68 82</a></li>
+          <li><i class="fas fa-phone"></i><a href="tel:+2290196317685">+229 01 96 31 76 85</a></li>
+          <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/2290196317685" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Horaires</h4>
+        <ul class="foot-hours">
+          <li><span>Mar – Ven</span><span>11h – 00h</span></li>
+          <li><span>Samedi</span><span>10h – 02h</span></li>
+          <li><span>Dimanche</span><span>10h – 00h</span></li>
+          <li class="closed"><span>Lundi</span><span>Fermé</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© <span id="year"></span> Côme Tchigan. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2290196317685" target="_blank" rel="noopener" class="wa-float" aria-label="Nous écrire sur WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="to-top" id="toTop" aria-label="Revenir en haut"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle"></i><span></span></div>
+
+<script src="menu-data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store.js?v=2"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

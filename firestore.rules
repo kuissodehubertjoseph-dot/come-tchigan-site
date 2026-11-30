@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// Règles de sécurité de la base Côme Tchigan.
+// ⚠️ Remplacez gerant@exemple.com par l'e-mail du compte gérant (voir GUIDE-ADMIN.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['gerant@exemple.com'];
+    }
+
+    // Employé : fiche active dans la collection « staff » (id = e-mail)
+    function staffPath() {
+      return /databases/$(database)/documents/staff/$(request.auth.token.email);
+    }
+    function isStaff() {
+      return request.auth != null && exists(staffPath()) && get(staffPath()).data.active == true;
+    }
+
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    // Comptes des employés : seul le gérant les crée / modifie.
+    // Un employé peut lire sa propre fiche (pour connaître son rôle).
+    match /staff/{email} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.token.email == email);
+      allow write: if isAdmin();
+    }
+
+    // Carte + réglages : tout le monde peut lire, seul le gérant modifie
+    match /site/config {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Commandes
+    match /orders/{orderId} {
+      // Le client peut lire SA commande (il connaît son numéro secret),
+      // mais pas la liste des commandes des autres.
+      allow get: if true;
+      allow list: if isAdmin() || isStaff();
+      allow delete: if isAdmin();
+      // Gérant : tout. Employé : seulement le statut et les messages au client.
+      // Une commande en route ou déjà remise au client ne peut plus être annulée.
+      allow update: if (isAdmin()
+          || (isStaff() && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['status', 'message', 'updatedAt', 'history'])))
+        && !(resource.data.status in ['livraison', 'terminee', 'annulee']
+             && request.resource.data.status == 'annulee');
+
+      // Le client peut créer une commande, avec des champs contrôlés
+      allow create: if request.resource.data.keys().hasOnly(
+            ['items', 'total', 'mode', 'name', 'phone', 'table', 'address', 'note',
+             'status', 'message', 'createdAt', 'updatedAt', 'history'])
+        && request.resource.data.status == 'nouvelle'
+        && request.resource.data.message == ''
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 60
+        && request.resource.data.total is number
+        && request.resource.data.mode in ['Sur place', 'À emporter', 'Livraison']
+        && str(request.resource.data.name, 60) && request.resource.data.name.size() > 0
+        && str(request.resource.data.phone, 20)
+        && (request.resource.data.mode == 'Sur place'
+            ? (str(request.resource.data.get('table', ''), 10) && request.resource.data.get('table', '').size() > 0)
+            : (request.resource.data.phone.size() >= 8 && request.resource.data.get('table', '') == ''))
+        && str(request.resource.data.address, 200)
+        && str(request.resource.data.note, 400)
+        && request.resource.data.history is list
+        && request.resource.data.history.size() == 1;
+    }
+  }
+}
