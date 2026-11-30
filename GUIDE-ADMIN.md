@@ -31,7 +31,7 @@ Le gérant peut créer un compte pour chaque employé depuis l'onglet **Équipe*
 - Un employé qui a oublié son mot de passe : changez-le dans la console Firebase (**Authentication → Users**). Il y apparaît sous la forme `229XXXXXXXXXX@equipe.come-tchigan.local`, un identifiant interne fabriqué à partir de son numéro.
 
 Adresse du tableau de bord une fois le site en ligne :
-`https://cometchigan.github.io/come-tchigan-site/admin.html`
+`https://come-tchigan-site.vercel.app/admin.html` (remplacez par l'adresse que Vercel vous a donnée)
 
 ---
 
@@ -66,7 +66,7 @@ Firebase est le service de Google qui stocke les commandes et les transmet en te
 1. Dans le menu, choisissez **Authentication**, puis **Commencer**.
 2. Activez la méthode **Adresse e-mail/Mot de passe**.
 3. Dans l'onglet **Users**, cliquez sur **Ajouter un utilisateur**. Saisissez le **même e-mail** que dans les règles et choisissez un mot de passe solide.
-4. Dans l'onglet **Settings**, puis **Domaines autorisés**, vérifiez que `cometchigan.github.io` est dans la liste. Ajoutez-le s'il n'y est pas.
+4. Dans l'onglet **Settings**, puis **Domaines autorisés**, cliquez sur **Ajouter un domaine** et saisissez l'adresse Vercel du site, sans `https://` (par exemple `come-tchigan-site.vercel.app`). Ajoutez aussi votre propre nom de domaine si vous en avez un.
 
 ### 4. Relier le site
 
