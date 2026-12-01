@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Reçu | Côme Tchigan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D21F2B'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23FFFFFF'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+  :root { --red: #D21F2B; --green: #12804A; --dark: #0B3D25; --text: #13241A; --muted: #5B6B61; --line: rgba(19,36,26,.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: Poppins, system-ui, sans-serif; color: var(--text); background: #EEF2EE; padding: 24px 14px 40px; }
+  .wrap { max-width: 420px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: .9rem; }
+  .top a { color: var(--green); text-decoration: none; font-weight: 500; }
+  .receipt { background: #fff; border-radius: 14px; padding: 26px 22px 22px; box-shadow: 0 18px 40px -20px rgba(0,0,0,.3); position: relative; }
+  .receipt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+    background: radial-gradient(circle at 10px -2px, transparent 10px, #fff 10.5px) repeat-x; background-size: 20px 10px; }
+  .r-brand { text-align: center; }
+  .r-brand h1 { margin: 0; font: italic 500 1.7rem Fraunces, Georgia, serif; color: var(--dark); }
+  .r-brand h1 b { color: var(--red); font-style: normal; }
+  .r-brand p { margin: 2px 0 0; font-size: .78rem; color: var(--muted); }
+  .r-title { margin: 18px 0 4px; text-align: center; font-weight: 600; letter-spacing: .14em; font-size: .85rem; }
+  .r-no { text-align: center; font-size: .8rem; color: var(--muted); margin: 0; }
+  .paid { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px auto 4px; width: max-content; padding: 6px 16px; border-radius: 999px;
+    border: 2px solid var(--green); color: var(--green); font-weight: 600; font-size: .9rem; transform: rotate(-3deg); }
+  hr { border: 0; border-top: 1.5px dashed var(--line); margin: 16px 0; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: .86rem; margin: 5px 0; }
+  .kv span:first-child { color: var(--muted); }
+  .kv span:last-child { text-align: right; font-weight: 500; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 10px; font-size: .88rem; margin: 7px 0; }
+  li b { min-width: 28px; }
+  li span { flex: 1; }
+  li em { font-style: normal; white-space: nowrap; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+  .total strong { font: 700 1.5rem Fraunces, Georgia, serif; }
+  .thanks { text-align: center; margin: 18px 0 0; font: italic 500 1.05rem Fraunces, Georgia, serif; color: var(--dark); }
+  .actions { display: grid; gap: 10px; margin-top: 28px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 18px; border: 0; border-radius: 999px; background: var(--red); color: #fff;
+    font: 600 .95rem Poppins, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn.outline { background: #fff; color: var(--dark); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn:disabled { opacity: .6; }
+  .state { background: #fff; border-radius: 14px; padding: 34px 22px; text-align: center; }
+  .state i { font-size: 2.2rem; color: var(--green); margin-bottom: 10px; }
+  .state h2 { margin: 0 0 6px; font: 700 1.25rem Fraunces, Georgia, serif; }
+  .state p { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
+  /* Impression : format ticket de caisse 80 mm */
+  @media print {
+    @page { size: 80mm auto; margin: 4mm; }
+    body { background: #fff; padding: 0; }
+    .top, .actions { display: none !important; }
+    .wrap { max-width: none; }
+    .receipt { box-shadow: none; padding: 0; border-radius: 0; }
+    .receipt::after { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="suivi.html" id="backLink"><i class="fas fa-arrow-left"></i> Ma commande</a>
+    <a href="index.html">Côme Tchigan</a>
+  </div>
+  <div id="app"><div class="state"><i class="fas fa-spinner fa-spin"></i><p>Chargement du reçu…</p></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store.js?v=5"></script>
+<script>
+(function () {
+  const RESTO = { name: 'Côme Tchigan', address: 'Fidjrossè fin pavé, Cotonou', phone: '+229 01 97 95 68 82' };
+  const S = window.Store, esc = S.esc, app = document.getElementById('app');
+  const params = new URLSearchParams(location.search), id = params.get('id'), autoPrint = params.get('print') === '1';
+  const money = n => (Number(n) || 0).toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' FCFA';
+  const dateTime = t => new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  if (id) document.getElementById('backLink').href = 'suivi.html?id=' + encodeURIComponent(id);
+  if (!id) { app.innerHTML = state('fa-circle-question', 'Reçu introuvable', 'Ce lien ne correspond à aucune commande.'); return; }
+
+  function state(icon, title, text, extra = '') {
+    return `<div class="state"><i class="fas ${icon}"></i><h2>${title}</h2><p>${text}</p>${extra}</div>`;
+  }
+
+  let printed = false;
+  S.watchOrder(id, (o, err) => {
+    if (!o) { app.innerHTML = state('fa-circle-question', 'Reçu introuvable', err ? 'Vérifiez votre connexion puis rechargez la page.' : 'Ce lien ne correspond à aucune commande.'); return; }
+    if (!o.payment) {
+      app.innerHTML = state('fa-hourglass-half', 'Reçu pas encore disponible',
+        o.payRequest ? 'Votre paiement a été signalé. Le reçu apparaîtra ici dès que le restaurant l’aura validé (cette page se met à jour toute seule).'
+                     : 'Le reçu sera disponible dès que le paiement de la commande ' + S.code(o.id) + ' aura été validé par le restaurant.',
+        `<a class="btn" href="suivi.html?id=${encodeURIComponent(o.id)}"><i class="fas fa-receipt"></i> Voir ma commande</a>`);
+      return;
+    }
+    render(o);
+    if (autoPrint && !printed) { printed = true; setTimeout(() => print(), 400); }
+  });
+
+  function render(o) {
+    const p = o.payment, items = o.items || [];
+    const sub = items.reduce((s, i) => s + (i.qty || 0) * (i.price || 0), 0);
+    app.innerHTML = `
+      <article class="receipt">
+        <div class="r-brand"><h1>Côme <b>Tchigan</b></h1><p>${RESTO.address}<br>${RESTO.phone}</p></div>
+        <p class="r-title">REÇU DE PAIEMENT</p>
+        <p class="r-no">N° ${esc(p.receiptNo)}</p>
+        <div class="paid"><i class="fas fa-circle-check"></i> PAYÉ</div>
+        <hr>
+        <div class="kv"><span>Date</span><span>${dateTime(p.at)}</span></div>
+        <div class="kv"><span>Commande</span><span>${S.code(o.id)}</span></div>
+        <div class="kv"><span>Client</span><span>${esc(o.name)}</span></div>
+        <div class="kv"><span>Service</span><span>${esc(o.mode)}${o.table ? ' · Table ' + esc(o.table) : ''}</span></div>
+        <hr>
+        <ul>${items.map(i => `<li><b>${Number(i.qty) || 0}×</b><span>${esc(i.name)}</span><em>${money((i.qty || 0) * (i.price || 0))}</em></li>`).join('')}</ul>
+        ${p.amount !== sub ? `<hr><div class="kv"><span>Sous-total (prix de la carte)</span><span>${money(sub)}</span></div>
+          <div class="kv"><span>Ajustement</span><span>${p.amount > sub ? '+' : '−'} ${money(Math.abs(p.amount - sub))}</span></div>` : ''}
+        <hr>
+        <div class="total"><span>Total payé</span><strong>${money(p.amount)}</strong></div>
+        <div class="kv" style="margin-top:10px"><span>Mode de paiement</span><span>${esc(S.payLabel(p.method))}</span></div>
+        ${p.ref ? `<div class="kv"><span>Référence</span><span>${esc(p.ref)}</span></div>` : ''}
+        <p class="thanks">Merci et à bientôt !</p>
+      </article>
+      <div class="actions">
+        <button class="btn" id="pdfBtn"><i class="fas fa-file-pdf"></i> Télécharger le reçu (PDF)</button>
+        <button class="btn outline" id="printBtn"><i class="fas fa-print"></i> Imprimer</button>
+      </div>`;
+    document.getElementById('printBtn').onclick = () => print();
+    document.getElementById('pdfBtn').onclick = () => downloadPdf(o, sub);
+  }
+
+  // PDF au format ticket de caisse (80 mm de large), généré sur le téléphone du client
+  function downloadPdf(o, sub) {
+    if (!window.jspdf) { alert('Le téléchargement n’est pas disponible. Utilisez le bouton Imprimer puis « Enregistrer en PDF ».'); return; }
+    const p = o.payment, W = 80, M = 6, items = o.items || [];
+    const clean = s => String(s == null ? '' : s).replace(/[  ]/g, ' ').replace(/[’‘]/g, "'");
+    const H = 116 + items.length * 6 + items.filter(i => String(i.name).length > 26).length * 4 + (p.amount !== sub ? 12 : 0) + (p.ref ? 6 : 0);
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: [W, H] });
+    let y = 12;
+    const center = (t, size, style = 'normal', color = [19, 36, 26]) => { doc.setFont('helvetica', style); doc.setFontSize(size); doc.setTextColor(...color); doc.text(clean(t), W / 2, y, { align: 'center' }); };
+    const kv = (k, v, bold) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(91, 107, 97); doc.text(clean(k), M, y);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setTextColor(19, 36, 26); doc.text(clean(v), W - M, y, { align: 'right' }); y += 5; };
+    const line = () => { doc.setDrawColor(190); doc.setLineDashPattern([1, 1], 0); doc.line(M, y, W - M, y); y += 6; };
+
+    doc.setFont('times', 'bolditalic'); doc.setFontSize(18);
+    const w1 = doc.getTextWidth('Côme '), w2 = doc.getTextWidth('Tchigan'), x0 = (W - w1 - w2) / 2;
+    doc.setTextColor(11, 61, 37); doc.text('Côme ', x0, y);
+    doc.setTextColor(210, 31, 43); doc.text('Tchigan', x0 + w1, y); y += 5;
+    center(RESTO.address, 7.5, 'normal', [91, 107, 97]); y += 3.5;
+    center(RESTO.phone, 7.5, 'normal', [91, 107, 97]); y += 8;
+    center('REÇU DE PAIEMENT', 10, 'bold'); y += 4.5;
+    center('N° ' + p.receiptNo, 8, 'normal', [91, 107, 97]); y += 7;
+    doc.setDrawColor(18, 128, 74); doc.setLineDashPattern([], 0); doc.setLineWidth(.5);
+    doc.roundedRect(W / 2 - 12, y - 4.5, 24, 6.5, 3, 3); center('PAYÉ', 9, 'bold', [18, 128, 74]); doc.setLineWidth(.2); y += 8;
+    line();
+    kv('Date', dateTime(p.at)); kv('Commande', S.code(o.id)); kv('Client', o.name);
+    kv('Service', o.mode + (o.table ? ' · Table ' + o.table : '')); y += 1;
+    line();
+    items.forEach(i => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(19, 36, 26);
+      const name = doc.splitTextToSize(clean((Number(i.qty) || 0) + ' x ' + i.name), W - 2 * M - 24);
+      doc.text(name, M, y); doc.text(clean(money((i.qty || 0) * (i.price || 0))), W - M, y, { align: 'right' });
+      y += name.length * 4 + 1.5;
+    });
+    y += 1; line();
+    if (p.amount !== sub) { kv('Sous-total (carte)', money(sub)); kv('Ajustement', (p.amount > sub ? '+ ' : '- ') + money(Math.abs(p.amount - sub))); y += 1; }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(19, 36, 26);
+    doc.text('TOTAL PAYÉ', M, y); doc.setFontSize(12.5); doc.text(clean(money(p.amount)), W - M, y, { align: 'right' }); y += 8;
+    kv('Mode de paiement', S.payLabel(p.method)); if (p.ref) kv('Référence', p.ref);
+    y += 6; center('Merci et à bientôt !', 10, 'bolditalic', [11, 61, 37]);
+    doc.save(`recu-come-tchigan-${p.receiptNo}.pdf`);
+  }
+})();
+</script>
+</body>
+</html>

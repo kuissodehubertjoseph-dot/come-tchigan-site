@@ -50,6 +50,7 @@
   const demo = S.mode === 'demo';
   if (demo) $('#demoHint').hidden = false;
   let isAdmin = false; // gérant = accès complet ; employé = commandes uniquement
+  let me = null;
   let started = false;
   S.onAuth(user => {
     if (user) startApp(user);
@@ -88,6 +89,7 @@
   function startApp(user) {
     if (started) return;
     started = true;
+    me = user;
     isAdmin = user.role !== 'staff';
     document.body.classList.toggle('is-staff', !isAdmin);
     $$('[data-admin-only]').forEach(el => { el.hidden = !isAdmin; });
@@ -143,7 +145,7 @@
   /* =========================================================
      COMMANDES
      ========================================================= */
-  let orders = [], known = null, filter = 'live', query = '';
+  let orders = [], known = null, knownPay = null, filter = 'live', query = '';
   const flashIds = new Set();
   const GROUPS = {
     live: ['nouvelle', 'recue', 'preparation', 'prete', 'livraison'],
@@ -160,8 +162,18 @@
     if (known) {
       const fresh = list.filter(o => !known.has(o.id));
       if (fresh.length) newOrders(fresh);
+      const payNow = list.filter(o => o.payRequest && !o.payment && knownPay && !knownPay.has(o.id) && known.has(o.id));
+      payNow.forEach(o => {
+        flashIds.add(o.id);
+        S.notify(`💰 Paiement à valider ${S.code(o.id)}`, `${o.table ? 'Table ' + o.table + ' · ' : ''}${o.name} · ${S.payLabel(o.payRequest.method)}${o.payRequest.ref ? ' · réf. ' + o.payRequest.ref : ''}`, 'admin.html#orders', 'adm-pay-' + o.id);
+      });
+      if (payNow.length) {
+        if (soundOn()) S.beep([1319, 1047, 1319, 1568]);
+        toast(`💰 ${payNow[0].name}${payNow[0].table ? ' (table ' + payNow[0].table + ')' : ''} : paiement à valider`);
+      }
     }
     known = new Set(list.map(o => o.id));
+    knownPay = new Set(list.filter(o => o.payRequest).map(o => o.id));
     orders = list;
     renderOrders();
   }
@@ -246,6 +258,7 @@
       ${o.note ? `<p class="o-note"><i class="fas fa-comment"></i> ${esc(o.note)}</p>` : ''}
       <div class="o-total"><span>Total estimé</span><strong>${money(o.total)}</strong></div>
       ${last ? `<p class="o-sent"><i class="fas fa-check"></i> Message envoyé à ${hhmm(last.at)} : « ${esc(last.message)} »</p>` : ''}
+      ${payBlock(o)}
       ${final ? '' : `
         <div class="o-actions">
           ${actions.map(([to, label, icon, cls]) => `<button class="o-btn ${cls}" data-to="${to}"><i class="fas ${icon}"></i>${label}</button>`).join('')}
@@ -262,6 +275,63 @@
       </footer>
     </article>`;
   }
+
+  // Paiement : payé (reçu) / signalé par le client / à encaisser
+  function payBlock(o) {
+    if (o.payment) {
+      const p = o.payment;
+      return `<div class="o-pay paid">
+        <div><i class="fas fa-circle-check"></i><b>Payé</b> · ${money(p.amount)} · ${esc(S.payLabel(p.method))}${p.ref ? ' · réf. ' + esc(p.ref) : ''}<small>Reçu ${esc(p.receiptNo)} · ${hhmm(p.at)}${p.by ? ' · ' + esc(p.by) : ''}</small></div>
+        <div class="o-pay-btns">
+          <a class="o-btn" href="recu.html?id=${encodeURIComponent(o.id)}&print=1" target="_blank" rel="noopener"><i class="fas fa-print"></i>Imprimer le reçu</a>
+          ${isAdmin ? '<button class="o-btn danger" data-unpay title="Annuler le paiement (erreur de saisie)"><i class="fas fa-rotate-left"></i></button>' : ''}
+        </div>
+      </div>`;
+    }
+    if (o.status === 'annulee') return '';
+    if (o.payRequest) {
+      const r = o.payRequest;
+      return `<div class="o-pay ask">
+        <div><i class="fas fa-sack-dollar"></i><b>Paiement à valider</b> · ${esc(S.payLabel(r.method))}${r.ref ? ' · réf. <b>' + esc(r.ref) + '</b>' : ''}<small>${r.method === 'especes' ? 'Le client attend qu’on vienne encaisser' : 'Le client dit avoir payé'} · ${hhmm(r.at)}</small></div>
+        <button class="o-btn go" data-pay><i class="fas fa-check"></i>Valider le paiement</button>
+      </div>`;
+    }
+    if (o.status === 'nouvelle') return '';
+    return `<div class="o-pay"><button class="o-btn" data-pay><i class="fas fa-cash-register"></i>Encaisser et faire le reçu</button></div>`;
+  }
+
+  // Fenêtre « Encaisser »
+  const payDlg = $('#payDialog');
+  let payId = null;
+  function openPay(id) {
+    const o = orders.find(x => x.id === id); if (!o) return;
+    payId = id;
+    const r = o.payRequest || {};
+    $('#payTitle').textContent = `Encaisser ${S.code(id)} · ${o.name}${o.table ? ' · Table ' + o.table : ''}`;
+    $('#payAmount').value = o.total || 0;
+    $('#payMethod').value = r.method || 'especes';
+    $('#payRefIn').value = r.ref || '';
+    $('#payEst').textContent = money(o.total);
+    payDlg.showModal();
+    setTimeout(() => $('#payAmount').select(), 50);
+  }
+  $('#payCancel').addEventListener('click', () => payDlg.close());
+  $('#payForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const amount = Math.round(Number($('#payAmount').value));
+    if (!(amount >= 0)) { toast('Montant invalide'); return; }
+    const btn = $('#payOk'), html = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    try {
+      const p = await S.payOrder(payId, { method: $('#payMethod').value, amount, ref: $('#payRefIn').value, by: (me && (me.name || me.email)) || '' });
+      payDlg.close();
+      toast(`Paiement validé · reçu ${p.receiptNo} envoyé au client`);
+      if ($('#payPrint').checked) open(`recu.html?id=${encodeURIComponent(payId)}&print=1`, '_blank');
+    } catch (err) {
+      console.warn(err);
+      toast(/permission/i.test(err && (err.code || err.message)) ? 'Refusé : mettez à jour les règles Firebase (GUIDE-ADMIN.md)' : 'Échec. Vérifiez la connexion.');
+    } finally { btn.disabled = false; btn.innerHTML = html; }
+  });
 
   function renderOrders() {
     renderStats();
@@ -330,6 +400,11 @@
     const id = c.dataset.id;
     const b = e.target.closest('[data-to]');
     if (b) return setStatus(id, b.dataset.to, b);
+    if (e.target.closest('[data-pay]')) return openPay(id);
+    if (e.target.closest('[data-unpay]') && isAdmin) {
+      if (confirm(`Annuler le paiement de la commande ${S.code(id)} ?\nLe reçu ne sera plus disponible pour le client.`)) S.cancelPayment(id).then(() => toast('Paiement annulé'), () => toast('Échec'));
+      return;
+    }
     const chip = e.target.closest('.o-chip');
     if (chip) { const i = $('.o-msg-form input', c); i.value = chip.textContent; i.focus(); return; }
     if (e.target.closest('.o-del') && isAdmin) {
@@ -395,6 +470,8 @@
     $('#acceptQuick').checked = open;
     $('#acceptLabel').textContent = open ? 'Commandes ouvertes' : 'Commandes fermées';
     if (document.activeElement !== $('#closedMessage')) $('#closedMessage').value = config.closedMessage || '';
+    if (document.activeElement !== $('#momoNumber')) $('#momoNumber').value = config.momoNumber || '';
+    if (document.activeElement !== $('#momoName')) $('#momoName').value = config.momoName || '';
     $('#acceptOrders').checked = open;
     if (!menuDirty) { draft = clone(Array.isArray(config.menu) && config.menu.length ? config.menu : window.DEFAULT_MENU); renderMenu(); }
   }
@@ -406,6 +483,13 @@
     } catch (e) { toast('Échec de l’enregistrement'); onConfig(config); }
   }
   $('#acceptQuick').addEventListener('change', e => saveAccept(e.target.checked));
+  $('#savePay').addEventListener('click', async () => {
+    if (!isAdmin) return;
+    try {
+      await S.saveConfig({ momoNumber: $('#momoNumber').value.trim().slice(0, 30), momoName: $('#momoName').value.trim().slice(0, 60) });
+      toast('Paiement Mobile Money enregistré');
+    } catch (e) { toast('Échec de l’enregistrement'); }
+  });
   $('#saveSettings').addEventListener('click', async () => {
     if (!isAdmin) return;
     try {

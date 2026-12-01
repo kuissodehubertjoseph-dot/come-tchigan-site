@@ -40,13 +40,22 @@ service cloud.firestore {
       allow get: if true;
       allow list: if isAdmin() || isStaff();
       allow delete: if isAdmin();
-      // Gérant : tout. Employé : seulement le statut et les messages au client.
+      // Gérant : tout. Employé : le statut, les messages au client et le paiement (reçu).
       // Une commande en route ou déjà remise au client ne peut plus être annulée.
-      allow update: if (isAdmin()
+      allow update: if ((isAdmin()
           || (isStaff() && request.resource.data.diff(resource.data).affectedKeys()
-                .hasOnly(['status', 'message', 'updatedAt', 'history'])))
+                .hasOnly(['status', 'message', 'updatedAt', 'history', 'payment', 'payRequest'])))
         && !(resource.data.status in ['livraison', 'terminee', 'annulee']
-             && request.resource.data.status == 'annulee');
+             && request.resource.data.status == 'annulee'))
+        // Le client (qui connaît le numéro secret de sa commande) peut seulement
+        // signaler son paiement, tant que la commande n'est pas déjà payée.
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['payRequest', 'updatedAt'])
+            && !('payment' in resource.data)
+            && resource.data.status != 'annulee'
+            && request.resource.data.payRequest.keys().hasOnly(['method', 'ref', 'at'])
+            && request.resource.data.payRequest.method in ['especes', 'momo', 'carte']
+            && str(request.resource.data.payRequest.ref, 40)
+            && request.resource.data.payRequest.at is number);
 
       // Le client peut créer une commande, avec des champs contrôlés
       allow create: if request.resource.data.keys().hasOnly(

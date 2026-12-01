@@ -541,3 +541,29 @@ html[data-theme="dark"] .o-msg-form button { background: var(--green); }
 .team-item.off .team-state { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
 .team-empty { font-size: .86rem; color: var(--muted); }
 .team-list:not(:empty) + .team-empty { display: none; }
+
+/* Paiement / reçu sur la carte de commande */
+.o-pay { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 18px 0; }
+.o-pay > div:first-child { flex: 1 1 180px; font-size: .84rem; }
+.o-pay > div:first-child > i { margin-right: 6px; }
+.o-pay small { display: block; color: var(--muted); font-size: .74rem; margin-top: 2px; }
+.o-pay.paid, .o-pay.ask { padding: 10px 12px; border-radius: 14px; }
+.o-pay.paid { background: color-mix(in srgb, var(--green) 10%, transparent); }
+.o-pay.paid > div:first-child > i { color: var(--green); }
+.o-pay.ask { background: color-mix(in srgb, #E8A317 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #E8A317 55%, transparent); }
+.o-pay.ask > div:first-child > i { color: #C98A0C; }
+.o-pay > .o-btn { flex: 1 1 auto; }
+.o-pay-btns { display: flex; gap: 6px; }
+.o-pay a.o-btn { text-decoration: none; }
+.o-pay .o-btn:not(.go):not(.danger) { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--text); }
+
+/* Fenêtre « Encaisser » */
+.pay-dlg { margin: auto; inset: 0; border: 0; border-radius: 22px; padding: 24px; width: min(440px, calc(100vw - 28px)); background: var(--surface); color: var(--text); box-shadow: 0 30px 70px -20px rgba(0,0,0,.5); }
+.pay-dlg::backdrop { background: rgba(6, 20, 12, .55); backdrop-filter: blur(3px); }
+.pay-dlg h3 { margin: 0 0 16px; font-size: 1.1rem; display: flex; gap: 10px; align-items: center; }
+.pay-dlg h3 i { color: var(--green); }
+.pay-dlg .field { margin-bottom: 12px; }
+.pay-dlg select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+.pay-print { display: flex; gap: 8px; align-items: center; font-size: .88rem; margin: 4px 0 8px; cursor: pointer; }
+.pay-note { font-size: .78rem; color: var(--muted); margin: 0 0 16px; }
+.pay-btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }

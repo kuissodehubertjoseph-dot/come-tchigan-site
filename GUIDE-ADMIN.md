@@ -21,6 +21,21 @@ Le tableau de bord sert aussi à :
 
 Testez un QR code avec votre téléphone avant de tout imprimer.
 
+## Paiement et reçus
+
+1. **Réglage, une seule fois** : dans **Réglages**, puis **Paiement Mobile Money**, saisissez le numéro qui reçoit les paiements (MTN MoMo ou Moov Money) et le nom du titulaire. Sans numéro, le client ne voit que le paiement en espèces.
+2. Une fois la commande validée, le client voit **« Payer ma commande »** sur sa page de suivi. Il choisit :
+   - **Espèces** : il appuie sur « Je paie en espèces » et un serveur vient encaisser ;
+   - **Mobile Money** : il envoie le montant au numéro affiché, saisit la référence de la transaction et appuie sur « J'ai payé ».
+3. Sur le tableau de bord, la commande affiche **« 💰 Paiement à valider »**, avec une sonnerie et une alerte. Vérifiez que l'argent est bien arrivé, puis cliquez sur **Valider le paiement**. Vous pouvez corriger le montant, par exemple pour un poisson plus gros, et cocher « Imprimer le reçu tout de suite ».
+4. Le client reçoit aussitôt **son reçu** sur son téléphone et peut le **télécharger en PDF**.
+5. Si le client paie directement à la caisse sans passer par son téléphone, cliquez sur **Encaisser et faire le reçu** sur la commande.
+6. Le bouton **Imprimer le reçu** ouvre un ticket au format 80 mm (imprimante de caisse), ou A4 sur une imprimante normale.
+
+Le gérant peut annuler un paiement validé par erreur (flèche ↺ à côté du reçu).
+
+⚠️ **Règles Firebase à mettre à jour** : pour que le client puisse signaler son paiement et que les employés puissent valider un paiement, recopiez le nouveau contenu de `firestore.rules` dans **Firestore Database → Règles**. Remplacez **gerant@exemple.com** par l'e-mail du gérant, puis cliquez sur **Publier**. Le gérant, lui, peut valider les paiements même sans cette mise à jour.
+
 ## Comptes des employés (onglet « Équipe »)
 
 Le gérant peut créer un compte pour chaque employé depuis l'onglet **Équipe** du tableau de bord : nom, **numéro de téléphone** et mot de passe. L'employé se connecte ensuite avec **son numéro de téléphone** et ce mot de passe. Le gérant, lui, continue de se connecter avec son e-mail.

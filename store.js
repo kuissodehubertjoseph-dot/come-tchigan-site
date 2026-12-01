@@ -56,6 +56,19 @@
   const canCancel = s => !['livraison', 'terminee', 'annulee'].includes(s);
   const lastMessage = o => (o.history || []).filter(h => h.message).pop() || null;
 
+  /* ---------- Paiement et reçu ---------- */
+  const PAY_METHODS = {
+    especes: { label: 'Espèces', icon: 'fa-money-bill-wave' },
+    momo:    { label: 'Mobile Money', icon: 'fa-mobile-screen-button' },
+    carte:   { label: 'Carte bancaire', icon: 'fa-credit-card' },
+  };
+  const payLabel = m => (PAY_METHODS[m] || { label: m || '—' }).label;
+  // N° de reçu : R-AAAAMMJJ-CODE (unique, car le code vient de l'identifiant de la commande)
+  const receiptNo = (id, at) => {
+    const d = new Date(at), p = n => String(n).padStart(2, '0');
+    return `R-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${String(id).slice(0, 5).toUpperCase()}`;
+  };
+
   /* ---------- Notifications, son, vibration ---------- */
   let swReg = null;
   if ('serviceWorker' in navigator && isSecureContext) {
@@ -101,7 +114,7 @@
   const myOrders = () => read(MINE, []);
   function rememberOrder(id) {
     const l = myOrders().filter(x => x.id !== id);
-    l.unshift({ id, at: Date.now(), status: 'nouvelle', mAt: 0 });
+    l.unshift({ id, at: Date.now(), status: 'nouvelle', mAt: 0, paid: false });
     localStorage.setItem(MINE, JSON.stringify(l.slice(0, 10)));
   }
   // Retourne ce qui a changé depuis la dernière visite (statut et/ou message), et le mémorise
@@ -109,15 +122,21 @@
     const l = myOrders(), m = l.find(x => x.id === o.id);
     if (!m) return null;
     const msg = lastMessage(o), mAt = msg ? msg.at : 0;
-    const change = { status: m.status !== o.status, message: !!msg && m.mAt !== mAt };
-    if (!change.status && !change.message) return null;
-    m.status = o.status; m.mAt = mAt;
+    const paid = !!o.payment;
+    const change = { status: m.status !== o.status, message: !!msg && m.mAt !== mAt, paid: paid && !m.paid };
+    if (!change.status && !change.message && !change.paid) return null;
+    m.status = o.status; m.mAt = mAt; m.paid = paid;
     localStorage.setItem(MINE, JSON.stringify(l));
     return change;
   }
   function notifyClient(o, change) {
     const st = STATUS[o.status] || STATUS.nouvelle, msg = lastMessage(o);
     const url = 'suivi.html?id=' + encodeURIComponent(o.id);
+    if (change.paid) {
+      notify('Paiement reçu 🧾', 'Merci ! Votre reçu ' + o.payment.receiptNo + ' est prêt à télécharger.', 'recu.html?id=' + encodeURIComponent(o.id), 'ct-pay-' + o.id);
+      beep([784, 988, 1319]);
+      return;
+    }
     if (change.status) {
       notify(st.title, (msg && change.message ? msg.message : st.text) + ' · Commande ' + code(o.id), url, 'ct-' + o.id);
     } else if (change.message) {
@@ -168,7 +187,7 @@
 
   window.Store = {
     mode: FB ? 'firebase' : 'demo',
-    STATUS, isFinal, canCancel, lastMessage, code, esc,
+    STATUS, isFinal, canCancel, lastMessage, code, esc, PAY_METHODS, payLabel, receiptNo,
     init, notify, beep, askNotifications, notifSupported,
     myOrders, rememberOrder, seeChange, notifyClient,
 
@@ -238,6 +257,37 @@
       Object.assign(o, patch); o.history = [...(o.history || []), entry];
       write(LS_O, all);
     },
+    /* Paiement
+       - le client signale qu'il a payé (ou qu'il paie en espèces) : payRequest
+       - le gérant / l'employé valide : payment (=> le reçu devient téléchargeable) */
+    async requestPayment(id, { method, ref }) {
+      await init();
+      const now = Date.now(), patch = { payRequest: { method, ref: String(ref || '').trim().slice(0, 40), at: now }, updatedAt: now };
+      if (FB) return db.collection('orders').doc(id).update(patch);
+      const all = read(LS_O, {}); if (all[id]) { Object.assign(all[id], patch); write(LS_O, all); }
+    },
+    async payOrder(id, { method, amount, ref, by }) {
+      await init();
+      const now = Date.now();
+      const payment = { method, amount: Math.max(0, Math.round(Number(amount) || 0)), ref: String(ref || '').trim().slice(0, 40),
+        by: String(by || '').slice(0, 80), at: now, receiptNo: receiptNo(id, now) };
+      const patch = { payment, updatedAt: now };
+      if (FB) { await db.collection('orders').doc(id).update(patch); return payment; }
+      const all = read(LS_O, {}); if (all[id]) { Object.assign(all[id], patch); write(LS_O, all); }
+      return payment;
+    },
+    async cancelPayment(id) {
+      await init();
+      const now = Date.now();
+      if (FB) return db.collection('orders').doc(id).update({ payment: firebase.firestore.FieldValue.delete(), payRequest: firebase.firestore.FieldValue.delete(), updatedAt: now });
+      const all = read(LS_O, {}); if (all[id]) { delete all[id].payment; delete all[id].payRequest; all[id].updatedAt = now; write(LS_O, all); }
+    },
+    async getOrder(id) {
+      await init();
+      if (FB) { const d = await db.collection('orders').doc(id).get(); return d.exists ? { id, ...d.data() } : null; }
+      const o = read(LS_O, {})[id]; return o ? { id, ...o } : null;
+    },
+
     async deleteOrder(id) {
       await init();
       if (FB) return db.collection('orders').doc(id).delete();

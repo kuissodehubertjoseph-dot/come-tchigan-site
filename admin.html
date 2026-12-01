@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="admin.css?v=3">
 
 <script>
   (function () {
@@ -186,6 +186,14 @@
             <button class="btn" id="saveSettings"><i class="fas fa-check"></i> Enregistrer</button>
           </div>
 
+          <div class="set-card" data-admin-only>
+            <h3><span class="set-ic"><i class="fas fa-wallet"></i></span> Paiement Mobile Money</h3>
+            <p class="set-tip" style="margin:0"><i class="fas fa-circle-info"></i> Affiché au client sur sa page de commande pour qu’il paie par MTN MoMo ou Moov Money. Laissez vide pour proposer seulement le paiement en espèces.</p>
+            <label class="field"><span>Numéro qui reçoit les paiements</span><input type="tel" id="momoNumber" maxlength="30" placeholder="Ex : 01 96 00 00 00 (MTN)"></label>
+            <label class="field"><span>Nom du titulaire du compte</span><input type="text" id="momoName" maxlength="60" placeholder="Ex : Côme Tchigan"></label>
+            <button class="btn" id="savePay"><i class="fas fa-check"></i> Enregistrer</button>
+          </div>
+
           <div class="set-card">
             <h3><span class="set-ic"><i class="fas fa-bell"></i></span> Alertes</h3>
             <div class="set-row">
@@ -213,11 +221,27 @@
   </main>
 </div>
 
+<dialog class="pay-dlg" id="payDialog">
+  <form id="payForm">
+    <h3><i class="fas fa-cash-register"></i> <span id="payTitle">Encaisser</span></h3>
+    <label class="field"><span>Montant payé (FCFA) · total estimé : <b id="payEst"></b></span><input type="number" id="payAmount" min="0" step="1" required inputmode="numeric"></label>
+    <label class="field"><span>Mode de paiement</span>
+      <select id="payMethod"><option value="especes">Espèces</option><option value="momo">Mobile Money</option><option value="carte">Carte bancaire</option></select></label>
+    <label class="field"><span>Référence de la transaction (facultatif)</span><input type="text" id="payRefIn" maxlength="40" placeholder="Ex : n° de transaction MoMo"></label>
+    <label class="pay-print"><input type="checkbox" id="payPrint"> Imprimer le reçu tout de suite</label>
+    <p class="pay-note"><i class="fas fa-circle-info"></i> Le client reçoit son reçu sur son téléphone et peut le télécharger en PDF.</p>
+    <div class="pay-btns">
+      <button type="button" class="btn btn-outline" id="payCancel">Annuler</button>
+      <button type="submit" class="btn" id="payOk"><i class="fas fa-check"></i> Valider et envoyer le reçu</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle"></i><span></span></div>
 
 <script src="menu-data.js"></script>
 <script src="firebase-config.js"></script>
-<script src="store.js?v=4"></script>
-<script src="admin.js?v=6"></script>
+<script src="store.js?v=5"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>
