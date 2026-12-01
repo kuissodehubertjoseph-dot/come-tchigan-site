@@ -26,7 +26,7 @@ Testez un QR code avec votre téléphone avant de tout imprimer.
 1. **Réglage, une seule fois** : dans **Réglages**, puis **Paiement Mobile Money**, saisissez le numéro qui reçoit les paiements (MTN MoMo ou Moov Money) et le nom du titulaire. Sans numéro, le client ne voit que le paiement en espèces.
 2. Une fois la commande validée, le client voit **« Payer ma commande »** sur sa page de suivi. Il choisit :
    - **Espèces** : il appuie sur « Je paie en espèces » et un serveur vient encaisser ;
-   - **Mobile Money** : il envoie le montant au numéro affiché, saisit la référence de la transaction et appuie sur « J'ai payé ».
+   - **Mobile Money** : il envoie le montant au numéro affiché, écrit le nom de la personne qui a envoyé l'argent et appuie sur « J'ai payé ». Sur le tableau de bord, comparez ce nom avec celui du message « Transfert reçu » de votre téléphone avant de valider.
 3. Sur le tableau de bord, la commande affiche **« 💰 Paiement à valider »**, avec une sonnerie et une alerte. Vérifiez que l'argent est bien arrivé, puis cliquez sur **Valider le paiement**. Le montant est toujours le total de la commande. Vous pouvez cocher « Imprimer le reçu tout de suite ».
 4. Le client reçoit aussitôt **son reçu** sur son téléphone et peut le **télécharger en PDF**.
 5. Si le client paie directement à la caisse sans passer par son téléphone, cliquez sur **Encaisser et faire le reçu** sur la commande.

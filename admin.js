@@ -165,7 +165,7 @@
       const payNow = list.filter(o => o.payRequest && !o.payment && knownPay && !knownPay.has(o.id) && known.has(o.id));
       payNow.forEach(o => {
         flashIds.add(o.id);
-        S.notify(`💰 Paiement à valider ${S.code(o.id)}`, `${o.table ? 'Table ' + o.table + ' · ' : ''}${o.name} · ${S.payLabel(o.payRequest.method)}${o.payRequest.ref ? ' · réf. ' + o.payRequest.ref : ''}`, 'admin.html#orders', 'adm-pay-' + o.id);
+        S.notify(`💰 Paiement à valider ${S.code(o.id)}`, `${o.table ? 'Table ' + o.table + ' · ' : ''}${o.name} · ${S.payLabel(o.payRequest.method)}${o.payRequest.ref ? ' · envoyé par ' + o.payRequest.ref : ''}`, 'admin.html#orders', 'adm-pay-' + o.id);
       });
       if (payNow.length) {
         if (soundOn()) S.beep([1319, 1047, 1319, 1568]);
@@ -281,7 +281,7 @@
     if (o.payment) {
       const p = o.payment;
       return `<div class="o-pay paid">
-        <div><i class="fas fa-circle-check"></i><b>Payé</b> · ${money(p.amount)} · ${esc(S.payLabel(p.method))}${p.ref ? ' · réf. ' + esc(p.ref) : ''}<small>Reçu ${esc(p.receiptNo)} · ${hhmm(p.at)}${p.by ? ' · ' + esc(p.by) : ''}</small></div>
+        <div><i class="fas fa-circle-check"></i><b>Payé</b> · ${money(p.amount)} · ${esc(S.payLabel(p.method))}${p.ref ? ' · envoyé par ' + esc(p.ref) : ''}<small>Reçu ${esc(p.receiptNo)} · ${hhmm(p.at)}${p.by ? ' · ' + esc(p.by) : ''}</small></div>
         <div class="o-pay-btns">
           <a class="o-btn" href="recu.html?id=${encodeURIComponent(o.id)}&print=1" target="_blank" rel="noopener"><i class="fas fa-print"></i>Imprimer le reçu</a>
           ${isAdmin ? '<button class="o-btn danger" data-unpay title="Annuler le paiement (erreur de saisie)"><i class="fas fa-rotate-left"></i></button>' : ''}
@@ -292,7 +292,7 @@
     if (o.payRequest) {
       const r = o.payRequest;
       return `<div class="o-pay ask">
-        <div><i class="fas fa-sack-dollar"></i><b>Paiement à valider</b> · ${esc(S.payLabel(r.method))}${r.ref ? ' · réf. <b>' + esc(r.ref) + '</b>' : ''}<small>${r.method === 'especes' ? 'Le client attend qu’on vienne encaisser' : 'Le client dit avoir payé'} · ${hhmm(r.at)}</small></div>
+        <div><i class="fas fa-sack-dollar"></i><b>Paiement à valider</b> · ${esc(S.payLabel(r.method))}${r.ref ? ' · envoyé par <b>' + esc(r.ref) + '</b>' : ''}<small>${r.method === 'especes' ? 'Le client attend qu’on vienne encaisser' : 'Vérifiez ce nom sur le message « Transfert reçu »'} · ${hhmm(r.at)}</small></div>
         <button class="o-btn go" data-pay><i class="fas fa-check"></i>Valider le paiement</button>
       </div>`;
     }

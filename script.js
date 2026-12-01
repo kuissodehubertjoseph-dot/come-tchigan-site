@@ -617,8 +617,8 @@ if ($('#menuBoard')) {
       <div class="pay-methods">${methods.map(m => `<button type="button" class="pay-m${pick === m ? ' on' : ''}" data-pay="${m}"><i class="fas ${P[m].icon}"></i>${P[m].label}</button>`).join('')}</div>
       ${pick === 'especes' ? `<p class="pay-help">Payez en espèces au serveur ou à la caisse. Appuyez sur le bouton pour qu’on vienne encaisser.</p>
         <button type="button" class="btn btn-block" data-paysend="especes"><i class="fas fa-hand"></i> Je paie en espèces</button>` : ''}
-      ${pick === 'momo' ? `<p class="pay-help">Envoyez <b>${fcfa(o.total || 0)}</b> par Mobile Money au <b>${esc(momo.momoNumber)}</b>${momo.momoName ? ` (${esc(momo.momoName)})` : ''}, puis indiquez la référence de la transaction.</p>
-        <label class="field"><span>Référence de la transaction (facultatif)</span><input type="text" id="payRef" maxlength="40" placeholder="Ex : 1234567890"></label>
+      ${pick === 'momo' ? `<p class="pay-help">Envoyez <b>${fcfa(o.total || 0)}</b> par Mobile Money au <b>${esc(momo.momoNumber)}</b>${momo.momoName ? ` (${esc(momo.momoName)})` : ''}, puis indiquez le nom de la personne qui a envoyé l’argent, tel qu’il apparaît sur le transfert.</p>
+        <label class="field"><span>Nom de l’expéditeur du transfert</span><input type="text" id="payRef" maxlength="40" autocomplete="name" value="${esc(o.name || '')}" placeholder="Ex : Aïcha Dossou"></label>
         <button type="button" class="btn btn-block" data-paysend="momo"><i class="fas fa-paper-plane"></i> J’ai payé</button>` : ''}
     </div>`;
   }
@@ -627,7 +627,8 @@ if ($('#menuBoard')) {
     if (m && current) { payPick = m.dataset.pay; render(current); return; }
     const send = e.target.closest('[data-paysend]');
     if (!send || !current || payBusy) return;
-    const ref = ($('#payRef') || {}).value || '';
+    const ref = (($('#payRef') || {}).value || '').trim();
+    if (send.dataset.paysend === 'momo' && !ref) { toast('Indiquez le nom de l’expéditeur du transfert'); $('#payRef').focus(); return; }
     payBusy = true; send.disabled = true; send.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
     try {
       await Store.requestPayment(current.id, { method: send.dataset.paysend, ref });
@@ -648,7 +649,7 @@ if ($('#menuBoard')) {
     const msgs = (o.history || []).filter(h => h.message);
     const notifState = Store.notifSupported() ? Notification.permission : 'unsupported';
     const isNew = params.get('new') === '1' && o.status === 'nouvelle';
-    const typedRef = ($('#payRef') || {}).value || ''; // garde la référence en cours de saisie
+    const typedRef = ($('#payRef') || {}).value || ''; // garde le nom en cours de saisie
 
     app.innerHTML = `
       <article class="track-card st-${esc(o.status)}">

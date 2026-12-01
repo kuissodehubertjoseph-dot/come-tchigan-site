@@ -227,7 +227,7 @@
     <div class="pay-amount"><span>Montant à encaisser</span><strong id="payEst"></strong></div>
     <label class="field"><span>Mode de paiement</span>
       <select id="payMethod"><option value="especes">Espèces</option><option value="momo">Mobile Money</option><option value="carte">Carte bancaire</option></select></label>
-    <label class="field"><span>Référence de la transaction (facultatif)</span><input type="text" id="payRefIn" maxlength="40" placeholder="Ex : n° de transaction MoMo"></label>
+    <label class="field"><span>Nom de l’expéditeur (Mobile Money, facultatif)</span><input type="text" id="payRefIn" maxlength="40" placeholder="Nom affiché sur le transfert reçu"></label>
     <label class="pay-print"><input type="checkbox" id="payPrint"> Imprimer le reçu tout de suite</label>
     <p class="pay-note"><i class="fas fa-circle-info"></i> Le client reçoit son reçu sur son téléphone et peut le télécharger en PDF.</p>
     <div class="pay-btns">
@@ -242,6 +242,6 @@
 <script src="menu-data.js"></script>
 <script src="firebase-config.js"></script>
 <script src="store.js?v=5"></script>
-<script src="admin.js?v=8"></script>
+<script src="admin.js?v=9"></script>
 </body>
 </html>
