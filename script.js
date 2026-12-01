@@ -613,7 +613,7 @@ if ($('#menuBoard')) {
     const methods = ['especes', ...(momo ? ['momo'] : [])];
     const pick = methods.includes(payPick) ? payPick : '';
     return `<div class="pay-box">
-      <div class="pay-head"><i class="fas fa-wallet"></i><div><strong>Payer ma commande</strong><span>Montant : <b>${fcfa(o.total || 0)}</b>${(o.items || []).some(i => i.sized) ? ' (estimé, le restaurant confirme le prix des poissons)' : ''}</span></div></div>
+      <div class="pay-head"><i class="fas fa-wallet"></i><div><strong>Payer ma commande</strong><span>Montant : <b>${fcfa(o.total || 0)}</b></span></div></div>
       <div class="pay-methods">${methods.map(m => `<button type="button" class="pay-m${pick === m ? ' on' : ''}" data-pay="${m}"><i class="fas ${P[m].icon}"></i>${P[m].label}</button>`).join('')}</div>
       ${pick === 'especes' ? `<p class="pay-help">Payez en espèces au serveur ou à la caisse. Appuyez sur le bouton pour qu’on vienne encaisser.</p>
         <button type="button" class="btn btn-block" data-paysend="especes"><i class="fas fa-hand"></i> Je paie en espèces</button>` : ''}

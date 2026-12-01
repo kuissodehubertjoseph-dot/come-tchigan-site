@@ -563,6 +563,9 @@ html[data-theme="dark"] .o-msg-form button { background: var(--green); }
 .pay-dlg h3 { margin: 0 0 16px; font-size: 1.1rem; display: flex; gap: 10px; align-items: center; }
 .pay-dlg h3 i { color: var(--green); }
 .pay-dlg .field { margin-bottom: 12px; }
+.pay-amount { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--green) 9%, transparent); }
+.pay-amount span { font-size: .85rem; color: var(--muted); }
+.pay-amount strong { font-family: 'Fraunces', serif; font-size: 1.5rem; }
 .pay-dlg select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
 .pay-print { display: flex; gap: 8px; align-items: center; font-size: .88rem; margin: 4px 0 8px; cursor: pointer; }
 .pay-note { font-size: .78rem; color: var(--muted); margin: 0 0 16px; }

@@ -103,7 +103,6 @@
 
   function render(o) {
     const p = o.payment, items = o.items || [];
-    const sub = items.reduce((s, i) => s + (i.qty || 0) * (i.price || 0), 0);
     app.innerHTML = `
       <article class="receipt">
         <div class="r-brand"><h1>Côme <b>Tchigan</b></h1><p>${RESTO.address}<br>${RESTO.phone}</p></div>
@@ -117,8 +116,6 @@
         <div class="kv"><span>Service</span><span>${esc(o.mode)}${o.table ? ' · Table ' + esc(o.table) : ''}</span></div>
         <hr>
         <ul>${items.map(i => `<li><b>${Number(i.qty) || 0}×</b><span>${esc(i.name)}</span><em>${money((i.qty || 0) * (i.price || 0))}</em></li>`).join('')}</ul>
-        ${p.amount !== sub ? `<hr><div class="kv"><span>Sous-total (prix de la carte)</span><span>${money(sub)}</span></div>
-          <div class="kv"><span>Ajustement</span><span>${p.amount > sub ? '+' : '−'} ${money(Math.abs(p.amount - sub))}</span></div>` : ''}
         <hr>
         <div class="total"><span>Total payé</span><strong>${money(p.amount)}</strong></div>
         <div class="kv" style="margin-top:10px"><span>Mode de paiement</span><span>${esc(S.payLabel(p.method))}</span></div>
@@ -130,15 +127,15 @@
         <button class="btn outline" id="printBtn"><i class="fas fa-print"></i> Imprimer</button>
       </div>`;
     document.getElementById('printBtn').onclick = () => print();
-    document.getElementById('pdfBtn').onclick = () => downloadPdf(o, sub);
+    document.getElementById('pdfBtn').onclick = () => downloadPdf(o);
   }
 
   // PDF au format ticket de caisse (80 mm de large), généré sur le téléphone du client
-  function downloadPdf(o, sub) {
+  function downloadPdf(o) {
     if (!window.jspdf) { alert('Le téléchargement n’est pas disponible. Utilisez le bouton Imprimer puis « Enregistrer en PDF ».'); return; }
     const p = o.payment, W = 80, M = 6, items = o.items || [];
     const clean = s => String(s == null ? '' : s).replace(/[  ]/g, ' ').replace(/[’‘]/g, "'");
-    const H = 116 + items.length * 6 + items.filter(i => String(i.name).length > 26).length * 4 + (p.amount !== sub ? 12 : 0) + (p.ref ? 6 : 0);
+    const H = 116 + items.length * 6 + items.filter(i => String(i.name).length > 26).length * 4 + (p.ref ? 6 : 0);
     const doc = new window.jspdf.jsPDF({ unit: 'mm', format: [W, H] });
     let y = 12;
     const center = (t, size, style = 'normal', color = [19, 36, 26]) => { doc.setFont('helvetica', style); doc.setFontSize(size); doc.setTextColor(...color); doc.text(clean(t), W / 2, y, { align: 'center' }); };
@@ -167,7 +164,6 @@
       y += name.length * 4 + 1.5;
     });
     y += 1; line();
-    if (p.amount !== sub) { kv('Sous-total (carte)', money(sub)); kv('Ajustement', (p.amount > sub ? '+ ' : '- ') + money(Math.abs(p.amount - sub))); y += 1; }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(19, 36, 26);
     doc.text('TOTAL PAYÉ', M, y); doc.setFontSize(12.5); doc.text(clean(money(p.amount)), W - M, y, { align: 'right' }); y += 8;
     kv('Mode de paiement', S.payLabel(p.method)); if (p.ref) kv('Référence', p.ref);

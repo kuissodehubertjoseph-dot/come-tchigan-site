@@ -308,18 +308,16 @@
     payId = id;
     const r = o.payRequest || {};
     $('#payTitle').textContent = `Encaisser ${S.code(id)} · ${o.name}${o.table ? ' · Table ' + o.table : ''}`;
-    $('#payAmount').value = o.total || 0;
     $('#payMethod').value = r.method || 'especes';
     $('#payRefIn').value = r.ref || '';
     $('#payEst').textContent = money(o.total);
     payDlg.showModal();
-    setTimeout(() => $('#payAmount').select(), 50);
   }
   $('#payCancel').addEventListener('click', () => payDlg.close());
   $('#payForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const amount = Math.round(Number($('#payAmount').value));
-    if (!(amount >= 0)) { toast('Montant invalide'); return; }
+    const o = orders.find(x => x.id === payId); if (!o) return;
+    const amount = Math.round(Number(o.total) || 0); // toujours le total de la commande, sans ajustement
     const btn = $('#payOk'), html = btn.innerHTML;
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
     try {

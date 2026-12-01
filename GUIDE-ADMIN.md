@@ -27,7 +27,7 @@ Testez un QR code avec votre téléphone avant de tout imprimer.
 2. Une fois la commande validée, le client voit **« Payer ma commande »** sur sa page de suivi. Il choisit :
    - **Espèces** : il appuie sur « Je paie en espèces » et un serveur vient encaisser ;
    - **Mobile Money** : il envoie le montant au numéro affiché, saisit la référence de la transaction et appuie sur « J'ai payé ».
-3. Sur le tableau de bord, la commande affiche **« 💰 Paiement à valider »**, avec une sonnerie et une alerte. Vérifiez que l'argent est bien arrivé, puis cliquez sur **Valider le paiement**. Vous pouvez corriger le montant, par exemple pour un poisson plus gros, et cocher « Imprimer le reçu tout de suite ».
+3. Sur le tableau de bord, la commande affiche **« 💰 Paiement à valider »**, avec une sonnerie et une alerte. Vérifiez que l'argent est bien arrivé, puis cliquez sur **Valider le paiement**. Le montant est toujours le total de la commande. Vous pouvez cocher « Imprimer le reçu tout de suite ».
 4. Le client reçoit aussitôt **son reçu** sur son téléphone et peut le **télécharger en PDF**.
 5. Si le client paie directement à la caisse sans passer par son téléphone, cliquez sur **Encaisser et faire le reçu** sur la commande.
 6. Le bouton **Imprimer le reçu** ouvre un ticket au format 80 mm (imprimante de caisse), ou A4 sur une imprimante normale.
