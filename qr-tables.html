@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>QR codes des tables | Côme Tchigan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D21F2B'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23FFFFFF'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  :root { --red: #D21F2B; --green: #12804A; --dark: #0B3D25; --text: #13241A; --muted: #5B6B61; --line: rgba(19,36,26,.12); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Poppins, system-ui, sans-serif; color: var(--text); background: #F4F6F3; }
+  .bar { background: var(--dark); color: #fff; padding: 18px 24px; }
+  .bar h1 { margin: 0 0 4px; font: 700 1.4rem Fraunces, Georgia, serif; }
+  .bar p { margin: 0; opacity: .8; font-size: .9rem; }
+  .controls { max-width: 1100px; margin: 20px auto; padding: 18px 20px; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px -14px rgba(0,0,0,.2);
+    display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 14px; align-items: end; }
+  .controls label span { display: block; font-size: .78rem; color: var(--muted); margin-bottom: 4px; }
+  .controls input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+  .controls .hint { grid-column: 1 / -1; margin: 0; font-size: .82rem; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 600 .92rem Poppins, sans-serif; cursor: pointer; white-space: nowrap; }
+  .btn.ghost { background: transparent; color: var(--green); padding: 6px 10px; font-size: .8rem; }
+  .sheet { max-width: 1100px; margin: 0 auto 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; padding: 0 20px; }
+  .card { background: #fff; border-radius: 18px; padding: 22px 18px 14px; text-align: center; border: 2px solid var(--dark); break-inside: avoid; page-break-inside: avoid; }
+  .card .brand { font: italic 500 1.35rem Fraunces, Georgia, serif; margin: 0; }
+  .card .brand b { color: var(--red); font-style: normal; }
+  .card .num { display: inline-block; margin: 8px 0 12px; padding: 4px 16px; border-radius: 999px; background: var(--red); color: #fff; font: 700 1.25rem Fraunces, Georgia, serif; }
+  .card .qr svg { width: 100%; max-width: 200px; height: auto; display: block; margin: 0 auto; }
+  .card .cta { margin: 12px 0 2px; font-weight: 600; font-size: .95rem; }
+  .card .sub { margin: 0; font-size: .75rem; color: var(--muted); }
+  .card .tools { margin-top: 8px; }
+  @media (max-width: 760px) { .controls { grid-template-columns: 1fr 1fr; } .controls label:first-child { grid-column: 1 / -1; } }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: #fff; }
+    .bar, .controls, .tools { display: none !important; }
+    .sheet { max-width: none; margin: 0; padding: 0; grid-template-columns: repeat(2, 1fr); gap: 8mm; }
+    .card { height: 88mm; padding: 6mm 5mm 4mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .card .qr svg { max-width: 48mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <h1><i class="fas fa-qrcode"></i> QR codes des tables</h1>
+    <p>Un QR code par table. Le client le scanne, arrive sur le menu avec son numéro de table déjà rempli, commande, et la commande arrive sur le tableau de bord.</p>
+  </header>
+
+  <form class="controls" id="form">
+    <label><span>Adresse du menu en ligne</span><input id="base" type="url" required></label>
+    <label><span>Première table</span><input id="from" type="number" min="1" max="999" value="1" required></label>
+    <label><span>Dernière table</span><input id="to" type="number" min="1" max="999" value="10" required></label>
+    <button type="button" class="btn" id="printBtn"><i class="fas fa-print"></i> Imprimer</button>
+    <p class="hint">Impression : 6 cartes par feuille A4. Découpez-les et posez-les dans un chevalet ou plastifiez-les. Testez un QR code avec votre téléphone avant de tout imprimer.</p>
+  </form>
+
+  <main class="sheet" id="sheet"></main>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  // Adresse du site en ligne (Vercel). Si la page est ouverte depuis le site en ligne, on prend son adresse.
+  const LIVE = 'https://come-tchigan-site.vercel.app/menu.html';
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+  $('#base').value = localStorage.getItem('ct_qr_base') || (local ? LIVE : new URL('menu.html', location.href).href);
+
+  const tableUrl = n => { const u = new URL($('#base').value); u.searchParams.set('table', n); return u.href; };
+  const makeQr = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q; };
+
+  function render() {
+    let from = parseInt($('#from').value, 10) || 1, to = parseInt($('#to').value, 10) || from;
+    if (to < from) [from, to] = [to, from];
+    to = Math.min(to, from + 199);
+    try { new URL($('#base').value); } catch (e) { $('#sheet').innerHTML = '<p>Adresse invalide.</p>'; return; }
+    localStorage.setItem('ct_qr_base', $('#base').value);
+    const cards = [];
+    for (let n = from; n <= to; n++) {
+      const svg = makeQr(tableUrl(n)).createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      cards.push(`<article class="card">
+        <p class="brand">Côme <b>Tchigan</b></p>
+        <span class="num">Table ${n}</span>
+        <div class="qr">${svg}</div>
+        <p class="cta">Scannez pour voir le menu et commander</p>
+        <p class="sub">Votre commande arrive directement en cuisine</p>
+        <div class="tools"><button type="button" class="btn ghost" data-png="${n}"><i class="fas fa-download"></i> PNG</button>
+          <a class="btn ghost" href="${tableUrl(n)}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Tester</a></div>
+      </article>`);
+    }
+    $('#sheet').innerHTML = cards.join('');
+  }
+
+  // Image PNG haute résolution d'un QR code (pour l'envoyer à un imprimeur)
+  function downloadPng(n) {
+    const q = makeQr(tableUrl(n)), count = q.getModuleCount(), cell = 24, margin = 4 * cell;
+    const size = count * cell + margin * 2, c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+    for (let r = 0; r < count; r++) for (let k = 0; k < count; k++) if (q.isDark(r, k)) g.fillRect(margin + k * cell, margin + r * cell, cell, cell);
+    const a = document.createElement('a');
+    a.download = `qr-table-${n}.png`; a.href = c.toDataURL('image/png'); a.click();
+  }
+
+  $('#form').addEventListener('input', render);
+  $('#form').addEventListener('submit', e => e.preventDefault());
+  $('#printBtn').addEventListener('click', () => window.print());
+  $('#sheet').addEventListener('click', e => { const b = e.target.closest('[data-png]'); if (b) downloadPng(b.dataset.png); });
+  render();
+})();
+</script>
+</body>
+</html>

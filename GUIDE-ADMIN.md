@@ -12,6 +12,15 @@ Le tableau de bord sert aussi à :
 - **modifier la carte** : ajouter ou supprimer des plats, changer les prix, marquer un plat comme « Épuisé ». Le site est mis à jour immédiatement ;
 - **fermer les commandes en ligne**, par exemple quand le restaurant est complet ou fermé, avec un message pour les clients.
 
+## QR codes sur les tables
+
+1. Dans le tableau de bord, cliquez sur **QR codes des tables** (menu de gauche), ou ouvrez `qr-tables.html`.
+2. Indiquez le numéro de la première et de la dernière table, puis cliquez sur **Imprimer** (6 cartes par feuille A4). Le bouton **PNG** télécharge une image haute résolution pour un imprimeur.
+3. Le client scanne le QR code : le menu s'ouvre avec **« Sur place »** et **son numéro de table déjà rempli**. Il choisit ses plats, donne son nom et envoie la commande.
+4. La commande arrive sur le tableau de bord avec la sonnerie et une notification qui indique **le numéro de la table**.
+
+Testez un QR code avec votre téléphone avant de tout imprimer.
+
 ## Comptes des employés (onglet « Équipe »)
 
 Le gérant peut créer un compte pour chaque employé depuis l'onglet **Équipe** du tableau de bord : nom, **numéro de téléphone** et mot de passe. L'employé se connecte ensuite avec **son numéro de téléphone** et ce mot de passe. Le gérant, lui, continue de se connecter avec son e-mail.

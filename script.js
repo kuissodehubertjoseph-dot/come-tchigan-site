@@ -416,6 +416,28 @@ if ($('#menuBoard')) {
     $('#addrField').hidden = mode !== 'Livraison';
   }
   $$('input[name="mode"]').forEach(r => r.addEventListener('change', updateModeFields));
+
+  // QR code posé sur la table : menu.html?table=5 → « Sur place », numéro de table rempli et verrouillé
+  const cleanTable = v => String(v || '').replace(/[^0-9A-Za-z -]/g, '').trim().slice(0, 10);
+  const urlTable = cleanTable(new URLSearchParams(location.search).get('table'));
+  if (urlTable) sessionStorage.setItem('ct_table', urlTable);
+  const qrTable = urlTable || cleanTable(sessionStorage.getItem('ct_table'));
+  if (qrTable) {
+    $('#m1').checked = true;
+    const input = $('#custTable');
+    input.value = qrTable;
+    input.readOnly = true;
+    const banner = $('#tableBanner');
+    banner.hidden = false;
+    $('b', banner).textContent = 'table ' + qrTable;
+    $('#tableChange').addEventListener('click', () => {
+      sessionStorage.removeItem('ct_table');
+      input.readOnly = false;
+      banner.hidden = true;
+      input.focus();
+    });
+    if (urlTable) setTimeout(() => toast(`Bienvenue ! Vous êtes à la table ${qrTable}`), 600);
+  }
   updateModeFields();
 
   // Coordonnées du client gardées pour la prochaine commande

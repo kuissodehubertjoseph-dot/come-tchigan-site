@@ -169,10 +169,10 @@
   function newOrders(fresh) {
     fresh.forEach(o => {
       flashIds.add(o.id);
-      S.notify(`🛎️ Nouvelle commande ${S.code(o.id)}`, `${o.name} · ${money(o.total)} · ${o.mode}`, 'admin.html#orders', 'adm-' + o.id);
+      S.notify(`🛎️ Nouvelle commande ${S.code(o.id)}`, `${o.table ? 'Table ' + o.table + ' · ' : ''}${o.name} · ${money(o.total)} · ${o.mode}`, 'admin.html#orders', 'adm-' + o.id);
     });
     if (soundOn()) S.beep([988, 1319, 1568, 1319, 1568]);
-    toast(fresh.length > 1 ? `${fresh.length} nouvelles commandes !` : `Nouvelle commande de ${fresh[0].name} !`);
+    toast(fresh.length > 1 ? `${fresh.length} nouvelles commandes !` : `Nouvelle commande de ${fresh[0].name}${fresh[0].table ? ' (table ' + fresh[0].table + ')' : ''} !`);
     if (filter !== 'live' && filter !== 'all') setFilter('live');
   }
 
