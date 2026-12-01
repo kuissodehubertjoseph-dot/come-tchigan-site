@@ -130,8 +130,8 @@
   }
 
   /* ---------- Navigation ---------- */
-  const titles = { orders: 'Commandes', menu: 'Carte & prix', team: 'Équipe', settings: 'Réglages' };
-  const ADMIN_VIEWS = ['menu', 'team'];
+  const titles = { orders: 'Commandes', report: 'Bilan du mois', menu: 'Carte & prix', team: 'Équipe', settings: 'Réglages' };
+  const ADMIN_VIEWS = ['report', 'menu', 'team'];
   function openView(v) {
     if (!titles[v] || (!isAdmin && ADMIN_VIEWS.includes(v))) v = 'orders';
     $$('.adm-tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
@@ -139,6 +139,7 @@
     $('#viewTitle').textContent = titles[v];
     history.replaceState(null, '', '#' + v);
     scrollTo({ top: 0 });
+    if (v === 'report' && window.Bilan) window.Bilan.open();
   }
   $$('.adm-tab').forEach(t => t.addEventListener('click', () => openView(t.dataset.view)));
 

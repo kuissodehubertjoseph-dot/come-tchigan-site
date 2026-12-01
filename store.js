@@ -282,6 +282,16 @@
       if (FB) return db.collection('orders').doc(id).update({ payment: firebase.firestore.FieldValue.delete(), payRequest: firebase.firestore.FieldValue.delete(), updatedAt: now });
       const all = read(LS_O, {}); if (all[id]) { delete all[id].payment; delete all[id].payRequest; all[id].updatedAt = now; write(LS_O, all); }
     },
+    // Toutes les commandes créées entre deux dates (pour le bilan du mois)
+    async listOrders(from, to) {
+      await init();
+      if (FB) {
+        const q = await db.collection('orders').where('createdAt', '>=', from).where('createdAt', '<', to).orderBy('createdAt').get();
+        return q.docs.map(d => ({ id: d.id, ...d.data() }));
+      }
+      return Object.entries(read(LS_O, {})).map(([id, o]) => ({ id, ...o }))
+        .filter(o => o.createdAt >= from && o.createdAt < to).sort((a, b) => a.createdAt - b.createdAt);
+    },
     async getOrder(id) {
       await init();
       if (FB) { const d = await db.collection('orders').doc(id).get(); return d.exists ? { id, ...d.data() } : null; }

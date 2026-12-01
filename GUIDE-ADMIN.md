@@ -36,6 +36,22 @@ Le gérant peut annuler un paiement validé par erreur (flèche ↺ à côté du
 
 ⚠️ **Règles Firebase à mettre à jour** : pour que le client puisse signaler son paiement et que les employés puissent valider un paiement, recopiez le nouveau contenu de `firestore.rules` dans **Firestore Database → Règles**. Remplacez **gerant@exemple.com** par l'e-mail du gérant, puis cliquez sur **Publier**. Le gérant, lui, peut valider les paiements même sans cette mise à jour.
 
+## Bilan du mois (onglet « Bilan », gérant uniquement)
+
+1. Ouvrez l'onglet **Bilan** : les 12 mois de l'année s'affichent. Les flèches changent d'année.
+2. Cliquez sur un mois pour voir :
+   - le **chiffre d'affaires du mois**, le nombre de commandes payées, le panier moyen, la moyenne par jour ouvert et le meilleur jour ;
+   - la répartition **Espèces / Mobile Money / Carte** ;
+   - un **graphique jour par jour** (survolez ou touchez une barre pour voir le détail) ;
+   - le **tableau de chaque jour** (commandes, espèces, Mobile Money, carte, total) avec le **total du mois** en bas.
+3. **Imprimer le bilan** imprime uniquement le mois affiché. Choisissez « Enregistrer en PDF » pour le garder.
+
+Règles de calcul :
+
+- Le chiffre d'affaires compte les **paiements validés** (reçus), au jour du paiement. Une commande annulée ou non encaissée n'est pas comptée.
+- Une journée va de **5 h du matin à 5 h le lendemain** : une commande payée à 1 h du matin compte pour la veille.
+- Les commandes servies **sans paiement enregistré** sont signalées en orange au-dessus du graphique, avec leur liste, pour ne rien oublier. Encaissez-les depuis « Commandes → Toutes » : elles s'ajoutent alors au bilan.
+
 ## Comptes des employés (onglet « Équipe »)
 
 Le gérant peut créer un compte pour chaque employé depuis l'onglet **Équipe** du tableau de bord : nom, **numéro de téléphone** et mot de passe. L'employé se connecte ensuite avec **son numéro de téléphone** et ce mot de passe. Le gérant, lui, continue de se connecter avec son e-mail.

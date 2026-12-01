@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css?v=16">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="admin.css?v=6">
 
 <script>
   (function () {
@@ -64,6 +64,7 @@
     </a>
     <nav class="adm-nav" aria-label="Sections">
       <button class="adm-tab active" data-view="orders"><i class="fas fa-receipt"></i><span>Commandes</span><b class="tab-badge" id="newBadge" hidden>0</b></button>
+      <button class="adm-tab" data-view="report" data-admin-only><i class="fas fa-chart-column"></i><span>Bilan</span></button>
       <button class="adm-tab" data-view="menu" data-admin-only><i class="fas fa-utensils"></i><span>Carte</span><b class="tab-dot" id="menuDirtyDot" hidden></b></button>
       <button class="adm-tab" data-view="team" data-admin-only><i class="fas fa-users"></i><span>Équipe</span></button>
       <button class="adm-tab" data-view="settings"><i class="fas fa-sliders"></i><span>Réglages</span></button>
@@ -147,6 +148,19 @@
             <button class="btn" id="saveMenu"><i class="fas fa-check"></i> Enregistrer la carte</button>
           </div>
         </div>
+      </section>
+
+      <!-- ---------- BILAN DU MOIS (gérant uniquement) ---------- -->
+      <section class="view" id="view-report" hidden>
+        <div class="rp-picker">
+          <div class="rp-yearbar">
+            <button type="button" class="icon-btn" id="rpPrev" aria-label="Année précédente"><i class="fas fa-chevron-left"></i></button>
+            <b id="rpYear"></b>
+            <button type="button" class="icon-btn" id="rpNext" aria-label="Année suivante"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="rp-months" id="rpMonths"></div>
+        </div>
+        <div id="rpDetail"></div>
       </section>
 
       <!-- ---------- ÉQUIPE (gérant uniquement) ---------- -->
@@ -241,7 +255,8 @@
 
 <script src="menu-data.js"></script>
 <script src="firebase-config.js"></script>
-<script src="store.js?v=5"></script>
-<script src="admin.js?v=9"></script>
+<script src="store.js?v=6"></script>
+<script src="admin.js?v=10"></script>
+<script src="bilan.js?v=2"></script>
 </body>
 </html>

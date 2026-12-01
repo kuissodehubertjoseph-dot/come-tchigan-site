@@ -499,6 +499,16 @@ html[data-theme="dark"] .o-msg-form button { background: var(--green); }
   .save-bar .btn { flex: 1; }
   .set-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 480px) {
+  /* 5 onglets + interrupteur : on resserre la barre du bas */
+  .adm-side { padding-left: 6px; padding-right: 6px; }
+  .adm-nav { min-width: 0; gap: 2px; }
+  .adm-tab { padding: 9px 2px; font-size: .62rem; min-width: 0; }
+  .accept-toggle { padding: 7px 6px; margin-left: 2px; }
+  .accept-txt b { display: none; }
+  .accept-txt::after { content: "Fermé"; font-size: .62rem; white-space: nowrap; }
+  .accept-toggle:has(input:checked) .accept-txt::after { content: "Ouvert"; }
+}
 @media (max-width: 420px) {
   .stat small { font-size: .7rem; }
   .stat-bg { display: none; }
@@ -570,3 +580,105 @@ html[data-theme="dark"] .o-msg-form button { background: var(--green); }
 .pay-print { display: flex; gap: 8px; align-items: center; font-size: .88rem; margin: 4px 0 8px; cursor: pointer; }
 .pay-note { font-size: .78rem; color: var(--muted); margin: 0 0 16px; }
 .pay-btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* =========================================================
+   BILAN DU MOIS
+   ========================================================= */
+.rp-picker { background: var(--surface); border-radius: 22px; padding: 16px; box-shadow: 0 18px 40px -22px rgba(6,40,24,.35); margin-bottom: 22px; }
+.rp-yearbar { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 12px; }
+.rp-yearbar b { font-family: 'Fraunces', serif; font-size: 1.4rem; min-width: 70px; text-align: center; }
+.rp-yearbar .icon-btn:disabled { opacity: .3; pointer-events: none; }
+.rp-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.rp-month { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: transparent;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s; }
+.rp-month span { font-size: .82rem; color: var(--muted); }
+.rp-month b { font-size: .9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-month:hover:not(:disabled) { border-color: var(--green); }
+.rp-month.on { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); }
+.rp-month.on span { color: var(--green); font-weight: 600; }
+.rp-month:disabled { opacity: .4; cursor: default; }
+
+.rp-loading { padding: 40px; text-align: center; color: var(--muted); background: var(--surface); border-radius: 22px; }
+.rp-loading.err { color: var(--primary); }
+.rp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.rp-head h2 { margin: 0; font-family: 'Fraunces', serif; font-size: 1.8rem; }
+.rp-head p { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+.rp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rp-actions .btn { padding: 10px 18px; font-size: .88rem; }
+
+.rp-tiles { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.rp-tile { background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: 0 18px 40px -22px rgba(6,40,24,.35); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rp-tile small { color: var(--muted); font-size: .8rem; }
+.rp-tile strong { font-family: 'Fraunces', serif; font-size: 1.45rem; white-space: nowrap; }
+.rp-tile span { color: var(--muted); font-size: .78rem; }
+.rp-tile.rp-main { background: linear-gradient(135deg, var(--green), var(--deep)); color: #fff; }
+.rp-tile.rp-main small, .rp-tile.rp-main span { color: rgba(255,255,255,.8); }
+.rp-tile.rp-main strong { font-size: 2.1rem; }
+.rp-split { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 12px 18px; border-radius: 16px; background: var(--surface); margin-bottom: 14px; font-size: .88rem; color: var(--muted); }
+.rp-split i { color: var(--green); margin-right: 4px; }
+.rp-split b { color: var(--text); margin-left: 4px; }
+
+.rp-warn { margin-bottom: 14px; padding: 12px 16px; border-radius: 16px; background: color-mix(in srgb, var(--amber) 14%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--amber) 50%, transparent); font-size: .86rem; }
+.rp-warn summary { cursor: pointer; list-style: none; }
+.rp-warn summary::-webkit-details-marker { display: none; }
+.rp-warn summary > i:first-child { color: var(--amber-ink); margin-right: 4px; }
+.rp-warn .chev { float: right; margin-top: 4px; transition: transform .2s; }
+.rp-warn[open] .chev { transform: rotate(180deg); }
+.rp-warn ul { list-style: none; margin: 10px 0 6px; padding: 0; }
+.rp-warn li { display: grid; grid-template-columns: 60px 70px 1fr 110px auto; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.rp-warn li em { font-style: normal; font-weight: 600; text-align: right; }
+.rp-warn p { margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+
+/* Histogramme : une seule série (chiffre du jour), barres fines arrondies en haut */
+.rp-chart { margin: 0 0 14px; padding: 18px 20px 12px; border-radius: 20px; background: var(--surface); box-shadow: 0 18px 40px -22px rgba(6,40,24,.35); }
+.rp-chart figcaption { font-weight: 600; font-size: .95rem; margin-bottom: 12px; }
+.rp-plot { position: relative; height: 180px; padding-top: 18px; }
+.rp-max { position: absolute; top: 0; left: 0; font-size: .72rem; color: var(--muted); }
+.rp-plot::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; border-top: 1px dashed var(--line); }
+.rp-bars { position: relative; height: 100%; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--line); }
+.rp-col { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; outline: none; border-radius: 4px 4px 0 0; }
+.rp-col i { display: block; width: 100%; max-width: 22px; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--green); transition: opacity .15s; }
+.rp-bars:hover .rp-col i, .rp-bars:focus-within .rp-col i { opacity: .45; }
+.rp-bars .rp-col.hot i { opacity: 1; }
+.rp-col.hot { background: color-mix(in srgb, var(--green) 8%, transparent); }
+.rp-col.future i { opacity: .3; }
+.rp-xaxis { display: flex; gap: 2px; margin-top: 6px; }
+.rp-xaxis span { flex: 1; text-align: center; font-size: .7rem; color: var(--muted); }
+.rp-tip { position: absolute; top: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; border-radius: 12px;
+  background: var(--deep); color: #fff; font-size: .78rem; white-space: nowrap; box-shadow: 0 12px 24px -12px rgba(0,0,0,.5); }
+.rp-tip span { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; }
+.rp-tip small { opacity: .75; }
+
+.rp-table-wrap { overflow-x: auto; border-radius: 20px; background: var(--surface); box-shadow: 0 18px 40px -22px rgba(6,40,24,.35); }
+.rp-table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.rp-table th, .rp-table td { padding: 9px 14px; text-align: right; white-space: nowrap; }
+.rp-table th:first-child, .rp-table td:first-child { text-align: left; }
+.rp-table th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; border-bottom: 1.5px solid var(--line); }
+.rp-table tbody tr { border-bottom: 1px solid var(--line); }
+.rp-table tbody tr.zero td { color: var(--muted); }
+.rp-table tbody tr.future { opacity: .45; }
+.rp-table tfoot td { font-weight: 700; border-top: 2px solid var(--text); font-size: .92rem; }
+.rp-table tfoot td:last-child b { font-family: 'Fraunces', serif; font-size: 1.1rem; }
+.rp-note { margin: 12px 4px 0; font-size: .78rem; color: var(--muted); }
+.rp-note i { color: var(--green); margin-right: 4px; }
+
+@media (max-width: 900px) {
+  .rp-months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-tile.rp-main { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .rp-months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rp-warn li { grid-template-columns: 50px 1fr auto; }
+  .rp-warn li span:nth-of-type(2), .rp-warn li span:nth-of-type(3) { display: none; }
+}
+
+/* Impression du bilan : seulement le mois choisi */
+@media print {
+  body.admin-body, .admin-body { background: #fff !important; }
+  .adm-side, .adm-hero, .bottom-nav, .demo-banner, .error-banner, .toast, .rp-picker, .rp-actions, #view-orders, #view-menu, #view-team, #view-settings { display: none !important; }
+  .adm-main { padding: 0 !important; }
+  .rp-tile, .rp-chart, .rp-table-wrap, .rp-split { box-shadow: none !important; border: 1px solid #ccc; }
+  .rp-warn summary .chev { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
